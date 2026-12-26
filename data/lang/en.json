@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About me",
+    "web-design": "Web design",
+    "applications": "Applications",
+    "games": "Games",
+    "investing": "Investing",
+    "stock-analysis": "Stock analysis",
+    "company-reports": "Company reports",
+    "languages": "Languages",
+    "english": "English",
+    "croatian": "Croatian",
+    "tools": "Tools",
+    "contact": "Contact"
+  },
+  "header": {
+    "github": "GitHub repositories",
+    "animations": "Animations",
+    "fullscreen": "Full screen",
+    "favorites": "Favorites",
+    "settings": "Settings",
+    "support": "Donate",
+    "email": "Email",
+    "language": "Language",
+    "theme": "Color theme",
+    "search": "Search",
+    "searchPlaceholder": "Search…",
+    "enableAnimations": "Enable animations",
+    "disableAnimations": "Disable animations",
+    "exitFullscreen": "Exit full screen"
+  },
+  "support": {
+    "title": "Support my work",
+    "description": "If you enjoy my work, you can support me.",
+    "payment": "Bitcoin · Lightning Network",
+    "unavailable": "The payment QR code is not available yet."
+  },
+  "ui": {
+    "expandSidebar": "Expand menu",
+    "collapseSidebar": "Collapse menu",
+    "openSidebar": "Open menu",
+    "closeSidebar": "Close menu",
+    "close": "Close",
+    "settingsUnavailable": "Settings are not available yet.",
+    "emailUnavailable": "Email is not available yet.",
+    "favoritesEmpty": "You have no favorites yet."
+  }
+}

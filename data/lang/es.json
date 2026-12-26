@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "web-design": "Diseño web",
+    "applications": "Aplicaciones",
+    "games": "Juegos",
+    "investing": "Inversión",
+    "stock-analysis": "Análisis de acciones",
+    "company-reports": "Informes de empresas",
+    "languages": "Idiomas",
+    "english": "Inglés",
+    "croatian": "Croata",
+    "tools": "Herramientas",
+    "contact": "Contacto"
+  },
+  "header": {
+    "github": "Repositorios de GitHub",
+    "animations": "Animaciones",
+    "fullscreen": "Pantalla completa",
+    "favorites": "Favoritos",
+    "settings": "Ajustes",
+    "support": "Apoyar",
+    "email": "Correo electrónico",
+    "language": "Idioma",
+    "theme": "Tema de color",
+    "search": "Búsqueda",
+    "searchPlaceholder": "Buscar…",
+    "enableAnimations": "Activar animaciones",
+    "disableAnimations": "Desactivar animaciones",
+    "exitFullscreen": "Salir de pantalla completa"
+  },
+  "support": {
+    "title": "Apoya mi trabajo",
+    "description": "Si te gusta mi trabajo, puedes apoyarme.",
+    "payment": "Bitcoin · Lightning Network",
+    "unavailable": "El código QR de pago aún no está disponible."
+  },
+  "ui": {
+    "expandSidebar": "Expandir menú",
+    "collapseSidebar": "Contraer menú",
+    "openSidebar": "Abrir menú",
+    "closeSidebar": "Cerrar menú",
+    "close": "Cerrar",
+    "settingsUnavailable": "Los ajustes aún no están disponibles.",
+    "emailUnavailable": "El correo electrónico aún no está disponible.",
+    "favoritesEmpty": "Aún no tienes favoritos."
+  }
+}

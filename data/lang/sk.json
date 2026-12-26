@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "home": "Domov",
+    "about": "O mne",
+    "web-design": "Web dizajn",
+    "applications": "Aplikácie",
+    "games": "Hry",
+    "investing": "Investovanie",
+    "stock-analysis": "Analýza akcií",
+    "company-reports": "Reporty firiem",
+    "languages": "Jazyky",
+    "english": "Angličtina",
+    "croatian": "Chorváčtina",
+    "tools": "Nástroje",
+    "contact": "Kontakt"
+  },
+  "header": {
+    "github": "GitHub repozitáre",
+    "animations": "Animácie",
+    "fullscreen": "Celá obrazovka",
+    "favorites": "Obľúbené",
+    "settings": "Nastavenia",
+    "support": "Podporiť",
+    "email": "E-mail",
+    "language": "Jazyk",
+    "theme": "Farebný motív",
+    "search": "Vyhľadávanie",
+    "searchPlaceholder": "Hľadať…",
+    "enableAnimations": "Zapnúť animácie",
+    "disableAnimations": "Vypnúť animácie",
+    "exitFullscreen": "Opustiť celú obrazovku"
+  },
+  "support": {
+    "title": "Podporte moju tvorbu",
+    "description": "Ak sa vám moja tvorba páči, môžete ma podporiť.",
+    "payment": "Bitcoin · Lightning Network",
+    "unavailable": "Platobný QR kód zatiaľ nie je dostupný."
+  },
+  "ui": {
+    "expandSidebar": "Rozbaliť menu",
+    "collapseSidebar": "Minimalizovať menu",
+    "openSidebar": "Otvoriť menu",
+    "closeSidebar": "Zavrieť menu",
+    "close": "Zavrieť",
+    "settingsUnavailable": "Nastavenia zatiaľ nie sú dostupné.",
+    "emailUnavailable": "E-mail zatiaľ nie je dostupný.",
+    "favoritesEmpty": "Zatiaľ nemáte žiadne obľúbené položky."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "defaultTheme": "neon-green",
+  "themes": [
+    {
+      "id": "ice-blue",
+      "name": "Ice Blue",
+      "colors": {
+        "background": "#071222",
+        "surface": "#11233A",
+        "primary": "#76D8FF",
+        "text": "#EAF4FF",
+        "text-muted": "#9BB1CC",
+        "border": "#35506B",
+        "surface-hover": "#192E46",
+        "surface-active": "#1B3851",
+        "disabled": "#697B8E",
+        "on-primary": "#071222"
+      }
+    },
+    {
+      "id": "neon-green",
+      "name": "Neon Green",
+      "colors": {
+        "background": "#080D0B",
+        "surface": "#121C17",
+        "primary": "#74FF65",
+        "text": "#E8F2EC",
+        "text-muted": "#9CB3A5",
+        "border": "#355043",
+        "surface-hover": "#1B2A21",
+        "surface-active": "#1E3823",
+        "disabled": "#728078",
+        "on-primary": "#080D0B"
+      }
+    },
+    {
+      "id": "amber-terminal",
+      "name": "Amber Terminal",
+      "colors": {
+        "background": "#14110C",
+        "surface": "#241E14",
+        "primary": "#FFC560",
+        "text": "#FFF2DA",
+        "text-muted": "#C3AB82",
+        "border": "#56462D",
+        "surface-hover": "#302719",
+        "surface-active": "#3D3018",
+        "disabled": "#81745C",
+        "on-primary": "#14110C"
+      }
+    },
+    {
+      "id": "ultraviolet",
+      "name": "Ultraviolet",
+      "colors": {
+        "background": "#100D1C",
+        "surface": "#20182F",
+        "primary": "#C2A0FF",
+        "text": "#F3EDFF",
+        "text-muted": "#B4A3CF",
+        "border": "#4E3D66",
+        "surface-hover": "#2B2140",
+        "surface-active": "#38264F",
+        "disabled": "#7A6E91",
+        "on-primary": "#100D1C"
+      }
+    },
+    {
+      "id": "signal-red",
+      "name": "Signal Red",
+      "colors": {
+        "background": "#140D10",
+        "surface": "#26151B",
+        "primary": "#FF647C",
+        "text": "#FCEEF1",
+        "text-muted": "#C5A3AA",
+        "border": "#5B3442",
+        "surface-hover": "#35202A",
+        "surface-active": "#48232F",
+        "disabled": "#8A6E77",
+        "on-primary": "#140D10"
+      }
+    }
+  ]
+}

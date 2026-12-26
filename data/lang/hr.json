@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "home": "Početna",
+    "about": "O meni",
+    "web-design": "Web dizajn",
+    "applications": "Aplikacije",
+    "games": "Igre",
+    "investing": "Ulaganje",
+    "stock-analysis": "Analiza dionica",
+    "company-reports": "Izvještaji o tvrtkama",
+    "languages": "Jezici",
+    "english": "Engleski",
+    "croatian": "Hrvatski",
+    "tools": "Alati",
+    "contact": "Kontakt"
+  },
+  "header": {
+    "github": "GitHub repozitoriji",
+    "animations": "Animacije",
+    "fullscreen": "Cijeli zaslon",
+    "favorites": "Favoriti",
+    "settings": "Postavke",
+    "support": "Podrži",
+    "email": "E-pošta",
+    "language": "Jezik",
+    "theme": "Tema boja",
+    "search": "Pretraživanje",
+    "searchPlaceholder": "Pretraži…",
+    "enableAnimations": "Uključi animacije",
+    "disableAnimations": "Isključi animacije",
+    "exitFullscreen": "Izađi iz prikaza preko cijelog zaslona"
+  },
+  "support": {
+    "title": "Podrži moj rad",
+    "description": "Ako ti se sviđa moj rad, možeš me podržati.",
+    "payment": "Bitcoin · Lightning Network",
+    "unavailable": "QR kod za plaćanje još nije dostupan."
+  },
+  "ui": {
+    "expandSidebar": "Proširi izbornik",
+    "collapseSidebar": "Sažmi izbornik",
+    "openSidebar": "Otvori izbornik",
+    "closeSidebar": "Zatvori izbornik",
+    "close": "Zatvori",
+    "settingsUnavailable": "Postavke još nisu dostupne.",
+    "emailUnavailable": "E-pošta još nije dostupna.",
+    "favoritesEmpty": "Još nemaš favorita."
+  }
+}

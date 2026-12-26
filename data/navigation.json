@@ -1,0 +1,85 @@
+{
+  "items": [
+    {
+      "id": "home",
+      "labelKey": "nav.home",
+      "icon": "house",
+      "href": "index.php"
+    },
+    {
+      "id": "about",
+      "labelKey": "nav.about",
+      "icon": "user-round",
+      "href": "index.php?page=about"
+    },
+    {
+      "id": "web-design",
+      "labelKey": "nav.web-design",
+      "icon": "code-xml",
+      "children": [
+        {
+          "id": "applications",
+          "labelKey": "nav.applications",
+          "icon": "layout-grid",
+          "href": "index.php?page=applications"
+        },
+        {
+          "id": "games",
+          "labelKey": "nav.games",
+          "icon": "gamepad-2",
+          "href": "index.php?page=games"
+        }
+      ]
+    },
+    {
+      "id": "investing",
+      "labelKey": "nav.investing",
+      "icon": "chart-no-axes-combined",
+      "children": [
+        {
+          "id": "stock-analysis",
+          "labelKey": "nav.stock-analysis",
+          "icon": "chart-candlestick",
+          "href": "index.php?page=stock-analysis"
+        },
+        {
+          "id": "company-reports",
+          "labelKey": "nav.company-reports",
+          "icon": "file-chart-column",
+          "href": "index.php?page=company-reports"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "labelKey": "nav.languages",
+      "icon": "languages",
+      "children": [
+        {
+          "id": "english",
+          "labelKey": "nav.english",
+          "icon": "book-open",
+          "href": "index.php?page=english"
+        },
+        {
+          "id": "croatian",
+          "labelKey": "nav.croatian",
+          "icon": "book-open",
+          "href": "index.php?page=croatian"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "labelKey": "nav.tools",
+      "icon": "wrench",
+      "href": "index.php?page=tools"
+    },
+    {
+      "id": "contact",
+      "labelKey": "nav.contact",
+      "icon": "mail",
+      "href": "index.php?page=contact"
+    }
+  ]
+}

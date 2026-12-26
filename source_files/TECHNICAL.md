@@ -1,0 +1,285 @@
+# miricius – technická architektura a pravidla realizace
+
+Tento dokument navazuje na PROJECT.md, DESIGN.md a AGENTS.md. Stanovuje technické zásady realizace portálu a obsahuje návrh architektury pro první etapu vývoje. Rozhodnutí výslovně označená jako návrh nebo otevřená otázka musí být před jejich zavedením potvrzena. Dokument nepopisuje již ověřený stav zdrojového kódu; k tomu slouží STATUS.md.
+
+## 1. Technologie
+
+| Technologie | Účel |
+| --- | --- |
+| HTML5 | Sémantická struktura stránek a komponent. |
+| CSS | Vzhled, motivy, rozložení, responzivita a animace. |
+| JavaScript (vanilla JS) | Dynamické rozhraní, práce s daty, stav a interakce v prohlížeči. |
+| PHP | Serverová část, opakovaně použitelné části stránek a případné zpracování dat. |
+| JSON | Konfigurace portálu, navigace, motivy a lokalizace. |
+| SVG / WebP | Loga, ikony a další vhodné grafické prostředky. |
+| Git | Verzování zdrojových souborů a projektové dokumentace. |
+
+Nepoužívat aplikační frameworky (např. React, Vue, Angular, Laravel nebo Bootstrap). Preferovat standardní webová API a nativní funkce PHP. Nové externí knihovny, závislosti a služby zavádět pouze po schválení.
+
+Pro základní portál není požadována databáze, účet návštěvníka ani serverové ukládání jeho preferencí. Případné další úložiště se rozhodne samostatně podle potřeb konkrétních modulů. Přesná podporovaná verze PHP a parametry produkčního hostingu nejsou zatím potvrzeny.
+
+## 2. Architektura portálu
+
+Oddělovat čtyři základní vrstvy:
+
+- **Struktura:** HTML/PHP šablony a sémantické komponenty.
+- **Prezentace:** sdílené CSS a CSS proměnné.
+- **Logika:** JavaScript pro klientské interakce a PHP pro serverové funkce.
+- **Data:** konfigurační a obsahové soubory JSON.
+
+Společné rozhraní (horní lišta, levá navigace a hlavní obsah) nesmí být kopírováno a nezávisle udržováno v každé tematické stránce. Data navigace i horní lišty vycházejí z centrální konfigurace.
+
+### 2.1 Návrh způsobu sestavení stránek
+
+Preferovaným návrhem pro první etapu je více samostatných PHP stránek, které sdílejí společné PHP šablony, CSS a JavaScript. JavaScript doplní dynamické chování bez potřeby vyvíjet vlastní klientský router nebo plnohodnotnou SPA.
+
+- Jednotlivé stránky mají vlastní adresu, kterou lze otevřít přímo, uložit nebo sdílet.
+- PHP sestaví základní strukturu ze sdílených částí; navigační a konfigurační data se použijí společně pro celé rozhraní.
+- JavaScript inicializuje preference, interakce a případné změny zobrazení bez zbytečného opětovného načítání stránky.
+- Aktivní položku navigace určit z bezpečného identifikátoru stránky nebo její adresy, nikoli podle přeloženého názvu.
+
+Tento způsob není zatím schválenou implementací. Před vytvořením základní kostry portálu potvrdit způsob směrování a sestavování společných částí, včetně toho, které JSON soubory načítá PHP a které JavaScript. Stejnou logiku zbytečně neimplementovat na obou stranách.
+
+## 3. Adresářová struktura
+
+Následující strom je návrh cílového uspořádání. Uvedené cesty k dokumentaci, logům a konfiguračním souborům vycházejí z projektových podkladů; ostatní adresáře a konkrétní názvy zdrojových souborů jsou návrhem, nikoli ověřeným stavem repozitáře.
+
+```text
+miricius_com/
+├── AGENTS.md
+├── source_files/
+│   ├── PROJECT.md
+│   ├── DESIGN.md
+│   ├── TECHNICAL.md
+│   └── STATUS.md
+├── index.php                # návrh vstupní stránky
+├── includes/                # společné PHP části a šablony
+├── pages/                   # tematické stránky portálu
+├── css/                     # základní styly a komponenty
+├── js/                      # společná klientská logika
+├── data/
+│   ├── config.json
+│   ├── navigation.json
+│   ├── themes.json
+│   └── lang/
+│       ├── sk.json
+│       ├── cs.json
+│       ├── en.json
+│       ├── es.json
+│       ├── it.json
+│       └── hr.json
+└── img/
+    ├── logo.svg
+    ├── logo-m.svg
+    └── donate_LN.webp
+```
+
+- Projektové dokumenty verzovat s kódem; v produkci je nezpřístupňovat jako veřejný webový obsah.
+- Adresáře a soubory provozní části pojmenovávat konzistentně, přednostně malými písmeny bez mezer a diakritiky; existující schválené názvy (např. `donate_LN.webp`) neměnit.
+- Nevytvářet prázdné soubory a složité adresářové struktury jen kvůli budoucím funkcím.
+- Cesty k samostatným aplikacím a hrám se upřesní podle pravidel jejich integrace.
+- Odkazy na prostředky musí fungovat i z vnořených stránek; nespoléhat na to, že aktuální URL vždy odpovídá kořenu webu. Způsob určení základní veřejné cesty zvolit při návrhu směrování.
+
+## 4. Centrální konfigurace
+
+### 4.1 Zdroje dat
+
+| Soubor | Odpovědnost |
+| --- | --- |
+| `data/config.json` | Obecné nastavení portálu, cesty k datům a prostředkům, horní lišta, podporované jazyky, preference, rozměry společného rozhraní a podpora tvorby. |
+| `data/navigation.json` | Hierarchická struktura a pořadí položek navigace. |
+| `data/themes.json` | Dostupné barevné motivy, jejich identifikátory a barevné role. |
+| `data/lang/*.json` | Lokalizované texty uživatelského rozhraní. |
+
+JSON soubory ukládat v UTF-8 bez komentářů a neplatných koncových čárek. Při načítání ověřovat existenci očekávaných polí, typy hodnot a platnost identifikátorů. Konfigurace používaná na klientovi je veřejná: nesmí obsahovat citlivé údaje ani tajné klíče.
+
+### 4.2 Konfigurační skupiny
+
+Dostupný návrh `config.json` používá tyto skupiny. Jejich názvy a strukturu bez důvodu neměnit:
+
+| Klíč | Obsah |
+| --- | --- |
+| `site` | Název a cesty k logům a faviconě. |
+| `data` | Cesty k souborům motivů a navigace. |
+| `localization` | Výchozí a záložní jazyk, seznam jazyků a jejich soubory. |
+| `header.items` | Definice ovládacích prvků a jejich pořadí. |
+| `support` | Způsob podpory, QR obrázek a překladové klíče. |
+| `preferences` | Klíče lokálního úložiště a výchozí hodnoty. |
+| `layout` | Konfigurovatelné rozměry rozhraní. |
+
+Jazykové soubory jsou v adresáři `data/lang/` v souladu s PROJECT.md a aktualizovaným souborem `config.json`.
+
+### 4.3 Navigace a horní lišta
+
+- Navigaci sestavovat z položek JSON, případné podpoložky zpracovávat genericky. Identifikátory musejí být jedinečné, pořadí vychází z dat.
+- Popisky hledat podle `labelKey`, nikoli ukládat duplicitní překlady do HTML.
+- Ovládací prvky horní lišty vytvářet podle definic v `header.items`. Dostupný návrh konfigurace rozlišuje typy `link`, `toggle`, `popover`, `button`, `select` a `search`; typ musí používat odpovídající sémantický HTML prvek.
+- `enabled: false` znamená, že ovládací prvek nesmí provádět svou akci. Není dovoleno předstírat hotovou funkcionalitu.
+- Odkazy, ikony a akce odvozovat pouze z povolených a ověřených hodnot. Bezpečné mapování identifikátorů na známou logiku je vhodnější než vykonávání libovolného řetězce z JSON.
+- Externí odkazy otevírané v nové kartě zabezpečit proti nežádoucímu přístupu k původnímu oknu.
+
+## 5. Lokalizace
+
+Podporované jazyky a výchozí nastavení určuje PROJECT.md. Slovenština (`sk`) je výchozím i záložním jazykem.
+
+Technické zásady:
+
+- Používat jednotné stabilní překladové klíče a shodnou hierarchii objektů ve všech jazykových souborech. Dostupné překlady využívají např. skupiny `nav`, `header`, `support` a `ui`.
+- Tečkovaný klíč (např. `header.searchPlaceholder`) odkazuje na odpovídající hodnotu v hierarchii JSON.
+- Chybějící překlad ve zvoleném jazyce dohledat ve slovenském souboru. Pokud chybí i tam, zobrazit kontrolovanou náhradní hodnotu a umožnit diagnostiku chybějícího klíče; nerozbít celé rozhraní.
+- Při změně jazyka aktualizovat texty, titulky, placeholdery, tooltipy, přístupné názvy a atribut `lang` na elementu `html`.
+- Hodnoty z JSON vkládat jako text; nevykonávat ani automaticky nezpracovávat překlady jako HTML.
+- Nástroj pro kontrolu překladů nebo ruční kontrola má porovnat sadu klíčů a typy hodnot se slovenským souborem.
+- Překlad autorského obsahu řešit samostatně; společná lokalizace nemá automaticky měnit význam nebo text nezávislých projektů.
+
+## 6. Barevné motivy a CSS
+
+Barevné role, ID a pořadí motivů jsou definovány v DESIGN.md. Výchozí je Ice Blue (`ice-blue`). Provozní hodnoty načítat z `data/themes.json`.
+
+- Motiv aplikovat na nejvyšší společný prvek portálu, např. element `html`, pomocí CSS custom properties.
+- Návrh konvence: role `background`, `primary`, `text-muted` apod. mapovat na `--color-background`, `--color-primary`, `--color-text-muted` apod. Zachovat konzistentní mapování pro všechny motivy; při existující jiné dohodnuté konvenci ji nepřepisovat.
+- Styly komponent odkazují na proměnné pomocí `var()`. Při změně motivu není potřeba měnit třídy všech komponent ani jejich jednotlivé styly.
+- Rozměry definované v `config.json` převést na odpovídající CSS proměnné. Typografii, mezery, zaoblení a přechody sjednotit ve sdílených CSS proměnných.
+- Mobilní breakpoint 768 px vychází z DESIGN.md a `layout.mobileBreakpointPx`. CSS custom properties nelze použít jako běžnou hodnotu podmínky `@media`; způsob udržení breakpointu v CSS a případném JavaScriptu v souladu se schválenou konfigurací vyřešit při implementaci. Hodnoty neduplikovat bez jasné kontroly jejich shody.
+- Pokud motiv nelze načíst, použít dostupný bezpečný výchozí motiv a zachovat čitelnost rozhraní. Způsob počátečního nastavení barev má předcházet výraznému probliknutí jiného motivu.
+
+Primární písmo je Ubuntu Mono, volitelně JetBrains Mono pro kód. Konkrétní způsob hostování fontů (lokální soubory nebo schválený externí zdroj) a technika obarvení SVG loga jsou otevřené otázky. Vždy zajistit monospace fallback.
+
+Používat jednotnou sadu liniových ikon vytvořených jako lokální SVG soubory uložené v projektu. Ikony se nesmějí při běhu portálu načítat z externí služby nebo CDN. Dostupná konfigurace obsahuje identifikátory jako `github`, `zap`, `bookmark` a `palette`; mapovat je na příslušné lokální SVG soubory. Přesné umístění souborů a způsob vykreslování upřesnit při implementaci ikon. Nepoužívat neověřený identifikátor jako libovolnou cestu k souboru.
+
+## 7. Preference návštěvníka a stav
+
+Pro ukládání lokálních preferencí používat nativní API `localStorage`. Klíče vycházejí z dostupné konfigurace `preferences.storageKeys`:
+
+| Klíč | Typ hodnoty | Výchozí hodnota |
+| --- | --- | --- |
+| `miricius.theme` | ID motivu | `ice-blue` |
+| `miricius.language` | ID jazyka | `sk` |
+| `miricius.sidebarCollapsed` | boolean | `false` |
+| `miricius.animationsEnabled` | boolean | `true` |
+| `miricius.favorites` | pole stabilních ID položek (návrh) | prázdné pole |
+
+Hodnoty ukládat a načítat prostřednictvím společné logiky. Při práci s localStorage respektovat, že vrací řetězce; objektové hodnoty a booleany bezpečně serializovat, deserializovat a validovat. Neplatná nebo zastaralá hodnota se nahradí výchozí hodnotou, nedostupnost úložiště nesmí zablokovat web.
+
+Mobilní dočasné otevření navigace oddělit od trvalé preference její minimalizace na desktopu. Stav režimu celé obrazovky sledovat podle skutečného stavu prohlížeče, nikoli podle uloženého nastavení. Struktura a chování oblíbených položek budou potvrzeny při jejich implementaci.
+
+## 8. Funkce společného rozhraní
+
+- Ovládací prvky mají používat standardní HTML a pouze nezbytnou JavaScriptovou logiku.
+- Rozbalovací nabídky, dialogy a navigace musejí konzistentně řídit otevřený stav, klávesnicový fokus a přístupné atributy.
+- Pro celou obrazovku je navrženo standardní Fullscreen API; pokud není dostupné nebo požadavek selže, zachovat funkčnost portálu a zobrazit odpovídající stav.
+- Animace ovládat společným stavem a CSS; respektovat `prefers-reduced-motion`. Je-li část animace implementována v JS nebo SVG, musí rovněž reagovat na vypnutí. Nevytvářet animace, které znemožní ovládání.
+- SUPPORT načítá schválený QR obrázek podle konfigurace. Pokud chybí, zobrazí lokalizovanou informaci o nedostupnosti. Nepoužívat smyšlený QR kód, platební adresu, LNURL ani tajné údaje. Portál nemusí zpracovávat platby sám.
+- Konkrétní implementace fulltextového vyhledávání a oblíbených položek není schválena. Vyhledávání se nemá vydávat za plně funkční pouze tím, že existuje pole nebo filtr navigace.
+- Neaktivní nastavení nesmí provádět nedokončené akce.
+
+## 9. Integrace samostatných aplikací a her
+
+Jednotlivé projekty mají mít vlastní adresář a repozitář a nemají záviset na interní implementaci portálu.
+
+### 9.1 Návrh integrace pomocí iframe
+
+Pro samostatné projekty je navrženo jejich zobrazení pomocí elementu `iframe` v obsahové oblasti portálu. Výhodou je oddělení DOM, CSS a JavaScriptu jednotlivých projektů při zachování společného rozhraní portálu.
+
+- Každý projekt má svou vstupní URL a musí být pokud možno samostatně spustitelný.
+- Iframe musí mít přístupný název, vhodné rozměry a řešení případného posuvu; projekty musí být použitelné na dostupné ploše.
+- Používat povolené zdroje, nikoli libovolné adresy z uživatelských vstupů. Použitá sandbox a permissions nastavení přizpůsobit požadovaným funkcím konkrétního projektu.
+- Iframe samo o sobě nezaručuje bezpečnost. Zejména u obsahu ze stejného originu posoudit potřebnou izolaci; u externích projektů respektovat jejich povolení k vložení.
+- Pokud bude potřeba přenášet jazyk nebo motiv z portálu do projektu, použít dokumentované rozhraní. Pro komunikaci mezi okny může sloužit `postMessage` s konkrétním cílovým originem a kontrolou originu, zdroje a formátu přijímané zprávy.
+- Samostatný projekt si může řídit vlastní styly, data a interní stav. Změny na portálu mu nesmějí svévolně přepisovat konfiguraci.
+
+Způsob integrace pomocí iframe je návrh k potvrzení, nikoli pevně schválené řešení. Umístění projektů na hostingu, manifest jejich metadat, případná komunikace s portálem a pravidla samostatného nasazení se upřesní před integrací prvního projektu.
+
+## 10. Konvence zdrojového kódu
+
+### HTML a PHP
+
+- Používat sémantické značky, jedno hlavní obsahové místo, logickou hierarchii nadpisů a přístupné popisky.
+- Odkaz používat pro navigaci, tlačítko pro akci. Formulářová pole propojovat s popisky.
+- Sdílené části PHP oddělit od obsahu jednotlivých stránek. Nevkládat do šablon rozsáhlou aplikační logiku.
+- PHP soubory vkládat pomocí známých lokálních cest, nikoli přímo podle neověřeného parametru z URL.
+- Hodnoty zapisované do HTML odpovídajícím způsobem escapovat.
+
+### CSS
+
+- Sdílené proměnné, rozložení a komponenty držet v přehledných logických blocích; soubory rozdělovat podle potřeby.
+- Preferovat nízkou specificitu, znovupoužitelné třídy a předvídatelné pořadí stylů. Nepoužívat `!important` jako běžný způsob oprav.
+- Velikosti textu řešit jednotnými proměnnými a vhodným `clamp()`; responzivní rozložení řešit prostřednictvím Grid, Flexbox a cílených media queries.
+- Pravidla focus-visible, hover, aktivních a vypnutých stavů, rozměry a vizuální parametry přebírat z DESIGN.md.
+
+### JavaScript
+
+- Kód členit podle odpovědnosti; preferovat malé funkce a jasně pojmenované moduly. Návrhem je použití nativních ES modulů tam, kde zjednoduší údržbu.
+- Preferovat `const` a `let`, striktní porovnávání, nativní události a standardní webová API.
+- Nepřidávat zbytečné globální proměnné ani opakovaná načítání stejných dat.
+- Oddělit načtení a validaci dat, stav aplikace, vykreslení a obsluhu událostí.
+- Asynchronní požadavky ošetřit včetně neúspěšného HTTP stavu, neplatného JSON a nedostupnosti sítě.
+- Pro změny DOM preferovat bezpečné DOM metody a `textContent`; nepoužívat `eval()` ani nevkládat nedůvěryhodný obsah přes `innerHTML`.
+
+### Obecné konvence
+
+Používat čitelné a konzistentní názvy proměnných, funkcí a CSS tříd. Návrh pro nový kód: anglické identifikátory, camelCase v JS, kebab-case v CSS a jednotné odsazení. Přesný formát sjednotit podle skutečného repozitáře před první implementací. Komentáře mají vysvětlovat zejména důvod neobvyklého řešení, nikoli mechanicky opakovat kód.
+
+## 11. Bezpečnost a robustnost
+
+- Produkční web provozovat přes HTTPS.
+- Vstupní údaje kontrolovat podle očekávaného typu, rozsahu a účelu. Pokud se zpracovávají na serveru, klientská validace nenahrazuje serverovou.
+- Nedůvěryhodný obsah escapovat podle kontextu, omezovat URL na očekávaná schémata a nepoužívat vstup jako cestu, příkaz nebo HTML bez ověření.
+- Nepublikovat Git metadata, interní projektové dokumenty, neveřejné konfigurační soubory ani tajné klíče. Před nasazením ověřit skutečný veřejný kořen a omezení přístupu.
+- Klientská konfigurace a localStorage neslouží k ukládání hesel či citlivých osobních údajů.
+- Při budoucím zavedení serverových formulářů, API nebo databáze samostatně posoudit CSRF, autorizaci, omezení vstupů, bezpečné dotazy a další relevantní ochrany.
+- V produkci nezobrazovat uživatelům technické detaily PHP výjimek, absolutní serverové cesty nebo neveřejná data.
+- Preferovat co nejméně externích závislostí a síťových požadavků. Bezpečnostní hlavičky včetně CSP navrhnout podle skutečně používaných prostředků a vložených projektů.
+
+Při chybě konfigurace, motivů, překladů nebo obrázků se má zobrazit srozumitelný náhradní stav. Chybná dílčí komponenta nesmí bezdůvodně zablokovat zbytek portálu. Diagnostické zprávy mají pomoci identifikovat problém, nikoli vystavovat citlivé informace.
+
+## 12. Výkon, přístupnost a kompatibilita
+
+- Načítat pouze potřebný JavaScript, CSS, fonty a obrázky. Obrázky vhodně komprimovat, uvádět jejich rozměry a odložené načítání použít tam, kde nebrzdí prvotní zobrazení.
+- Při změně stavu aktualizovat jen dotčené prvky; zbytečně znovu nesestavovat celé rozhraní.
+- Animace používat střídmě a pro vhodné efekty preferovat vlastnosti `transform` a `opacity`.
+- Zachovat funkčnost při změně velikosti okna, zoomu, orientace telefonu a zvoleného jazyka.
+- Přístupnost cílit podle DESIGN.md na WCAG 2.2 AA: sémantika, klávesnice, fokus, čitelnost a reakce na omezený pohyb.
+- Nativní webová API používat s kontrolou dostupnosti tam, kde může chybět podpora.
+- Konkrétní seznam podporovaných verzí prohlížečů bude stanoven podle cílového prostředí; před nasazením ověřit minimálně běžné desktopové a mobilní prohlížeče.
+
+## 13. Vývoj, nasazení a kontrola
+
+Pro vývoj lze použít lokální PHP server, případně nakonfigurované vývojové prostředí s odpovídající verzí PHP. Samotný statický Live Server nezpracovává PHP. Před použitím lokálního nebo produkčního prostředí ověřit kořen webu, PHP runtime a potřebné možnosti hostingu.
+
+Kontroly před předáním ucelené etapy přizpůsobit rozsahu změn:
+
+- syntaxe PHP a JavaScriptu a validita JSON;
+- načtení konfiguračních souborů, obrázků, fontů a odkazů;
+- přímé otevření a obnovení jednotlivých stránek;
+- shoda překladových klíčů, všech šest jazyků a fallback;
+- všech pět motivů, výchozí motiv a uložené preference;
+- obě šířky navigace, mobilní breakpoint a dotykové ovládání;
+- chybové stavy, nedostupnost lokálního úložiště, Fullscreen API a vypnutí animací;
+- ovládání klávesnicí, čitelnost, přístupné názvy a konzole prohlížeče;
+- u vložených aplikací komunikace, izolace a velikost obsahové oblasti;
+- před nasazením ověření, že nejsou veřejně dostupné interní soubory a citlivá data.
+
+Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implementace, výsledky opravdu provedených testů a další kroky zaznamenávat v STATUS.md.
+
+## 14. Technická rozhodnutí
+
+### 14.1 Schválená rozhodnutí
+
+- **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Přesné umístění a způsob vykreslování se doladí při implementaci.
+- **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
+
+### 14.2 Otevřená rozhodnutí
+
+Otevřené otázky není nutné vyřešit všechny před zahájením vývoje. Rozhodnutí přijímat postupně, vždy před realizací etapy, která na nich závisí. Zachovat původní čísla bodů pro návaznost na předchozí návrh.
+
+| Bod | Otevřené rozhodnutí | Kdy řešit |
+| --- | --- | --- |
+| 1 | Směrování stránek a způsob sestavení společného rozhraní (návrh: více PHP stránek se sdílenými šablonami). | Při návrhu základní kostry portálu. |
+| 2 | Konečné členění adresářů a souborů, načítání JSON a veřejná základní cesta. | Při návrhu základní kostry portálu. |
+| 3 | Konvence CSS proměnných, obarvení loga, technika animace a hosting písem. | Při realizaci designového systému, loga a animací; podle potřeby po dílčích krocích. |
+| 6 | Způsob vkládání samostatných aplikací a her (návrh: iframe), jejich adresy a případné datové rozhraní. | Před integrací prvního samostatného projektu. |
+| 7 | Podporovaná verze PHP, produkční hosting a pravidla nasazení. | Verzi PHP ověřit před implementací serverové části; podmínky hostingu a nasazení nejpozději před publikováním. |
+| 8 | Indexace fulltextového vyhledávání a konkrétní chování budoucích funkcí. | Při návrhu jednotlivých funkcí. |
+
+Před každou etapou předložit potřebná otevřená rozhodnutí uživateli, včetně doporučeného řešení a důležitých alternativ, pokud existují. Po schválení příslušného řešení tento dokument aktualizovat a přesunout rozhodnutí mezi schválená. Uvedené návrhy nepovažovat za hotovou implementaci či povolení k nevyžádané změně existujícího kódu.

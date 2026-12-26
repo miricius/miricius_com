@@ -1,0 +1,262 @@
+# miricius – vizuální identita a designový systém
+
+Tento dokument stanovuje vizuální pravidla pro osobní webový portál miricius. Navazuje na funkční požadavky v PROJECT.md a pravidla spolupráce v AGENTS.md. Popisuje schválený cílový vzhled, nikoli stav implementace. Technické detaily realizace patří do TECHNICAL.md.
+
+## 1. Vizuální identita
+
+Vizuální styl portálu vychází z moderní technologické, hackerské a terminálové estetiky. Má působit osobitě, čistě, současně a profesionálně, nikoli jako přeplněná imitace terminálu.
+
+Základní principy:
+
+- Tmavé rozhraní s výraznou akcentní barvou podle zvoleného motivu.
+- Jednoduché geometrické tvary, jemné okraje a mírně zaoblené rohy.
+- Přehledná hierarchie informací, dostatek prostoru mezi prvky a konzistentní zarovnání.
+- Liniové ikony a střídmé dekorativní prvky.
+- Decentní neonové efekty, zejména u loga a aktivních prvků; záře ani animace nesmějí snižovat čitelnost.
+- Vizuální jednotnost společného rozhraní napříč tematickými stránkami.
+- Obsah, nástroje a aplikace mají mít přednost před vizuálními efekty.
+
+Všech pět motivů používá stejné rozložení, typografii, tvarosloví a komponenty. Při změně motivu se mění barevnost, nikoli struktura rozhraní.
+
+## 2. Logo a branding
+
+Název značky se zapisuje vždy jako `miricius`, výhradně malými písmeny.
+
+| Varianta | Soubor | Použití |
+| --- | --- | --- |
+| Hlavní logo | `img/logo.svg` | Horní lišta a další vhodná místa pro zobrazení celé značky. |
+| Kompaktní logo (m) | `img/logo-m.svg` | Prostorově omezená použití, zejména favicon. |
+
+Používat schválená vlastní loga s hackerskou estetikou, nikoli nahrazovat jejich kresbu běžným písmem. Zachovávat proporce, tvar, dostatek volného prostoru kolem loga a dobrou rozpoznatelnost při zmenšení.
+
+Barevné zobrazení loga má odpovídat aktivnímu motivu. Konkrétní způsob aplikace barev musí respektovat konstrukci SVG a bude řešen při implementaci. Je-li logo animované, musí být čitelné také bez animace. Animace je popsána v kapitole 11.
+
+## 3. Barevné motivy
+
+### 3.1 Pořadí a výchozí motiv
+
+| Pořadí | Název | ID motivu |
+| --- | --- | --- |
+| 1 | Ice Blue (výchozí) | `ice-blue` |
+| 2 | Neon Green | `neon-green` |
+| 3 | Amber Terminal | `amber-terminal` |
+| 4 | Ultraviolet | `ultraviolet` |
+| 5 | Signal Red | `signal-red` |
+
+Výchozí motiv je Ice Blue. Při první návštěvě nebo při nedostupnosti platné preference se použije tento motiv. Při dalších návštěvách se respektuje uložená volba návštěvníka.
+
+Pořadí uvedené v tabulce odpovídá požadovanému pořadí nabídky motivů. Návštěvník mění motiv prostřednictvím horní lišty.
+
+### 3.2 Barevné palety
+
+Zdroj provozních hodnot je `data/themes.json`. Následující tabulka dokumentuje barevnou paletu pěti motivů v požadovaném pořadí.
+
+| Barevná role | Ice Blue | Neon Green | Amber Terminal | Ultraviolet | Signal Red |
+| --- | --- | --- | --- | --- | --- |
+| `background` | #071222 | #080D0B | #14110C | #100D1C | #140D10 |
+| `surface` | #11233A | #121C17 | #241E14 | #20182F | #26151B |
+| `primary` | #76D8FF | #74FF65 | #FFC560 | #C2A0FF | #FF647C |
+| `text` | #EAF4FF | #E8F2EC | #FFF2DA | #F3EDFF | #FCEEF1 |
+| `text-muted` | #9BB1CC | #9CB3A5 | #C3AB82 | #B4A3CF | #C5A3AA |
+| `border` | #35506B | #355043 | #56462D | #4E3D66 | #5B3442 |
+| `surface-hover` | #192E46 | #1B2A21 | #302719 | #2B2140 | #35202A |
+| `surface-active` | #1B3851 | #1E3823 | #3D3018 | #38264F | #48232F |
+| `disabled` | #697B8E | #728078 | #81745C | #7A6E91 | #8A6E77 |
+| `on-primary` | #071222 | #080D0B | #14110C | #100D1C | #140D10 |
+
+### 3.3 Význam barevných rolí
+
+| Role | Použití |
+| --- | --- |
+| `background` | Základní pozadí portálu a hlavní obsahové oblasti. |
+| `surface` | Horní a levá lišta, karty, nabídky, dialogy a další oddělené povrchy. |
+| `primary` | Akcent, aktivní navigace, zvýraznění, hlavní akce a odkazy. |
+| `text` | Hlavní texty, nadpisy a běžné ikony. |
+| `text-muted` | Doplňující informace a sekundární popisky. |
+| `border` | Jemné okraje a oddělovače. |
+| `surface-hover` | Pozadí interaktivního prvku při najetí ukazatelem. |
+| `surface-active` | Pozadí vybraného nebo aktivního prvku. |
+| `disabled` | Neaktivní, nedostupné ovládací prvky. |
+| `on-primary` | Text a ikony na plné ploše v barvě `primary`. |
+
+Barvy motivů nesmějí být zapisovány opakovaně napevno do stylů jednotlivých komponent. Komponenty mají používat společné CSS proměnné odpovídající barevným rolím aktivního motivu. Konkrétní způsob jejich načítání bude popsán v TECHNICAL.md.
+
+Akcentní barva má být používána účelně. Barevné indikátory chyb či dalších stavů nesmějí být zaměňovány s akcentem tématu (například červený motiv s chybovým stavem).
+
+## 4. Typografie
+
+### 4.1 Rodiny písma
+
+| Účel | Písmo |
+| --- | --- |
+| Základní písmo celého portálu | Ubuntu Mono |
+| Zobrazování počítačového kódu (volitelně) | JetBrains Mono |
+| Náhradní písmo | Systémové monospace písmo |
+
+Ubuntu Mono je primárním písmem rozhraní, a tedy také navigace, ovládacích prvků, formulářů, nadpisů a běžného textového obsahu. JetBrains Mono lze použít pro bloky zdrojového kódu a řádkové ukázky kódu; není druhým běžným písmem rozhraní. Logo zůstává samostatným grafickým prvkem.
+
+Písma musí podporovat znaky všech šesti jazykových variant portálu, včetně diakritiky.
+
+### 4.2 Hierarchie textu
+
+- Nadpis stránky (H1) je nejvýraznější textový prvek v obsahové oblasti.
+- Nadpisy sekcí (H2) a podsekcí (H3) postupně vytvářejí nižší úrovně hierarchie.
+- Běžný text má zůstat dobře čitelný i v delších odstavcích.
+- Navigace a ovládací prvky používají konzistentní velikosti a váhy.
+- Doplňkový text může být menší a použít sekundární barvu, ale nesmí být nečitelný.
+- Zvýraznění používat střídmě; nespoléhat pouze na barvu.
+
+Velikosti písem, řádkování a váhy mají být řízené sdílenými CSS proměnnými. Tam, kde je to vhodné, využít plynule responzivní velikosti pomocí `clamp()`. Přesné hodnoty typografické stupnice budou stanoveny při prvním vizuálním prototypu; nejsou zde bez dalšího schválení fixovány.
+
+Delší texty musí umožňovat zalomení; ukázky kódu mají mít vhodné řešení přesahu, aby nezpůsobily vodorovný posuv celého portálu.
+
+## 5. Základní rozložení portálu
+
+Společné rozhraní tvoří horní lišta, levá navigace a hlavní obsahová oblast. Všechny části mají vizuálně tvořit jeden celek.
+
+### 5.1 Horní lišta
+
+Fixní lišta v horní části obrazovky má výšku 72 px. Vlevo je hlavní logo, vpravo jsou ovládací prvky společného rozhraní. Vyhledávání je umístěno vpravo.
+
+Ovládací prvky jsou vizuálně sjednocené, mají obdobné zarovnání, dostatečné mezery a srozumitelné popisky či tooltipy. Viditelný text SUPPORT zůstává zachován. Neaktivní nastavení je vizuálně odlišeno od funkčních prvků. Obsah a pořadí ovládacích prvků vychází z projektové konfigurace.
+
+### 5.2 Levá navigace
+
+Rozbalená navigace má šířku 240 px, minimalizovaná 64 px.
+
+- Rozbalený stav: ikony a textové názvy položek.
+- Minimalizovaný stav: pouze ikony při zachování přístupu k položkám a jejich názvům prostřednictvím popisků.
+- Aktivní položka: zřetelné zvýraznění pomocí akcentní barvy a aktivního povrchu.
+- Skupiny s podpoložkami: čitelně rozlišené, s indikací rozbaleného nebo sbaleného stavu.
+- Navigace má být vizuálně oddělena od hlavního obsahu jemným okrajem či změnou povrchu.
+
+### 5.3 Hlavní obsahová oblast
+
+Obsahová oblast využívá prostor zbývající pod horní lištou a vedle navigace. Při změně šířky navigace se jí přizpůsobí. Žádná důležitá část obsahu nesmí být překrytá fixními prvky portálu.
+
+Konkrétní vnitřní uspořádání se může lišit podle tematické stránky, přičemž zůstávají zachovány základní designové principy. Samostatné aplikace a hry mohou mít vlastní specifické vizuální potřeby; společné rozhraní portálu se nemá měnit.
+
+## 6. Responzivní design
+
+Web musí být použitelný na počítači, tabletu i mobilním telefonu.
+
+- Na větších obrazovkách se využívá plnohodnotná horní lišta, levá navigace a obsahová oblast.
+- Na menších obrazovkách se navigace a horní lišta přizpůsobují dostupnému prostoru; zachovávají dostupnost všech požadovaných funkcí.
+- Mobilní breakpoint je 768 px. Rozhraní nemá vytvářet vodorovný posuv celé stránky.
+- Na úzkých displejích se ovládací prvky nesmějí nepřehledně překrývat ani zmenšovat na obtížně ovladatelnou velikost.
+- Textová pole, karty, nabídky a dialogy se přizpůsobují dostupné šířce. Delší překlady nesmějí způsobovat ořezávání podstatného textu.
+- Dotykové ovládání musí fungovat i bez najetí ukazatelem (hover).
+
+Konkrétní mobilní uspořádání ovládacích prvků a způsob zobrazení nabídky se doladí při návrhu responzivního prototypu.
+
+## 7. Mezery, rozměry a tvarosloví
+
+### 7.1 Schválené rozměry
+
+Následující hodnoty odpovídají konfiguraci `layout` v `data/config.json`.
+
+| Prvek | Hodnota | Konfigurační klíč |
+| --- | ---: | --- |
+| Výška horní lišty | 72 px | `headerHeightPx` |
+| Šířka rozbalené navigace | 240 px | `sidebarExpandedWidthPx` |
+| Šířka minimalizované navigace | 64 px | `sidebarCollapsedWidthPx` |
+| Velikost navigačních ikon | 24 px | `navigationIconSizePx` |
+| Šířka vyhledávání na desktopu | 260 px | `desktopSearchWidthPx` |
+| Mobilní breakpoint | 768 px | `mobileBreakpointPx` |
+
+Jde o základní konfigurační hodnoty; na menších obrazovkách se musí respektovat dostupný prostor.
+
+### 7.2 Obecná pravidla
+
+- Používat jednotný systém mezer, vnitřních odsazení, velikostí a poloměrů zaoblení.
+- Mezi samostatnými bloky ponechávat větší mezery než mezi prvky jednoho bloku.
+- Interaktivní prvky a související komponenty zarovnávat konzistentně.
+- Preferovat tenké, decentní okraje a mírné zaoblení; vyhnout se těžkým stínům nebo přehnané neonové záři.
+- Přesné hodnoty dalších mezer, poloměrů a stínů budou stanoveny při vizuálním prototypování a následně sjednoceny v CSS proměnných.
+
+## 8. Ikonografie
+
+Používat jednotnou sadu jednoduchých liniových ikon. Ikony mají mít konzistentní velikost, tloušťku tahů a optické zarovnání. Navigační ikony mají základní velikost 24 px.
+
+Ikony se barevně řídí stavem prvku a aktivním motivem. Dekorativní ikony nemají soutěžit s důležitým obsahem. U samostatných ikonových tlačítek musí být zřejmá jejich funkce i bez viditelného textu, například z přístupného názvu a tooltipu.
+
+Jednotlivé položky navigace a horní lišty používají ikony určené konfigurací. Konkrétní technická volba sady ikon a způsob vykreslování patří do TECHNICAL.md.
+
+## 9. Společné UI komponenty
+
+Všechny společné komponenty mají respektovat barvy, typografii, tvarosloví a interaktivní stavy designového systému.
+
+| Komponenta | Vizuální pravidlo |
+| --- | --- |
+| Hlavní tlačítko | Výrazná akcentní plocha `primary` s textem `on-primary`. |
+| Vedlejší tlačítko | Tmavý povrch nebo transparentní pozadí, jemný okraj a čitelný popisek. |
+| Ikonové tlačítko | Jednotný tvar a zarovnání, zřetelná reakce na interakci. |
+| Navigační položka | Ikona a případný text; aktivní položka zůstává rozpoznatelná. |
+| Karta | Povrch `surface`, jemný okraj, mírné zaoblení a přiměřené vnitřní odsazení. |
+| Formulářové pole | Tmavý povrch, čitelný obsah, viditelný popisek a zřetelný fokus. |
+| Vyhledávací pole | Konzistentní formulářový prvek s ikonou vyhledávání. |
+| Rozbalovací nabídka | Tmavý oddělený povrch, jemný okraj; aktivní a vybrané položky jsou rozlišitelné. |
+| Dialog / popover | Vizuálně oddělený povrch s jasnou hierarchií, možností zavření a dostatkem prostoru. |
+| Tooltip | Kompaktní, čitelný popisek, který nepřekrývá ovládání déle, než je potřeba. |
+| Oddělovač | Jemná linie v barvě `border`, případně prostorové oddělení. |
+
+Nabídka jazyků a motivů má zřetelně indikovat aktuální výběr. Volič motivu má umožnit vizuálně rozlišit jednotlivé motivy. Nabídka SUPPORT zobrazuje platební QR kód v čitelné, dostatečně kontrastní podobě bez barevných filtrů, animací či efektů narušujících jeho skenování. Ostatní funkcionalita vychází z PROJECT.md.
+
+Konkrétní podoba specializovaných komponent jednotlivých aplikací a her se stanoví při návrhu těchto projektů.
+
+## 10. Interaktivní stavy
+
+Interaktivní prvky mají vždy poskytovat viditelnou zpětnou vazbu. Stav musí být konzistentní napříč všemi pěti motivy.
+
+| Stav | Pravidlo zobrazení |
+| --- | --- |
+| Výchozí | Čitelné texty a ikony, standardní povrch dle typu komponenty. |
+| Hover | Jemná změna povrchu využívající `surface-hover` nebo odpovídající změna akcentního tlačítka. |
+| Stisknutí | Krátká zřetelná vizuální reakce, nezávislá na trvale vybraném stavu. |
+| Vybraný / aktivní | Trvalé zvýraznění pomocí `surface-active` a/nebo `primary`, doplněné další viditelnou indikací podle typu prvku. |
+| Focus-visible | Dobře viditelný indikátor fokusu pro ovládání klávesnicí. |
+| Disabled | Odlišená barevnost pomocí `disabled`; prvek se nechová jako aktivní ovládací prvek. |
+
+Hover nesmí být jediným zdrojem důležitých informací nebo jedinou cestou k funkci. Změny stavů nemají nežádoucím způsobem měnit velikost a polohu okolních prvků.
+
+Stavy jako chyba, úspěch a upozornění se mají odlišovat také textem nebo ikonou, nikoli pouze barvou. Jejich konkrétní paleta bude řešena při potřebě příslušných komponent.
+
+## 11. Animace
+
+Animace podporují technologickou identitu webu, ale jsou doplňkem, nikoli podmínkou jeho funkčnosti.
+
+### 11.1 Animace loga
+
+Schválené logo s hackerskou estetikou má používat dvě fáze:
+
+1. **Úvodní animace (intro):** krátká animace při úvodním zobrazení loga, která představí značku.
+2. **Klidová animace (idle):** jemná opakující se animace po dokončení úvodní fáze.
+
+Klidová fáze nesmí působit rušivě při čtení nebo používání portálu. Logo zůstává rozpoznatelné v klidovém stavu a po vypnutí animací. Není zatím závazně stanoveno, zda bude animace realizována uvnitř SVG, pomocí CSS či kombinací vhodných technik; tento detail se rozhodne při realizaci.
+
+### 11.2 Animace rozhraní
+
+- Plynulé, nenápadné přechody mezi interaktivními stavy a při změnách rozložení.
+- Rozbalování nabídek a navigace může být animované, ale nesmí zdržovat ovládání.
+- Neonové efekty, případné probliknutí či jiné technické efekty používat pouze decentně. Vyhnout se rychlému blikání a vizuálnímu chaosu.
+- Přesné časy, křivky a parametry animací budou doladěny při implementaci.
+
+### 11.3 Vypnutí animací
+
+Animace jsou ve výchozím stavu zapnuté. Ovládací prvek v horní liště je umožňuje vypnout a znovu zapnout. Preference se zachovává lokálně.
+
+Po vypnutí animačních efektů musí zůstat dostupné všechny funkce i viditelná zpětná vazba stavů. Respektovat také systémovou preferenci omezeného pohybu (`prefers-reduced-motion`) a nezobrazovat zbytečné pohybové efekty uživatelům, kteří o jejich omezení požádali.
+
+## 12. Přístupnost a vizuální kontrola
+
+- Zajistit dostatečný kontrast textu vůči skutečnému pozadí a kontrast důležitých ovládacích prvků ve všech motivech. Jako cíl používat WCAG 2.2 AA.
+- Běžný text má mít kontrast alespoň 4,5 : 1, velký text alespoň 3 : 1; relevantní netextové prvky mají splnit požadovaný kontrast 3 : 1. Slabé dekorativní okraje nesmějí být jedinou indikací hranice ovládacího prvku, pokud takový kontrast nezajišťují.
+- Zajistit čitelnost výchozích, sekundárních a aktivních textů; barvu `disabled` používat pouze u skutečně neaktivních prvků.
+- Zachovat dobře viditelný fokus, logické pořadí ovládání klávesnicí a přístupné názvy ikonových tlačítek.
+- Barva, pohyb a hover nesmějí být jediným prostředkem předání důležité informace.
+- U dotykového ovládání zajistit dostatečně velké a oddělené cíle.
+- Respektovat změnu velikosti textu, zvětšení stránky a delší texty všech podporovaných jazyků.
+
+Při vizuální kontrole implementace ověřit všech pět motivů, oba stavy navigace, mobilní zobrazení, přepínání jazyků, vypnutí animací, hover, aktivní stav a ovládání klávesnicí. Také ověřit čitelnost QR kódu a případných samostatných aplikací v obsahové oblasti.
+
+Tento dokument nepředstavuje potvrzení, že byly tyto kontroly provedeny na skutečném webu. Výsledky implementace a testování budou evidovány v STATUS.md.

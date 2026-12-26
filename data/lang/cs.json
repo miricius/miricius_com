@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "home": "Domů",
+    "about": "O mně",
+    "web-design": "Webdesign",
+    "applications": "Aplikace",
+    "games": "Hry",
+    "investing": "Investování",
+    "stock-analysis": "Analýza akcií",
+    "company-reports": "Reporty firem",
+    "languages": "Jazyky",
+    "english": "Angličtina",
+    "croatian": "Chorvatština",
+    "tools": "Nástroje",
+    "contact": "Kontakt"
+  },
+  "header": {
+    "github": "GitHub repozitáře",
+    "animations": "Animace",
+    "fullscreen": "Celá obrazovka",
+    "favorites": "Oblíbené",
+    "settings": "Nastavení",
+    "support": "Podpořit",
+    "email": "E-mail",
+    "language": "Jazyk",
+    "theme": "Barevný motiv",
+    "search": "Vyhledávání",
+    "searchPlaceholder": "Hledat…",
+    "enableAnimations": "Zapnout animace",
+    "disableAnimations": "Vypnout animace",
+    "exitFullscreen": "Opustit celou obrazovku"
+  },
+  "support": {
+    "title": "Podpořte mou tvorbu",
+    "description": "Pokud se vám moje tvorba líbí, můžete mě podpořit.",
+    "payment": "Bitcoin · Lightning Network",
+    "unavailable": "Platební QR kód zatím není dostupný."
+  },
+  "ui": {
+    "expandSidebar": "Rozbalit menu",
+    "collapseSidebar": "Minimalizovat menu",
+    "openSidebar": "Otevřít menu",
+    "closeSidebar": "Zavřít menu",
+    "close": "Zavřít",
+    "settingsUnavailable": "Nastavení zatím není dostupné.",
+    "emailUnavailable": "E-mail zatím není dostupný.",
+    "favoritesEmpty": "Zatím nemáte žádné oblíbené položky."
+  }
+}

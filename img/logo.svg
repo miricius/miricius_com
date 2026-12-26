@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1058 158"
+     class="miricius-logo" role="img" aria-label="miricius" color="#74FF65">
+  <title>miricius — Circuit Trace</title>
+  <g fill="none" stroke="currentColor" stroke-width="9"
+     stroke-linecap="round" stroke-linejoin="round">
+    <g class="letter" data-letter="m" data-order="0">
+      <path class="trace" pathLength="1" d="M18 120 V64 L46 42 H99 L132 72 V112"/>
+      <path class="trace" pathLength="1" d="M116 57 L133 42 H184 L209 65 V120"/>
+      <path class="trace" pathLength="1" d="M44 67 H90 L109 83 V120"/>
+      <path class="trace" pathLength="1" d="M132 68 H163"/>
+      <circle class="node" cx="18" cy="130" r="10"/>
+      <circle class="node" cx="109" cy="130" r="10"/>
+      <circle class="node" cx="209" cy="130" r="10"/>
+      <circle class="node" cx="173" cy="68" r="10"/>
+    </g>
+    <g class="letter" data-letter="i-1" data-order="1">
+      <path class="trace" pathLength="1" d="M264 41 V120"/>
+      <circle class="node" cx="264" cy="20" r="10"/>
+      <circle class="node" cx="264" cy="130" r="10"/>
+    </g>
+    <g class="letter" data-letter="r" data-order="2">
+      <path class="trace" pathLength="1" d="M321 141 V73 L352 45 H410"/>
+      <path class="trace" pathLength="1" d="M343 111 V84 L367 65 H410"/>
+      <circle class="node" cx="420" cy="55" r="10"/>
+    </g>
+    <g class="letter" data-letter="i-2" data-order="3">
+      <path class="trace" pathLength="1" d="M477 41 V120"/>
+      <circle class="node" cx="477" cy="20" r="10"/>
+      <circle class="node" cx="477" cy="130" r="10"/>
+    </g>
+    <g class="letter" data-letter="c" data-order="4">
+      <path class="trace" pathLength="1" d="M631 42 H568 L535 72 V104 L566 130 H631"/>
+      <path class="trace" pathLength="1" d="M573 67 L558 80 V96 L573 110"/>
+      <circle class="node" cx="641" cy="42" r="10"/>
+      <circle class="node" cx="641" cy="130" r="10"/>
+    </g>
+    <g class="letter" data-letter="i-3" data-order="5">
+      <path class="trace" pathLength="1" d="M696 41 V120"/>
+      <circle class="node" cx="696" cy="20" r="10"/>
+      <circle class="node" cx="696" cy="130" r="10"/>
+    </g>
+    <g class="letter" data-letter="u" data-order="6">
+      <path class="trace" pathLength="1" d="M753 43 V103 L783 130 H832 L863 102 V52"/>
+      <path class="trace" pathLength="1" d="M775 88 V93 L790 108 H799"/>
+      <circle class="node" cx="863" cy="42" r="10"/>
+    </g>
+    <g class="letter" data-letter="s" data-order="7">
+      <path class="trace" pathLength="1" d="M1013 42 H953 L919 72 L941 89 H1021 L1036 103 L1005 130 H932"/>
+      <circle class="node" cx="1023" cy="42" r="10"/>
+      <circle class="node" cx="922" cy="130" r="10"/>
+    </g>
+  </g>
+</svg>

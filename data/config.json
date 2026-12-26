@@ -1,0 +1,156 @@
+{
+  "site": {
+    "name": "miricius",
+    "brandCase": "lowercase",
+    "logo": "img/logo.svg",
+    "compactLogo": "img/logo-m.svg",
+    "favicon": "img/logo-m.svg"
+  },
+  "data": {
+    "themes": "data/themes.json",
+    "navigation": "data/navigation.json"
+  },
+  "localization": {
+    "defaultLanguage": "sk",
+    "fallbackLanguage": "sk",
+    "languages": [
+      {
+        "id": "sk",
+        "name": "Slovenčina",
+        "file": "data/lang/sk.json"
+      },
+      {
+        "id": "cs",
+        "name": "Čeština",
+        "file": "data/lang/cs.json"
+      },
+      {
+        "id": "en",
+        "name": "English",
+        "file": "data/lang/en.json"
+      },
+      {
+        "id": "es",
+        "name": "Español",
+        "file": "data/lang/es.json"
+      },
+      {
+        "id": "it",
+        "name": "Italiano",
+        "file": "data/lang/it.json"
+      },
+      {
+        "id": "hr",
+        "name": "Hrvatski",
+        "file": "data/lang/hr.json"
+      }
+    ]
+  },
+  "header": {
+    "items": [
+      {
+        "id": "github",
+        "icon": "github",
+        "labelKey": "header.github",
+        "type": "link",
+        "enabled": true,
+        "href": "https://github.com/miricius?tab=repositories",
+        "newTab": true
+      },
+      {
+        "id": "animations",
+        "icon": "zap",
+        "labelKey": "header.animations",
+        "type": "toggle",
+        "enabled": true
+      },
+      {
+        "id": "fullscreen",
+        "icon": "maximize",
+        "labelKey": "header.fullscreen",
+        "type": "toggle",
+        "enabled": true
+      },
+      {
+        "id": "favorites",
+        "icon": "bookmark",
+        "labelKey": "header.favorites",
+        "type": "popover",
+        "enabled": true
+      },
+      {
+        "id": "settings",
+        "icon": "settings",
+        "labelKey": "header.settings",
+        "type": "button",
+        "enabled": false
+      },
+      {
+        "id": "support",
+        "icon": "heart",
+        "labelKey": "header.support",
+        "type": "popover",
+        "enabled": true,
+        "visibleLabel": "SUPPORT"
+      },
+      {
+        "id": "email",
+        "icon": "mail",
+        "labelKey": "header.email",
+        "type": "link",
+        "enabled": true,
+        "href": "mailto:miricius@miricius.com"
+      },
+      {
+        "id": "language",
+        "icon": "globe",
+        "labelKey": "header.language",
+        "type": "select",
+        "enabled": true
+      },
+      {
+        "id": "theme",
+        "icon": "palette",
+        "labelKey": "header.theme",
+        "type": "select",
+        "enabled": true
+      },
+      {
+        "id": "search",
+        "icon": "search",
+        "labelKey": "header.search",
+        "type": "search",
+        "enabled": true
+      }
+    ]
+  },
+  "support": {
+    "paymentMethod": "bitcoin-lightning",
+    "lightningAddress": null,
+    "lnurl": null,
+    "qrImage": "img/donate_LN.webp",
+    "titleKey": "support.title",
+    "descriptionKey": "support.description",
+    "paymentLabelKey": "support.payment",
+    "unavailableKey": "support.unavailable"
+  },
+  "preferences": {
+    "storageKeys": {
+      "theme": "miricius.theme",
+      "language": "miricius.language",
+      "sidebarCollapsed": "miricius.sidebarCollapsed",
+      "animationsEnabled": "miricius.animationsEnabled",
+      "favorites": "miricius.favorites"
+    },
+    "sidebarCollapsedByDefault": false,
+    "animationsEnabledByDefault": true
+  },
+  "layout": {
+    "headerHeightPx": 72,
+    "sidebarExpandedWidthPx": 240,
+    "sidebarCollapsedWidthPx": 64,
+    "navigationIconSizePx": 24,
+    "desktopSearchWidthPx": 260,
+    "mobileBreakpointPx": 768
+  }
+}
