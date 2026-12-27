@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    font: 1rem/1.5 "Ubuntu Mono", monospace;
+    color: var(--color-text, #fff);
+    background: var(--color-background, #101820);
+    overflow-wrap: anywhere;
+}
+
+header, nav {
+    background: var(--color-surface, #202d38);
+    padding: 1rem;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+    min-height: var(--header-height);
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--color-border, #526678);
+}
+
+header a:first-child {
+    margin-right: auto;
+}
+
+img {
+    display: block;
+    width: 10rem;
+    max-width: 100%;
+}
+
+:disabled, [aria-disabled] {
+    font: inherit;
+    color: var(--color-text-muted, #bdc9d4);
+    background: transparent;
+    border: 0;
+    opacity: 1;
+    max-width: 100%;
+}
+
+input::placeholder {
+    color: inherit;
+}
+
+.portal {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+main {
+    padding: 1rem 2rem;
+}
+
+ul {
+    padding-left: 1rem;
+    list-style: none;
+}
+
+nav > ul {
+    padding: 0;
+}
+
+a {
+    color: var(--color-primary, #91dfff);
+}
+
+nav a {
+    display: block;
+    padding: .3rem;
+}
+
+[aria-current="page"] {
+    background: var(--color-surface-active, #30465a);
+    font-weight: bold;
+}
+
+a:focus-visible {
+    outline: 2px solid currentColor;
+}

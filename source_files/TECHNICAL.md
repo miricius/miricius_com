@@ -1,6 +1,6 @@
 # miricius – technická architektura a pravidla realizace
 
-Tento dokument navazuje na PROJECT.md, DESIGN.md a AGENTS.md. Stanovuje technické zásady realizace portálu a obsahuje návrh architektury pro první etapu vývoje. Rozhodnutí výslovně označená jako návrh nebo otevřená otázka musí být před jejich zavedením potvrzena. Dokument nepopisuje již ověřený stav zdrojového kódu; k tomu slouží STATUS.md.
+Tento dokument navazuje na PROJECT.md, DESIGN.md a AGENTS.md. Stanovuje technické zásady realizace portálu a obsahuje schválenou základní architekturu a otevřená rozhodnutí pro další etapy. Rozhodnutí výslovně označená jako návrh nebo otevřená otázka musí být před jejich zavedením potvrzena. Dokument nepopisuje již ověřený stav zdrojového kódu; k tomu slouží STATUS.md.
 
 ## 1. Technologie
 
@@ -16,7 +16,7 @@ Tento dokument navazuje na PROJECT.md, DESIGN.md a AGENTS.md. Stanovuje technick
 
 Nepoužívat aplikační frameworky (např. React, Vue, Angular, Laravel nebo Bootstrap). Preferovat standardní webová API a nativní funkce PHP. Nové externí knihovny, závislosti a služby zavádět pouze po schválení.
 
-Pro základní portál není požadována databáze, účet návštěvníka ani serverové ukládání jeho preferencí. Případné další úložiště se rozhodne samostatně podle potřeb konkrétních modulů. Přesná podporovaná verze PHP a parametry produkčního hostingu nejsou zatím potvrzeny.
+Pro základní portál není požadována databáze, účet návštěvníka ani serverové ukládání jeho preferencí. Případné další úložiště se rozhodne samostatně podle potřeb konkrétních modulů. Minimální cílová verze PHP je 8.3. Lokální vývoj a kontroly provádět na PHP 8.3 a podle dostupnosti také na PHP 8.6; nepoužívat funkce vyžadující vyšší verzi než 8.3. Konkrétní produkční hosting a způsob nasazení zůstávají otevřené.
 
 ## 2. Architektura portálu
 
@@ -29,56 +29,72 @@ Oddělovat čtyři základní vrstvy:
 
 Společné rozhraní (horní lišta, levá navigace a hlavní obsah) nesmí být kopírováno a nezávisle udržováno v každé tematické stránce. Data navigace i horní lišty vycházejí z centrální konfigurace.
 
-### 2.1 Návrh způsobu sestavení stránek
+### 2.1 Směrování a sestavování stránek (schváleno 26. 12. 2026)
 
-Preferovaným návrhem pro první etapu je více samostatných PHP stránek, které sdílejí společné PHP šablony, CSS a JavaScript. JavaScript doplní dynamické chování bez potřeby vyvíjet vlastní klientský router nebo plnohodnotnou SPA.
+Portál používá jeden veřejný vstupní soubor `public/index.php` (front controller). Parametr `page` vybírá známou tematickou stránku z explicitního seznamu povolených identifikátorů. Navigační odkazy vycházejí z `navigation.json`.
 
-- Jednotlivé stránky mají vlastní adresu, kterou lze otevřít přímo, uložit nebo sdílet.
-- PHP sestaví základní strukturu ze sdílených částí; navigační a konfigurační data se použijí společně pro celé rozhraní.
-- JavaScript inicializuje preference, interakce a případné změny zobrazení bez zbytečného opětovného načítání stránky.
-- Aktivní položku navigace určit z bezpečného identifikátoru stránky nebo její adresy, nikoli podle přeloženého názvu.
+- Úvodní stránka je dostupná bez parametru. Existující identifikátory a odkazy zachovat, pokud odpovídají konfiguraci.
+- Každá tematická stránka má přímou URL a lze ji otevřít, obnovit nebo sdílet bez klientského routeru.
+- Mapování identifikátorů na PHP soubory v `pages/` je výhradně serverové, kontrolované a nepřijímá libovolnou cestu z URL. Neznámý nebo neplatný parametr obsloužit kontrolovanou chybovou stránkou s HTTP 404.
+- PHP sestaví společné rozhraní ze sdílených šablon v `includes/`, načte konfiguraci a navigaci a určí aktivní položku podle stabilního ID.
+- JavaScript doplní klientské interakce a preference. Nepoužívat vlastní SPA router.
 
-Tento způsob není zatím schválenou implementací. Před vytvořením základní kostry portálu potvrdit způsob směrování a sestavování společných částí, včetně toho, které JSON soubory načítá PHP a které JavaScript. Stejnou logiku zbytečně neimplementovat na obou stranách.
+### 2.2 Rozdělení odpovědnosti PHP a JavaScript (schváleno 26. 12. 2026)
 
-## 3. Adresářová struktura
+| Oblast | PHP | JavaScript |
+| --- | --- | --- |
+| Směrování, výběr obsahu, společné HTML | Ano | — |
+| Základní konfigurace, navigace a horní lišta podle JSON | Načtení, validace a vykreslení | Klientské interakce |
+| Lokalizace | Výchozí slovenské překlady | Zvolený jazyk, přepínání, fallback |
+| Barevné motivy | Zajištění výchozího zobrazení z konfigurace | Aplikace zvoleného motivu a přepínání |
+| Preference, animace, minimalizace navigace, fullscreen | — | Ano |
 
-Následující strom je návrh cílového uspořádání. Uvedené cesty k dokumentaci, logům a konfiguračním souborům vycházejí z projektových podkladů; ostatní adresáře a konkrétní názvy zdrojových souborů jsou návrhem, nikoli ověřeným stavem repozitáře.
+Veřejná data již načtená serverem, která potřebuje klient, je vhodné bezpečně serializovat do stránky a znovu využít; neduplikovat načítání ani logiku. Další jazykové soubory může JavaScript načíst podle zvoleného jazyka. Při serializaci a vykreslení zajistit bezpečné escapování. Preferenci jazyka z localStorage aplikuje klient; PHP ji přímo nečte.
+
+## 3. Adresářová struktura (schváleno 26. 12. 2026)
+
+Cílové uspořádání repozitáře `web/`:
 
 ```text
-miricius_com/
+web/
+├── README.md
 ├── AGENTS.md
 ├── source_files/
 │   ├── PROJECT.md
 │   ├── DESIGN.md
 │   ├── TECHNICAL.md
 │   └── STATUS.md
-├── index.php                # návrh vstupní stránky
-├── includes/                # společné PHP části a šablony
-├── pages/                   # tematické stránky portálu
-├── css/                     # základní styly a komponenty
-├── js/                      # společná klientská logika
-├── data/
-│   ├── config.json
-│   ├── navigation.json
-│   ├── themes.json
-│   └── lang/
-│       ├── sk.json
-│       ├── cs.json
-│       ├── en.json
-│       ├── es.json
-│       ├── it.json
-│       └── hr.json
-└── img/
-    ├── logo.svg
-    ├── logo-m.svg
-    └── donate_LN.webp
+├── includes/                # společné neveřejné PHP části
+├── pages/                   # neveřejné šablony tematických stránek
+└── public/                  # jediný veřejný kořen webu
+    ├── index.php
+    ├── css/
+    ├── js/
+    ├── data/
+    │   ├── config.json
+    │   ├── navigation.json
+    │   ├── themes.json
+    │   └── lang/
+    │       ├── sk.json
+    │       ├── cs.json
+    │       ├── en.json
+    │       ├── es.json
+    │       ├── it.json
+    │       └── hr.json
+    └── img/
+        ├── logo.svg
+        ├── logo-m.svg
+        └── donate_LN.webp
 ```
 
+- Stávající `data/` a `img/` přesunout do `public/` bez změny jejich vnitřní struktury. Pokud už přesun provedl uživatel, neopakovat jej. Nevytvářet duplicitní kopie.
+- Cesty `data/…` a `img/…` ve specifikaci a v JSON jsou relativní k veřejnému kořeni; v repozitáři odpovídají `public/data/…` a `public/img/…`. Ve veřejných URL se název složky `public` nepřidává; web musí fungovat i pod základní URL v podadresáři.
+- Oddělit systémové cesty k souborům od veřejných URL. PHP používat spolehlivé lokální cesty odvozené od adresáře skriptu; veřejné odkazy a prostředky řešit pomocí společné základní URL.
+- Veřejný document root nastavit na obsah `public/`, nikoli na celý repozitář. Dokumentace, `.git`, interní šablony a případná neveřejná data nesmí být dostupné přes HTTP.
 - Projektové dokumenty verzovat s kódem; v produkci je nezpřístupňovat jako veřejný webový obsah.
 - Adresáře a soubory provozní části pojmenovávat konzistentně, přednostně malými písmeny bez mezer a diakritiky; existující schválené názvy (např. `donate_LN.webp`) neměnit.
-- Nevytvářet prázdné soubory a složité adresářové struktury jen kvůli budoucím funkcím.
-- Cesty k samostatným aplikacím a hrám se upřesní podle pravidel jejich integrace.
-- Odkazy na prostředky musí fungovat i z vnořených stránek; nespoléhat na to, že aktuální URL vždy odpovídá kořenu webu. Způsob určení základní veřejné cesty zvolit při návrhu směrování.
+- Nevytvářet prázdné soubory a složité adresářové struktury jen kvůli budoucím funkcím. Cesty k samostatným aplikacím a hrám se upřesní podle pravidel jejich integrace.
+- Pokud hosting používá pevný kořen (např. public_html), navrhnout nasazení veřejné části do něj a neveřejné části mimo něj při zachování serverových cest a ochrany; kompatibilitu ověřit před nasazením. Bez bezpečného oddělení nepovažovat nasazení za schválené.
 
 ## 4. Centrální konfigurace
 
@@ -245,7 +261,7 @@ Při chybě konfigurace, motivů, překladů nebo obrázků se má zobrazit sroz
 
 ## 13. Vývoj, nasazení a kontrola
 
-Pro vývoj lze použít lokální PHP server, případně nakonfigurované vývojové prostředí s odpovídající verzí PHP. Samotný statický Live Server nezpracovává PHP. Před použitím lokálního nebo produkčního prostředí ověřit kořen webu, PHP runtime a potřebné možnosti hostingu.
+Pro vývoj lze použít lokální PHP server, případně nakonfigurované vývojové prostředí s odpovídající verzí PHP. Samotný statický Live Server nezpracovává PHP. Z kořene repozitáře lze lokálně spustit např. `php -S 127.0.0.1:8000 -t public` (případně s úplnou cestou k PHP). Před nasazením ověřit PHP 8.3 nebo novější, HTTPS, document root domény a možnost bezpečně umístit a z PHP načítat neveřejné části mimo document root. Produkční způsob nasazení zůstává otevřený a neblokuje lokální vývoj. Ověřit i přímou dostupnost stránek, statických prostředků a nepřístupnost neveřejných souborů.
 
 Kontroly před předáním ucelené etapy přizpůsobit rozsahu změn:
 
@@ -266,6 +282,10 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 
 ### 14.1 Schválená rozhodnutí
 
+- **Bod 1 – Směrování:** jeden veřejný `index.php`, parametr `page` a explicitní seznam povolených stránek (kapitola 2.1).
+- **Bod 2 – Struktura a načítání dat:** veřejný kořen `public/`, oddělené neveřejné šablony a dokumentace, sdílené základní URL a rozdělení odpovědnosti PHP/JS dle kapitol 2.2 a 3.
+- **Bod 7 – PHP (část):** minimální cílová verze 8.3, vývoj a kontroly také na dostupné 8.6. Produkční hosting a nasazení zůstávají otevřené.
+
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Přesné umístění a způsob vykreslování se doladí při implementaci.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
@@ -275,11 +295,9 @@ Otevřené otázky není nutné vyřešit všechny před zahájením vývoje. Ro
 
 | Bod | Otevřené rozhodnutí | Kdy řešit |
 | --- | --- | --- |
-| 1 | Směrování stránek a způsob sestavení společného rozhraní (návrh: více PHP stránek se sdílenými šablonami). | Při návrhu základní kostry portálu. |
-| 2 | Konečné členění adresářů a souborů, načítání JSON a veřejná základní cesta. | Při návrhu základní kostry portálu. |
 | 3 | Konvence CSS proměnných, obarvení loga, technika animace a hosting písem. | Při realizaci designového systému, loga a animací; podle potřeby po dílčích krocích. |
 | 6 | Způsob vkládání samostatných aplikací a her (návrh: iframe), jejich adresy a případné datové rozhraní. | Před integrací prvního samostatného projektu. |
-| 7 | Podporovaná verze PHP, produkční hosting a pravidla nasazení. | Verzi PHP ověřit před implementací serverové části; podmínky hostingu a nasazení nejpozději před publikováním. |
+| 7 (zbývající část) | Produkční hosting, bezpečné oddělení veřejného kořene, dostupná verze PHP a pravidla nasazení. | Nejpozději před publikováním. |
 | 8 | Indexace fulltextového vyhledávání a konkrétní chování budoucích funkcí. | Při návrhu jednotlivých funkcí. |
 
 Před každou etapou předložit potřebná otevřená rozhodnutí uživateli, včetně doporučeného řešení a důležitých alternativ, pokud existují. Po schválení příslušného řešení tento dokument aktualizovat a přesunout rozhodnutí mezi schválená. Uvedené návrhy nepovažovat za hotovou implementaci či povolení k nevyžádané změně existujícího kódu.

@@ -1,0 +1,108 @@
+<?php
+declare(strict_types=1);
+
+function escape(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function validate(bool $valid): void
+{
+    if (!$valid) {
+        throw new RuntimeException('Invalid portal configuration');
+    }
+}
+
+function readJson(mixed $path): array
+{
+    validate(is_string($path) && preg_match('~^data/(?:lang/)?[a-z0-9-]+\.json$~D', $path));
+    $file = dirname(__DIR__) . '/public/' . $path;
+    $json = @file_get_contents($file);
+    validate($json !== false);
+    $data = json_decode($json, true, 64, JSON_THROW_ON_ERROR);
+    validate(is_array($data));
+    return $data;
+}
+
+function items(mixed $list): array
+{
+    validate(is_array($list) && array_is_list($list) && $list !== []);
+    $seen = [];
+    foreach ($list as $item) {
+        validate(is_array($item) && is_string($item['id'] ?? null));
+        $id = $item['id'];
+        validate((bool) preg_match('/^[a-z][a-z0-9-]*$/D', $id) && !isset($seen[$id]));
+        $seen[$id] = true;
+    }
+    return $list;
+}
+
+function label(array $item, array $translations): string
+{
+    $key = $item['labelKey'] ?? null;
+    validate(is_string($key) && preg_match('/^[a-z][a-zA-Z0-9-]*(?:\.[a-z][a-zA-Z0-9-]*)+$/D', $key));
+    $value = $translations;
+    foreach (explode('.', $key) as $part) {
+        $value = is_array($value) ? ($value[$part] ?? null) : null;
+    }
+    if (!is_string($value) || trim($value) === '') {
+        error_log("Missing translation: $key");
+        return $key;
+    }
+    return $value;
+}
+
+function navigationItems(array $list, array $translations, array $routes, array &$labels): array
+{
+    foreach ($list as &$item) {
+        $id = $item['id'];
+        validate(!isset($labels[$id]));
+        $labels[$id] = $item['label'] = label($item, $translations);
+        if (isset($routes[$id])) {
+            $expected = $id === 'home' ? 'index.php' : "index.php?page=$id";
+            validate(($item['href'] ?? null) === $expected && !isset($item['children']));
+        } else {
+            validate(!isset($item['href']));
+            $item['children'] = navigationItems(items($item['children'] ?? null), $translations, $routes, $labels);
+        }
+    }
+    return $list;
+}
+
+function headerItems(array $list, array $translations): array
+{
+    foreach ($list as &$item) {
+        $type = $item['type'] ?? null;
+        validate(in_array($type, ['link', 'toggle', 'popover', 'button', 'select', 'search'], true));
+        validate(is_bool($item['enabled'] ?? null) && is_bool($item['newTab'] ?? false));
+        $item['label'] = label($item, $translations);
+        validate(is_string($item['visibleLabel'] ?? $item['label']));
+        if ($type === 'link') {
+            $url = $item['href'] ?? null;
+            validate(is_string($url) && (
+                (str_starts_with($url, 'https://') && filter_var($url, FILTER_VALIDATE_URL))
+                || (str_starts_with($url, 'mailto:') && filter_var(substr($url, 7), FILTER_VALIDATE_EMAIL))
+            ));
+        }
+    }
+    return $list;
+}
+
+function themeColors(mixed $path): array
+{
+    try {
+        $data = readJson($path);
+        $themes = array_column(items($data['themes'] ?? null), 'colors', 'id');
+        $id = $data['defaultTheme'] ?? null;
+        validate(is_string($id) && is_array($themes[$id] ?? null));
+        $colors = $themes[$id];
+        $roles = ['background', 'surface', 'primary', 'text', 'text-muted', 'border', 'surface-active'];
+        foreach ($roles as $role) {
+            validate(is_string($colors[$role] ?? null) && preg_match('/^#[a-fA-F0-9]{6}$/D', $colors[$role]));
+        }
+        return array_intersect_key($colors, array_flip($roles));
+    } catch (RuntimeException | JsonException $error) {
+        error_log($error->getMessage());
+        return [];
+    }
+}

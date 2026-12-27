@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
-**Poslední aktualizace:** 25. 12. 2026  
-**Aktuální fáze:** příprava projektu a podkladů pro první implementační etapu.
+**Poslední aktualizace:** 27. 12. 2026
+**Aktuální fáze:** etapa 1.2 implementována a ověřena na PHP 8.3.38. Čeká na kontrolu uživatele.
 
 ## 1. Účel dokumentu
 
@@ -19,62 +19,33 @@ Rozlišujeme následující stavy:
 
 Otevřené rozhodnutí není schválením návrhu. Samotná existence konfigurace, grafického návrhu nebo promptu pro Codex není dokladem funkční implementace.
 
-## 2. Aktuální výchozí stav
+## 2. Aktuální stav
 
-Projekt má připravenou základní specifikaci, pravidla spolupráce, designový systém a technické zásady. Byly vytvořeny podklady pro logo, konfiguraci a lokalizaci.
+Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, prázdný js/ a přesunuté adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
 
-Skutečný obsah lokálního Git repozitáře, jeho historie, nasazení na hostingu ani funkční web nebyly při vytvoření tohoto dokumentu ověřeny. Proto zde žádná provozní funkce není označena za implementovanou či funkčně otestovanou. Před první etapou má Codex tento stav porovnat s repozitářem a upravit evidenci podle skutečnosti.
+PHP načítá konfiguraci, navigaci, slovenštinu a výchozí motiv. Deset povolených stránek má přímé adresy. Úvod má vlastní šablonu, devět tematických adres sdílí dočasný obsah s nadpisem a ID. Neplatný parametr page vrací 404. Při chybě základních dat server vrací 500, při chybě motivu použije záložní barvy.
 
-### 2.1 Projektová dokumentace
+### 2.1 Dokumentace a datové podklady
 
-| Dokument | Stav | Poznámka |
-| --- | --- | --- |
-| AGENTS.md | Připraveno | Pravidla spolupráce, rozsah změn, kontrola kvality a Git workflow. |
-| PROJECT.md | Připraveno | Cíle, navigace, funkční požadavky a rozsah projektu. |
-| DESIGN.md | Připraveno | Vizuální identita, pět motivů, typografie, komponenty a animace. |
-| TECHNICAL.md | Připraveno | Technické zásady, schválená a otevřená rozhodnutí. |
-| STATUS.md | Připraveno | První výchozí záznam stavu a návrh etap. |
+README obsahuje starší návrh struktury. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga a WebP. Ikony a fonty čekají na etapu 2.
 
-Umístění v repozitáři určuje AGENTS.md: AGENTS.md v kořeni, ostatní čtyři dokumenty v adresáři `source_files/`. Aktuálnost kopií v lokálním repozitáři a ve zdrojích cloudového projektu ověřit před použitím.
+### 2.2 Vývojové prostředí
 
-### 2.2 Připravené podklady a datové soubory
-
-Cesty v tabulce představují cílové umístění podle projektové dokumentace, nikoli ověřený obsah lokálního repozitáře.
-
-| Podklad | Stav | Co zbývá |
-| --- | --- | --- |
-| `img/logo.svg` | Připraveno | Ověřit lokální dostupnost, vykreslení a přizpůsobení motivům. |
-| `img/logo-m.svg` | Připraveno | Ověřit lokální dostupnost a použití jako favicon. |
-| `data/config.json` | Připraveno | Ověřit aktuální verzi v repozitáři; zapojit načítání a validaci. |
-| `data/lang/sk.json`, `cs.json`, `en.json`, `es.json`, `it.json`, `hr.json` | Připraveno | Porovnat všechny klíče, překlady a kompatibilitu s konfigurací. |
-| `data/navigation.json` | Neověřeno | Prověřit existenci a soulad s PROJECT.md; případně vytvořit. |
-| `data/themes.json` | Neověřeno | Prověřit existenci a soulad s DESIGN.md; případně vytvořit. |
-| Lokální SVG ikony | Neověřeno | Evidovat existující ikony a doplnit chybějící podle schváleného řešení. |
-| `img/donate_LN.webp` | Neověřeno | Ověřit dostupnost skutečného platebního QR obrázku před aktivací funkce SUPPORT. |
-
-Existence souborů obou log a šesti jazykových variant byla doložena v cloudovém úložišti. Při vytvoření tohoto dokumentu byla zkontrolována syntaktická platnost dostupných kopií config.json, es.json, it.json a hr.json. Kontrola všech překladových klíčů, obrazových podkladů a funkčnosti načítání zatím neproběhla.
+PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php při volání -v skončilo s kódem 0xC0E90002. Běh portálu na 8.6 zůstává neověřený.
 
 ### 2.3 Stav funkčních částí
 
-| Oblast | Stav realizace evidovaný k 25. 12. 2026 |
-| --- | --- |
-| Společná kostra portálu a směrování | Neověřeno; způsob realizace je předmětem otevřeného rozhodnutí. |
-| Horní lišta a levá navigace | Neověřeno; zadání a konfigurace jsou připraveny. |
-| Responzivní rozložení | Neověřeno; pravidla stanovuje DESIGN.md. |
-| Barevné motivy a lokalizace | Neověřeno; specifikace a část datových podkladů jsou připraveny. |
-| Preference, animace, fullscreen | Neověřeno; požadavky a technické zásady jsou stanoveny. |
-| SUPPORT, GitHub a e-mail | Neověřeno; definice prvků jsou v konfiguraci. |
-| Oblíbené položky a fulltextové vyhledávání | Plánováno; konkrétní funkcionalitu je nutné upřesnit. |
-| Nastavení | Záměrně neaktivní podle PROJECT.md; budoucí rozsah není stanoven. |
-| Obsah tematických stránek, aplikace, hry a nástroje | Plánováno; konkrétní rozsah bude řešen postupně. |
-| Testování a produkční nasazení | Neověřeno. |
+Základní šablony a CSS jsou implementovány. GitHub a e-mail mají odkazy z konfigurace. Ostatní ovládací prvky jsou neaktivní. Finální design, přepínání motivů a jazyků, preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
-## 3. Schválená rozhodnutí
+ ## 3. Schválená rozhodnutí
 
 Závazné podrobnosti zůstávají v příslušných dokumentech. Tento přehled slouží pro rychlou orientaci v aktuálním stavu:
 
 - **PROJECT.md:** osobní rozšiřitelný webový portál miricius; společné rozhraní s horní lištou a levou navigací; HTML, CSS, JavaScript, PHP a JSON bez frameworků; přístup bez registrace; podpora šesti jazyků se slovenštinou jako výchozím a záložním jazykem.
 - **DESIGN.md:** technologická a hackerská estetika, vlastní loga, pět tmavých barevných motivů v pořadí Ice Blue (výchozí), Neon Green, Amber Terminal, Ultraviolet a Signal Red; Ubuntu Mono jako primární písmo.
+- **TECHNICAL.md, bod 1:** jeden veřejný index.php s parametrem page a explicitním seznamem povolených stránek.
+- **TECHNICAL.md, bod 2:** veřejný kořen public/, neveřejné includes/, pages/ a dokumentace mimo něj, data/ a img/ uvnitř public/, rozdělení PHP a JS dle technické dokumentace.
+- **TECHNICAL.md, bod 7 (část):** minimální PHP 8.3, kontroly také na dostupné 8.6; konkrétní hosting a nasazení otevřené.
 - **TECHNICAL.md, bod 4:** používat lokálně uložené SVG ikony, nikoli načítání ikon z externích CDN při běhu portálu.
 - **TECHNICAL.md, bod 5:** preference návštěvníka ukládat pomocí localStorage; podrobnou strukturu oblíbených položek upřesnit při jejich realizaci.
 - **AGENTS.md:** postupná realizace, kontrola rozsahu změn, správa dokumentace a schvalování commitů a pushů.
@@ -87,11 +58,9 @@ Technická rozhodnutí jsou vedena v kapitole 14 TECHNICAL.md. Zachovávají se 
 
 | Bod | Otázka | Nejbližší okamžik rozhodnutí |
 | --- | --- | --- |
-| 1 | Směrování a způsob sestavení stránek; návrhem jsou samostatné PHP stránky se sdílenými částmi. | Před vytvořením základní kostry. |
-| 2 | Konečná struktura adresářů, rozdělení načítání JSON mezi PHP a JS, základní veřejná cesta. | Před vytvořením základní kostry. |
 | 3 | CSS konvence, obarvení loga, animace a hosting písem. | Při realizaci designu a loga. |
 | 6 | Integrace aplikací a her; iframe je zatím návrh. | Před integrací prvního projektu. |
-| 7 | Podporovaná verze PHP, hosting a nasazení. | PHP před implementací serverové části, hosting před publikováním. |
+| 7 (zbývající část) | Produkční hosting, PHP runtime, HTTPS, veřejný kořen a pravidla nasazení. | Před publikováním; neblokuje lokální vývoj. |
 | 8 | Fulltextové vyhledávání a chování budoucích funkcí. | Před realizací dané funkce. |
 
 Dále není stanoven finální obsah úvodní stránky, detailní obsah tematických stránek, seznam aplikací a her, rozsah překladů autorského obsahu ani budoucí funkce nastavení. Tyto otázky se neřeší všechny předem, ale v etapách, které je potřebují.
@@ -102,8 +71,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 
 | Etapa | Náplň | Stav |
 | --- | --- | --- |
-| 0 | Příprava a sjednocení dokumentace a podkladů. | Podklady připraveny; ověření repozitáře zbývá. |
-| 1 | Kontrola repozitáře, schválení základní architektury a vytvoření základní kostry portálu. | Navrženo jako nejbližší etapa. |
+| 0 | Příprava a sjednocení dokumentace a podkladů. | Podklady připraveny, repozitář auditován. |
+| 1.1 | Vstupní audit repozitáře, dat, grafiky a prostředí. | Dokončeno 26. 12. 2026. |
+| 1.2 | Schválená architektura, přesun veřejných adresářů, bezpečné směrování, společné šablony, načtení základních dat a dočasné obsahové stránky. | Implementováno 27. 12. 2026. Ověření PHP 8.6 otevřené. |
 | 2 | Designový systém, layout, loga, lokální ikony, navigace, responzivita. | Plánováno. |
 | 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Plánováno; základní načítání dat může být součástí dřívější etapy. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
@@ -113,12 +83,15 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 
 ## 6. Nejbližší kroky
 
-- [ ] Uložit aktuální dokumentaci do lokálního repozitáře a aktualizovat její kopie ve zdrojích cloudového projektu.
-- [ ] Nechat Codex zkontrolovat Git stav, existující soubory a skutečný stav implementace bez nevyžádaných úprav.
-- [ ] Potvrdit technická rozhodnutí 1 a 2 a ověřit potřebnou verzi PHP (bod 7).
-- [ ] Upřesnit rozsah etapy 1 podle nálezu v repozitáři.
-- [ ] Připravit samostatný prompt pro Codex k realizaci schválené etapy 1.
-- [ ] Po realizaci provést odpovídající kontroly, aktualizovat tento soubor a navrhnout commit podle AGENTS.md.
+- [x] Vstupní audit repozitáře a dostupných podkladů.
+- [x] Schválit body 1, 2 a minimální PHP z bodu 7.
+- [x] Schválit rozsah etapy 1.2.
+- [x] Změnit defaultTheme na ice-blue a slovenský popisek nav.croatian na Chorvátčina a ověřit obě opravy.
+- [x] Přesunout data a obrázky, vytvořit směrování, šablony a načtení dat.
+- [x] Ověřit PHP 8.3 a zapsat výsledky etapy 1.2.
+- [ ] Prověřit spuštění PHP 8.6 a zopakovat testy.
+- [ ] Zkontrolovat výsledek etapy 1.2 a sjednotit README s aktuální strukturou.
+- [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
 
@@ -127,6 +100,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 25. 12. 2026 | Soulad aktuálních projektových dokumentů v základních bodech: výchozí motiv, jazyky, adresář jazyků, otevřená rozhodnutí. | Přehled v STATUS.md odpovídá dostupným dokumentům. |
 | 25. 12. 2026 | Syntaktická platnost dostupných config.json, es.json, it.json a hr.json. | Vyhovuje; nejedná se o ověření provozních souborů v repozitáři. |
 | 25. 12. 2026 | Funkční testy, prohlížeč, responzivita, přístupnost, Git a hosting. | Neprovedeno; provozní implementace nebyla k dispozici k ověření. |
+| 26. 12. 2026 | Audit 1.1 (podle zprávy Codexu). | Git lokálně čistý, main sledovala origin/main, devět JSON platných, shodné lokalizační klíče; dostupné PHP/Node, lokální test HTTP 200 na SVG. Nalezeny dvě nesrovnalosti JSON a chybějící ikony. |
+| 26. 12. 2026 | Ruční opravy JSON. | Uživatel oznámil dokončení; následná kontrola dosud neprovedena. |
+| 27. 12. 2026 | Etapa 1.2 | PHP 8.3.38, syntaxe devíti PHP a validita devíti JSON v pořádku. HTTP ověřilo úvod, deset odkazů a aktivní položky, CSS, data a obrázky. Neplatné stránky a zkoušené neveřejné cesty vrátily 404. Prefix /portal/ ověřen simulací SCRIPT_NAME v CLI. PHP 8.6 a vizuální kontrola otevřené. |
 
 Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich výsledek a omezení. Nevyhovující nebo neprovedenou kontrolu vést jako otevřený bod do jejího vyřešení.
 
@@ -135,6 +111,8 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | Datum | Etapa / změna | Výsledek |
 | --- | --- | --- |
 | 25. 12. 2026 | Výchozí evidence projektu | Vytvořen STATUS.md na základě aktuální projektové dokumentace a dostupných podkladů. |
+| 26. 12. 2026 | Etapa 1.1 a schválení etapy 1.2 | Zaznamenán audit Codexu a schválená architektura; ruční opravy JSON oznámeny uživatelem, kontrola zbývá. |
+| 27. 12. 2026 | Etapa 1.2 | Implementována kostra portálu. Navržený commit Implement PHP portal skeleton and public document root. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 
