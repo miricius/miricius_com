@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Základní kostra portálu je funkční. Etapa 1.2 je dokončena a schválena uživatelem. Následuje plánovaná etapa 2.
+**Stav projektu:** Základní kostra portálu je funkční. Etapa 1.2 je schválena. Základy designového systému v etapě 2.1 čekají na kontrolu uživatele.
 
 ## O projektu
 
@@ -62,7 +62,7 @@ Vizuální identita vychází z moderní technologické a hackerské estetiky in
 - Ultraviolet
 - Signal Red
 
-Primárním písmem je Ubuntu Mono. Pro ukázky zdrojového kódu lze využít JetBrains Mono.
+Portál používá lokální WOFF2. Primárním písmem je Ubuntu Mono, pro zdrojový kód slouží JetBrains Mono. Zápis ve složených závorkách ve stromu souborů označuje jednotlivé varianty znakové sady a váhy.
 
 ## Lokalizace
 
@@ -126,7 +126,15 @@ web/
 │   └── section.php
 └── public/
     ├── index.php
-    ├── css/portal.css
+    ├── css/
+    │   ├── tokens.css
+    │   ├── base.css
+    │   └── portal.css
+    ├── fonts/
+    │   ├── ubuntu-mono-{latin,latin-ext}-{400,700}-normal.woff2
+    │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
+    │   ├── ubuntu-mono-LICENSE.txt
+    │   └── jetbrains-mono-LICENSE.txt
     ├── js/
     ├── data/
     │   ├── config.json
@@ -163,6 +171,7 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 
 - [x] Příprava základní projektové dokumentace.
 - [x] Kontrola repozitáře a vytvoření základní kostry portálu.
+- [x] Základy designového systému, lokální písma a CSS proměnné.
 - [ ] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
 - [ ] Přepínání jazyků a motivů a ukládání preferencí.
 - [ ] Realizace interaktivních funkcí a tematických stránek.

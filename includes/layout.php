@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= escape($title) ?> | <?= escape($site['name']) ?></title>
     <link rel="icon" href="<?= escape($baseUrl . $site['favicon']) ?>">
-    <link rel="stylesheet" href="<?= escape($baseUrl . 'css/portal.css') ?>">
+    <?php foreach (['tokens', 'base', 'portal'] as $stylesheet): ?>
+    <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
+    <?php endforeach; ?>
     <style>
         :root {
             --header-height: <?= $layout['headerHeightPx'] ?>px;

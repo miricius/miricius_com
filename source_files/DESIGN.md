@@ -90,7 +90,7 @@ Akcentní barva má být používána účelně. Barevné indikátory chyb či d
 | Účel | Písmo |
 | --- | --- |
 | Základní písmo celého portálu | Ubuntu Mono |
-| Zobrazování počítačového kódu (volitelně) | JetBrains Mono |
+| Zobrazování počítačového kódu | JetBrains Mono |
 | Náhradní písmo | Systémové monospace písmo |
 
 Ubuntu Mono je primárním písmem rozhraní, a tedy také navigace, ovládacích prvků, formulářů, nadpisů a běžného textového obsahu. JetBrains Mono lze použít pro bloky zdrojového kódu a řádkové ukázky kódu; není druhým běžným písmem rozhraní. Logo zůstává samostatným grafickým prvkem.
@@ -106,7 +106,18 @@ Písma musí podporovat znaky všech šesti jazykových variant portálu, včetn
 - Doplňkový text může být menší a použít sekundární barvu, ale nesmí být nečitelný.
 - Zvýraznění používat střídmě; nespoléhat pouze na barvu.
 
-Velikosti písem, řádkování a váhy mají být řízené sdílenými CSS proměnnými. Tam, kde je to vhodné, využít plynule responzivní velikosti pomocí `clamp()`. Přesné hodnoty typografické stupnice budou stanoveny při prvním vizuálním prototypu; nejsou zde bez dalšího schválení fixovány.
+Velikosti písma se plynule mění pomocí `clamp()` v jednotkách rem a vw. Uvedené hodnoty platí pro výchozí velikost 1 rem = 16 px. Nastavení velikosti textu v prohlížeči se promítá do celé stupnice.
+
+| Prvek | Minimum | Maximum |
+| --- | ---: | ---: |
+| H1 | 28 px | 40 px |
+| H2 | 24 px | 32 px |
+| H3 | 20 px | 26 px |
+| Běžný text | 16 px | 20 px |
+| Navigace, horní lišta a tlačítka | 16 px | 18 px |
+| Doplňkový text a zdrojový kód | 14 px | 16 px |
+
+Běžný text používá váhu 400 a řádkování 1,5. Nadpisy mají váhu 700 a řádkování 1,2. Ovládací prvky a navigace používají řádkování 1,4. Aktivní položka navigace má váhu 700.
 
 Delší texty musí umožňovat zalomení; ukázky kódu mají mít vhodné řešení přesahu, aby nezpůsobily vodorovný posuv celého portálu.
 
@@ -129,6 +140,8 @@ Rozbalená navigace má šířku 240 px, minimalizovaná 64 px.
 - Aktivní položka: zřetelné zvýraznění pomocí akcentní barvy a aktivního povrchu.
 - Skupiny s podpoložkami: čitelně rozlišené, s indikací rozbaleného nebo sbaleného stavu.
 - Navigace má být vizuálně oddělena od hlavního obsahu jemným okrajem či změnou povrchu.
+
+Pro navigaci je schválena varianta C1 – Glass Circuit. Průsvitný povrch, jemný okraj, odlesk a světelné linie vycházejí z aktivního motivu. Etapa 2.1 připravuje proměnné, jejich vizuální použití v navigaci je plánováno na etapu 2.6.
 
 ### 5.3 Hlavní obsahová oblast
 
@@ -172,7 +185,8 @@ Jde o základní konfigurační hodnoty; na menších obrazovkách se musí resp
 - Mezi samostatnými bloky ponechávat větší mezery než mezi prvky jednoho bloku.
 - Interaktivní prvky a související komponenty zarovnávat konzistentně.
 - Preferovat tenké, decentní okraje a mírné zaoblení; vyhnout se těžkým stínům nebo přehnané neonové záři.
-- Přesné hodnoty dalších mezer, poloměrů a stínů budou stanoveny při vizuálním prototypování a následně sjednoceny v CSS proměnných.
+- Stupnice mezer vychází ze 4 px. Při výchozí velikosti písma používá 4, 8, 12, 16, 20, 24 a 32 px. V CSS se mezery zapisují v rem.
+- Výchozí poloměry pro vizuální kontrolu jsou 4 px pro malé prvky, 8 px pro střední, 12 px pro velké a 16 px pro panely.
 
 ## 8. Ikonografie
 

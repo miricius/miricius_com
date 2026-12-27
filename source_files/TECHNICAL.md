@@ -69,6 +69,14 @@ web/
 └── public/                  # jediný veřejný kořen webu
     ├── index.php
     ├── css/
+    │   ├── tokens.css
+    │   ├── base.css
+    │   └── portal.css
+    ├── fonts/
+    │   ├── ubuntu-mono-{latin,latin-ext}-{400,700}-normal.woff2
+    │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
+    │   ├── ubuntu-mono-LICENSE.txt
+    │   └── jetbrains-mono-LICENSE.txt
     ├── js/
     ├── data/
     │   ├── config.json
@@ -153,13 +161,21 @@ Technické zásady:
 Barevné role, ID a pořadí motivů jsou definovány v DESIGN.md. Výchozí je Ice Blue (`ice-blue`). Provozní hodnoty načítat z `data/themes.json`.
 
 - Motiv aplikovat na nejvyšší společný prvek portálu, např. element `html`, pomocí CSS custom properties.
-- Návrh konvence: role `background`, `primary`, `text-muted` apod. mapovat na `--color-background`, `--color-primary`, `--color-text-muted` apod. Zachovat konzistentní mapování pro všechny motivy; při existující jiné dohodnuté konvenci ji nepřepisovat.
+- PHP ověřuje deset barevných rolí z `themes.json` a v šabloně `includes/layout.php` nastaví proměnné `--color-<role>` na `:root`. Při chybě motivu platí záložní hodnoty z `tokens.css`.
 - Styly komponent odkazují na proměnné pomocí `var()`. Při změně motivu není potřeba měnit třídy všech komponent ani jejich jednotlivé styly.
 - Rozměry definované v `config.json` převést na odpovídající CSS proměnné. Typografii, mezery, zaoblení a přechody sjednotit ve sdílených CSS proměnných.
 - Mobilní breakpoint 768 px vychází z DESIGN.md a `layout.mobileBreakpointPx`. CSS custom properties nelze použít jako běžnou hodnotu podmínky `@media`; způsob udržení breakpointu v CSS a případném JavaScriptu v souladu se schválenou konfigurací vyřešit při implementaci. Hodnoty neduplikovat bez jasné kontroly jejich shody.
 - Pokud motiv nelze načíst, použít dostupný bezpečný výchozí motiv a zachovat čitelnost rozhraní. Způsob počátečního nastavení barev má předcházet výraznému probliknutí jiného motivu.
 
-Primární písmo je Ubuntu Mono, volitelně JetBrains Mono pro kód. Konkrétní způsob hostování fontů (lokální soubory nebo schválený externí zdroj) a technika obarvení SVG loga jsou otevřené otázky. Vždy zajistit monospace fallback.
+Šablona načítá styly v tomto pořadí:
+
+1. `css/tokens.css` obsahuje záložní barvy, typografii, mezery, zaoblení a odvozené proměnné.
+2. `css/base.css` definuje písma přes `@font-face` s `font-display: swap`, základní styly HTML a normalizaci.
+3. `css/portal.css` obsahuje rozložení a styly společných komponent.
+
+Glass Circuit odvozuje `--glass-background`, `--glass-border`, `--glass-highlight`, `--glass-shadow`, `--circuit-color` a `--circuit-glow` z aktivních barev pomocí `var()` a `color-mix()`. Hodnota `--glass-blur` je 16 px. Všechny motivy používají stejná pravidla.
+
+Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, JetBrains Mono pro kód řez 400. Každý řez obsahuje soubory Latin a Latin Extended. Záložní rodina je systémové monospace. Zdrojové balíčky Fontsource jsou `@fontsource/ubuntu-mono` 6.0.0 (UFL 1.0) a `@fontsource/jetbrains-mono` 6.0.1 (OFL 1.1). Licence jsou u písem. Prohlížeč načítá soubory relativně k `base.css`.
 
 Používat jednotnou sadu liniových ikon vytvořených jako lokální SVG soubory uložené v projektu. Ikony se nesmějí při běhu portálu načítat z externí služby nebo CDN. Dostupná konfigurace obsahuje identifikátory jako `github`, `zap`, `bookmark` a `palette`; mapovat je na příslušné lokální SVG soubory. Přesné umístění souborů a způsob vykreslování upřesnit při implementaci ikon. Nepoužívat neověřený identifikátor jako libovolnou cestu k souboru.
 
@@ -286,6 +302,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 - **Bod 2 – Struktura a načítání dat:** veřejný kořen `public/`, oddělené neveřejné šablony a dokumentace, sdílené základní URL a rozdělení odpovědnosti PHP/JS dle kapitol 2.2 a 3.
 - **Bod 7 – PHP (část):** minimální cílová verze 8.3, vývoj a kontroly také na dostupné 8.6. Produkční hosting a nasazení zůstávají otevřené.
 
+- **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2 a struktura stylů podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Přesné umístění a způsob vykreslování se doladí při implementaci.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
@@ -295,7 +312,7 @@ Otevřené otázky není nutné vyřešit všechny před zahájením vývoje. Ro
 
 | Bod | Otevřené rozhodnutí | Kdy řešit |
 | --- | --- | --- |
-| 3 | Konvence CSS proměnných, obarvení loga, technika animace a hosting písem. | Při realizaci designového systému, loga a animací; podle potřeby po dílčích krocích. |
+| 3 (zbývající část) | Technika obarvení a animace loga. | Při realizaci loga a animací. |
 | 6 | Způsob vkládání samostatných aplikací a her (návrh: iframe), jejich adresy a případné datové rozhraní. | Před integrací prvního samostatného projektu. |
 | 7 (zbývající část) | Produkční hosting, bezpečné oddělení veřejného kořene, dostupná verze PHP a pravidla nasazení. | Nejpozději před publikováním. |
 | 8 | Indexace fulltextového vyhledávání a konkrétní chování budoucích funkcí. | Při návrhu jednotlivých funkcí. |

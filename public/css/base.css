@@ -1,0 +1,123 @@
+@font-face {
+    font-family: "Ubuntu Mono";
+    src: url("../fonts/ubuntu-mono-latin-400-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC;
+}
+
+@font-face {
+    font-family: "Ubuntu Mono";
+    src: url("../fonts/ubuntu-mono-latin-ext-400-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0100-017F;
+}
+
+@font-face {
+    font-family: "Ubuntu Mono";
+    src: url("../fonts/ubuntu-mono-latin-700-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC;
+}
+
+@font-face {
+    font-family: "Ubuntu Mono";
+    src: url("../fonts/ubuntu-mono-latin-ext-700-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0100-017F;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0100-017F;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--size-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--line-body);
+    color: var(--color-text);
+    background: var(--color-background);
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+    margin: 0 0 var(--space-4);
+    font-weight: var(--weight-bold);
+    line-height: var(--line-heading);
+}
+
+h1 { font-size: var(--size-h1); }
+h2 { font-size: var(--size-h2); }
+h3 { font-size: var(--size-h3); }
+
+p, ul, pre {
+    margin: 0 0 var(--space-4);
+}
+
+ul {
+    padding-inline-start: var(--space-4);
+}
+
+small {
+    font-size: var(--size-muted);
+    color: var(--color-text-muted);
+}
+
+code, pre, kbd, samp {
+    font-family: var(--font-code);
+    font-size: var(--size-code);
+}
+
+pre {
+    overflow-x: auto;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+button, input, select {
+    font: inherit;
+    max-width: 100%;
+}
+
+button {
+    font-size: var(--size-button);
+    line-height: var(--line-control);
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+}

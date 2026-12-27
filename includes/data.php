@@ -96,7 +96,7 @@ function themeColors(mixed $path): array
         $id = $data['defaultTheme'] ?? null;
         validate(is_string($id) && is_array($themes[$id] ?? null));
         $colors = $themes[$id];
-        $roles = ['background', 'surface', 'primary', 'text', 'text-muted', 'border', 'surface-active'];
+        $roles = ['background', 'surface', 'primary', 'text', 'text-muted', 'border', 'surface-hover', 'surface-active', 'disabled', 'on-primary'];
         foreach ($roles as $role) {
             validate(is_string($colors[$role] ?? null) && preg_match('/^#[a-fA-F0-9]{6}$/D', $colors[$role]));
         }

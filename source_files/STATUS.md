@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 27. 12. 2026
-**Aktuální fáze:** Etapa 1.2 je dokončena a schválena uživatelem. Následuje plánovaná etapa 2.
+**Aktuální fáze:** Etapa 2.1 je implementována a čeká na kontrolu a schválení uživatelem. Etapa 1.2 byla schválena.
 
 ## 1. Účel dokumentu
 
@@ -21,13 +21,13 @@ Otevřené rozhodnutí není schválením návrhu. Samotná existence konfigurac
 
 ## 2. Aktuální stav
 
-Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, prázdný js/ a přesunuté adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
+Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, fonts/, prázdný js/ a přesunuté adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
 
 PHP načítá konfiguraci, navigaci, slovenštinu a výchozí motiv. Deset povolených stránek má přímé adresy. Úvod má vlastní šablonu, devět tematických adres sdílí dočasný obsah s nadpisem a ID. Neplatný parametr page vrací 404. Při chybě základních dat server vrací 500, při chybě motivu použije záložní barvy.
 
 ### 2.1 Dokumentace a datové podklady
 
-README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga a WebP. Ikony a fonty čekají na etapu 2.
+README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga a WebP. V public/fonts/ je šest lokálních souborů WOFF2 a dvě licence. Ikony zůstávají plánované.
 
 ### 2.2 Vývojové prostředí
 
@@ -35,7 +35,7 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php při volání -v skončilo s
 
 ### 2.3 Stav funkčních částí
 
-Základní šablony a CSS jsou implementovány. GitHub a e-mail mají odkazy z konfigurace. Ostatní ovládací prvky jsou neaktivní. Finální design, přepínání motivů a jazyků, preference, interakce, tematický obsah a nasazení zůstávají plánované.
+Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. GitHub a e-mail mají odkazy z konfigurace. Ostatní ovládací prvky jsou neaktivní. Finální design, přepínání motivů a jazyků, preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
 ## 3. Schválená rozhodnutí
 
@@ -46,6 +46,7 @@ Závazné podrobnosti zůstávají v příslušných dokumentech. Tento přehled
 - **TECHNICAL.md, bod 1:** jeden veřejný index.php s parametrem page a explicitním seznamem povolených stránek.
 - **TECHNICAL.md, bod 2:** veřejný kořen public/, neveřejné includes/, pages/ a dokumentace mimo něj, data/ a img/ uvnitř public/, rozdělení PHP a JS dle technické dokumentace.
 - **TECHNICAL.md, bod 7 (část):** minimální PHP 8.3, kontroly také na dostupné 8.6; konkrétní hosting a nasazení otevřené.
+- **TECHNICAL.md, bod 3 (část):** schváleny CSS proměnné, struktura stylů a lokální WOFF2. DESIGN.md obsahuje schválenou typografickou stupnici, mezery a variantu C1 – Glass Circuit.
 - **TECHNICAL.md, bod 4:** používat lokálně uložené SVG ikony, nikoli načítání ikon z externích CDN při běhu portálu.
 - **TECHNICAL.md, bod 5:** preference návštěvníka ukládat pomocí localStorage; podrobnou strukturu oblíbených položek upřesnit při jejich realizaci.
 - **AGENTS.md:** postupná realizace, kontrola rozsahu změn, správa dokumentace a schvalování commitů a pushů.
@@ -58,7 +59,7 @@ Technická rozhodnutí jsou vedena v kapitole 14 TECHNICAL.md. Zachovávají se 
 
 | Bod | Otázka | Nejbližší okamžik rozhodnutí |
 | --- | --- | --- |
-| 3 | CSS konvence, obarvení loga, animace a hosting písem. | Při realizaci designu a loga. |
+| 3 (zbývající část) | Technika obarvení a animace loga. | Při realizaci loga a animací. |
 | 6 | Integrace aplikací a her; iframe je zatím návrh. | Před integrací prvního projektu. |
 | 7 (zbývající část) | Produkční hosting, PHP runtime, HTTPS, veřejný kořen a pravidla nasazení. | Před publikováním; neblokuje lokální vývoj. |
 | 8 | Fulltextové vyhledávání a chování budoucích funkcí. | Před realizací dané funkce. |
@@ -74,7 +75,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 0 | Příprava a sjednocení dokumentace a podkladů. | Podklady připraveny, repozitář auditován. |
 | 1.1 | Vstupní audit repozitáře, dat, grafiky a prostředí. | Dokončeno 26. 12. 2026. |
 | 1.2 | Schválená architektura, přesun veřejných adresářů, bezpečné směrování, společné šablony, načtení základních dat a dočasné obsahové stránky. | Dokončeno a schváleno uživatelem 27. 12. 2026. |
-| 2 | Designový systém, layout, loga, lokální ikony, navigace, responzivita. | Plánováno. |
+| 2 | Designový systém, layout, loga, lokální ikony, navigace, responzivita. | Rozpracováno. |
+| 2.1 | Základy designového systému. | Implementováno, čeká na schválení. |
+| 2.6 | Vizuální realizace navigace C1 – Glass Circuit. | Plánováno. |
 | 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Plánováno; základní načítání dat může být součástí dřívější etapy. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
 | 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
@@ -92,6 +95,8 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [ ] Prověřit spuštění PHP 8.6 a zopakovat testy.
 - [x] Zkontrolovat výsledek etapy 1.2 a sjednotit README s aktuální strukturou.
 - [x] Závěrečné schválení etapy 1.2 uživatelem.
+- [x] Implementovat a ověřit základy designového systému v etapě 2.1.
+- [ ] Zkontrolovat a schválit etapu 2.1.
 - [ ] V etapě 2 dynamicky obarvit logo podle aktivního motivu. Hlavní logo je zatím zelené i v Ice Blue.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
@@ -108,6 +113,8 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 27. 12. 2026 | Závěrečná kontrola 1.2 | PHP 8.3.38 a devět PHP souborů bez syntaktických chyb. Devět platných JSON, 39 shodných klíčů a typů v šesti jazycích, 13 jedinečných ID, pět motivů a 50 barev podle DESIGN.md. |
 | 27. 12. 2026 | HTTP a bezpečnost | Úvod a deset stránek dvakrát v kořeni i pod /portal/ na izolované kopii. Správné aktivní položky, pořadí, odkazy, osm vypnutých prvků a dostupné prostředky. Neplatné vstupy a zkoušené neveřejné cesty vrátily 404. Izolované testy potvrdily escapování, odmítnutí nepovolených cest a URL, 500 při chybě základních dat a záložní barvy při chybě motivu. |
 | 27. 12. 2026 | Prohlížeč a Git | Chrome v režimu headless na stránce Chorvátčina bez zaznamenaných chyb konzole. Uživatel potvrdil rozložení a otevření GitHubu v nové záložce. Git diff --check prošel. PHP 8.6 zůstává otevřené. |
+| 27. 12. 2026 | Etapa 2.1 | PHP 8.3.38, syntaxe devíti souborů, deset tras, HTTP 404, odkazy, CSS a WOFF2 v kořeni a pod /portal/ ověřeny. Ice Blue předává všech deset rolí. Izolovaná kontrola chybějícího a neplatného motivu potvrdila použití CSS fallbacku. |
+| 27. 12. 2026 | Chrome headless | Při šířkách 320, 768, 769, 1440 a 1920 px prošly kontroly typografie, breakpointu a vodorovného přesahu. Tři řezy pokryly 77 znaků z překladů. Sedm proměnných Glass Circuit ověřeno pro všech pět motivů. Bez chyb konzole stránky. První běh hlásil chyby GPU prohlížeče, opakování s vypnutou GPU akcelerací prošlo. PHP 8.6.1 opět selhalo při -v. |
 
 Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich výsledek a omezení. Nevyhovující nebo neprovedenou kontrolu vést jako otevřený bod do jejího vyřešení.
 
@@ -119,6 +126,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 26. 12. 2026 | Etapa 1.1 a schválení etapy 1.2 | Zaznamenán audit Codexu a schválená architektura; ruční opravy JSON oznámeny uživatelem, kontrola zbývá. |
 | 27. 12. 2026 | Etapa 1.2 | Implementována kostra portálu. Navržený commit Implement PHP portal skeleton and public document root. |
 | 27. 12. 2026 | Závěrečná kontrola 1.2 | Aktualizovány README.md a STATUS.md. Uživatel schválil výsledky kontroly a dokončení etapy 1.2. Etapa 2 je plánována. |
+| 27. 12. 2026 | Etapa 2.1 | Implementovány a ověřeny základy designového systému. Čeká na schválení uživatelem. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 
