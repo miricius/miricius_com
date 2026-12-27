@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** V počáteční fázi vývoje.
+**Stav projektu:** Základní kostra portálu je funkční. Etapa 1.2 je dokončena a schválena uživatelem. Následuje plánovaná etapa 2.
 
 ## O projektu
 
@@ -28,7 +28,6 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 ## Plánované funkce
 
 - Responzivní rozhraní se společnou horní lištou a minimalizovatelnou boční navigací.
-- Dynamicky generovaná navigace a centrální konfigurace prostřednictvím JSON.
 - Přepínání jazyků a barevných motivů.
 - Ukládání uživatelských preferencí v prohlížeči pomocí `localStorage`.
 - Fulltextové vyhledávání a oblíbené položky.
@@ -45,8 +44,8 @@ Projekt je navržen s využitím standardních webových technologií bez aplika
 | --- | --- |
 | HTML | Struktura webu. |
 | CSS | Vizuální styl, responzivita a animace. |
-| JavaScript | Interaktivní prvky a klientská logika. |
-| PHP | Serverová logika a sdílené části webu. |
+| JavaScript | Plánované klientské interakce ve vanilla JavaScriptu. |
+| PHP | Serverová logika a sdílené šablony. Minimální verze PHP 8.3. |
 | JSON | Konfigurace, navigace, barevné motivy a překlady. |
 | SVG | Loga a lokálně uložené ikony. |
 | Git / GitHub | Verzování a správa zdrojového kódu. |
@@ -78,14 +77,36 @@ Uživatelské rozhraní je navrženo pro šest jazyků:
 | IT | Italština |
 | HR | Chorvatština |
 
-Texty rozhraní jsou spravovány v samostatných JSON souborech v adresáři `data/lang/`.
+Texty rozhraní jsou spravovány v samostatných JSON souborech v adresáři `public/data/lang/`.
+
+## Lokální spuštění
+
+V kořeni repozitáře spusťte PHP 8.3 nebo novější.
+
+```powershell
+php -S 127.0.0.1:8000 -t public
+```
+
+Pokud PHP není v PATH, použijte úplnou cestu k programu. Příklad pro Laragon v PowerShellu:
+
+```powershell
+& 'C:\laragon\bin\php\php-8.3.38-Win32-vs16-x64\php.exe' -S 127.0.0.1:8000 -t public
+```
+
+Otevřete [úvodní stránku](http://127.0.0.1:8000/) nebo [Aplikácie](http://127.0.0.1:8000/index.php?page=applications). Server ukončíte stiskem Ctrl+C.
+
+Na webovém serveru nastavte jako jediný veřejný kořen adresář `public/`. Šablony, dokumentaci a Git metadata ponechte mimo veřejný kořen.
+
+## Směrování a konfigurace
+
+Jediný vstupní soubor `public/index.php` vybírá stránku podle parametru `page` a seznamu deseti povolených identifikátorů. Bez parametru zobrazí úvod. Neplatný identifikátor vrátí HTTP 404. Tematické stránky zatím zobrazují nadpis a ID. Sdílené šablony jsou v `includes/`, obsah v `pages/`.
+
+PHP načítá z `public/data/` nastavení portálu a horní lišty z `config.json`, strukturu menu z `navigation.json`, palety z `themes.json` a slovenské popisky z `lang/sk.json`. Výchozí motiv je Ice Blue. Veřejné odkazy se odvozují od umístění vstupního souboru v URL.
 
 ## Struktura projektu
 
-Následující strom znázorňuje navržené cílové uspořádání repozitáře. Konkrétní struktura provozních souborů bude potvrzena při realizaci základní kostry portálu.
-
 ```text
-miricius_com/
+web/
 ├── README.md
 ├── AGENTS.md
 ├── source_files/
@@ -93,18 +114,38 @@ miricius_com/
 │   ├── DESIGN.md
 │   ├── TECHNICAL.md
 │   └── STATUS.md
-├── index.php
 ├── includes/
+│   ├── data.php
+│   ├── header.php
+│   ├── layout.php
+│   ├── main.php
+│   └── navigation.php
 ├── pages/
-├── css/
-├── js/
-├── data/
-│   ├── config.json
-│   ├── navigation.json
-│   ├── themes.json
-│   └── lang/
-└── img/
+│   ├── 404.php
+│   ├── home.php
+│   └── section.php
+└── public/
+    ├── index.php
+    ├── css/portal.css
+    ├── js/
+    ├── data/
+    │   ├── config.json
+    │   ├── navigation.json
+    │   ├── themes.json
+    │   └── lang/
+    │       ├── cs.json
+    │       ├── en.json
+    │       ├── es.json
+    │       ├── hr.json
+    │       ├── it.json
+    │       └── sk.json
+    └── img/
+        ├── donate_LN.webp
+        ├── logo-m.svg
+        └── logo.svg
 ```
+
+Adresář `public/js/` je zatím prázdný. Git prázdné adresáře nesleduje.
 
 ## Projektová dokumentace
 
@@ -118,17 +159,17 @@ miricius_com/
 
 ## Vývoj a další kroky
 
-Projekt je vyvíjen postupně v samostatných etapách. V současnosti jsou připraveny projektové specifikace, návrh designového systému a část grafických a datových podkladů. Funkční implementace zatím není ověřena.
+Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřené body jsou v STATUS.md.
 
 - [x] Příprava základní projektové dokumentace.
-- [ ] Kontrola repozitáře a vytvoření základní kostry portálu.
-- [ ] Realizace společného rozhraní, navigace a responzivního designu.
-- [ ] Zapojení konfigurace, lokalizace, motivů a preferencí.
+- [x] Kontrola repozitáře a vytvoření základní kostry portálu.
+- [ ] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
+- [ ] Přepínání jazyků a motivů a ukládání preferencí.
 - [ ] Realizace interaktivních funkcí a tematických stránek.
 - [ ] Integrace aplikací, her a online nástrojů.
 - [ ] Testování a produkční nasazení.
 
-Podporovaná verze PHP a přesný postup lokálního spuštění budou doplněny po potvrzení technické architektury a vytvoření základní funkční verze.
+
 
 ## Autor
 

@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 27. 12. 2026
-**Aktuální fáze:** etapa 1.2 implementována a ověřena na PHP 8.3.38. Čeká na kontrolu uživatele.
+**Aktuální fáze:** Etapa 1.2 je dokončena a schválena uživatelem. Následuje plánovaná etapa 2.
 
 ## 1. Účel dokumentu
 
@@ -27,17 +27,17 @@ PHP načítá konfiguraci, navigaci, slovenštinu a výchozí motiv. Deset povol
 
 ### 2.1 Dokumentace a datové podklady
 
-README obsahuje starší návrh struktury. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga a WebP. Ikony a fonty čekají na etapu 2.
+README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga a WebP. Ikony a fonty čekají na etapu 2.
 
 ### 2.2 Vývojové prostředí
 
-PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php při volání -v skončilo s kódem 0xC0E90002. Běh portálu na 8.6 zůstává neověřený.
+PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php při volání -v skončilo s kódem 0xC0E90002. Opakovaný pokus skončil stejným kódem. Ověření portálu na PHP 8.6 zůstává otevřené a neblokuje další vývoj.
 
 ### 2.3 Stav funkčních částí
 
 Základní šablony a CSS jsou implementovány. GitHub a e-mail mají odkazy z konfigurace. Ostatní ovládací prvky jsou neaktivní. Finální design, přepínání motivů a jazyků, preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
- ## 3. Schválená rozhodnutí
+## 3. Schválená rozhodnutí
 
 Závazné podrobnosti zůstávají v příslušných dokumentech. Tento přehled slouží pro rychlou orientaci v aktuálním stavu:
 
@@ -73,7 +73,7 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | --- | --- | --- |
 | 0 | Příprava a sjednocení dokumentace a podkladů. | Podklady připraveny, repozitář auditován. |
 | 1.1 | Vstupní audit repozitáře, dat, grafiky a prostředí. | Dokončeno 26. 12. 2026. |
-| 1.2 | Schválená architektura, přesun veřejných adresářů, bezpečné směrování, společné šablony, načtení základních dat a dočasné obsahové stránky. | Implementováno 27. 12. 2026. Ověření PHP 8.6 otevřené. |
+| 1.2 | Schválená architektura, přesun veřejných adresářů, bezpečné směrování, společné šablony, načtení základních dat a dočasné obsahové stránky. | Dokončeno a schváleno uživatelem 27. 12. 2026. |
 | 2 | Designový systém, layout, loga, lokální ikony, navigace, responzivita. | Plánováno. |
 | 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Plánováno; základní načítání dat může být součástí dřívější etapy. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
@@ -90,7 +90,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Přesunout data a obrázky, vytvořit směrování, šablony a načtení dat.
 - [x] Ověřit PHP 8.3 a zapsat výsledky etapy 1.2.
 - [ ] Prověřit spuštění PHP 8.6 a zopakovat testy.
-- [ ] Zkontrolovat výsledek etapy 1.2 a sjednotit README s aktuální strukturou.
+- [x] Zkontrolovat výsledek etapy 1.2 a sjednotit README s aktuální strukturou.
+- [x] Závěrečné schválení etapy 1.2 uživatelem.
+- [ ] V etapě 2 dynamicky obarvit logo podle aktivního motivu. Hlavní logo je zatím zelené i v Ice Blue.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -103,6 +105,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 26. 12. 2026 | Audit 1.1 (podle zprávy Codexu). | Git lokálně čistý, main sledovala origin/main, devět JSON platných, shodné lokalizační klíče; dostupné PHP/Node, lokální test HTTP 200 na SVG. Nalezeny dvě nesrovnalosti JSON a chybějící ikony. |
 | 26. 12. 2026 | Ruční opravy JSON. | Uživatel oznámil dokončení; následná kontrola dosud neprovedena. |
 | 27. 12. 2026 | Etapa 1.2 | PHP 8.3.38, syntaxe devíti PHP a validita devíti JSON v pořádku. HTTP ověřilo úvod, deset odkazů a aktivní položky, CSS, data a obrázky. Neplatné stránky a zkoušené neveřejné cesty vrátily 404. Prefix /portal/ ověřen simulací SCRIPT_NAME v CLI. PHP 8.6 a vizuální kontrola otevřené. |
+| 27. 12. 2026 | Závěrečná kontrola 1.2 | PHP 8.3.38 a devět PHP souborů bez syntaktických chyb. Devět platných JSON, 39 shodných klíčů a typů v šesti jazycích, 13 jedinečných ID, pět motivů a 50 barev podle DESIGN.md. |
+| 27. 12. 2026 | HTTP a bezpečnost | Úvod a deset stránek dvakrát v kořeni i pod /portal/ na izolované kopii. Správné aktivní položky, pořadí, odkazy, osm vypnutých prvků a dostupné prostředky. Neplatné vstupy a zkoušené neveřejné cesty vrátily 404. Izolované testy potvrdily escapování, odmítnutí nepovolených cest a URL, 500 při chybě základních dat a záložní barvy při chybě motivu. |
+| 27. 12. 2026 | Prohlížeč a Git | Chrome v režimu headless na stránce Chorvátčina bez zaznamenaných chyb konzole. Uživatel potvrdil rozložení a otevření GitHubu v nové záložce. Git diff --check prošel. PHP 8.6 zůstává otevřené. |
 
 Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich výsledek a omezení. Nevyhovující nebo neprovedenou kontrolu vést jako otevřený bod do jejího vyřešení.
 
@@ -113,6 +118,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 25. 12. 2026 | Výchozí evidence projektu | Vytvořen STATUS.md na základě aktuální projektové dokumentace a dostupných podkladů. |
 | 26. 12. 2026 | Etapa 1.1 a schválení etapy 1.2 | Zaznamenán audit Codexu a schválená architektura; ruční opravy JSON oznámeny uživatelem, kontrola zbývá. |
 | 27. 12. 2026 | Etapa 1.2 | Implementována kostra portálu. Navržený commit Implement PHP portal skeleton and public document root. |
+| 27. 12. 2026 | Závěrečná kontrola 1.2 | Aktualizovány README.md a STATUS.md. Uživatel schválil výsledky kontroly a dokončení etapy 1.2. Etapa 2 je plánována. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 
