@@ -43,9 +43,10 @@ try {
     validate(!array_diff_key($routes, $labels));
 
     $colors = themeColors($config['data']['themes'] ?? null);
-    $layout = $config['layout'] ?? null;
-    foreach (['headerHeightPx', 'sidebarExpandedWidthPx', 'mobileBreakpointPx'] as $key) {
-        validate(is_int($layout[$key] ?? null) && $layout[$key] > 0 && $layout[$key] <= 4096);
+    $layout = layoutDimensions($config['layout'] ?? null);
+    $sidebarLabels = [];
+    foreach (['openSidebar', 'closeSidebar', 'expandSidebar', 'collapseSidebar'] as $key) {
+        $sidebarLabels[$key] = label(['labelKey' => "ui.$key"], $translations);
     }
 } catch (RuntimeException | JsonException $error) {
     error_log($error->getMessage());

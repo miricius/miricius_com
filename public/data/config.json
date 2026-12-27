@@ -149,6 +149,8 @@
     "headerHeightPx": 72,
     "sidebarExpandedWidthPx": 240,
     "sidebarCollapsedWidthPx": 64,
+    "sidebarOuterSpacingPx": 16,
+    "sidebarContentGapPx": 16,
     "navigationIconSizePx": 24,
     "desktopSearchWidthPx": 260,
     "mobileBreakpointPx": 768

@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Základní kostra portálu je funkční. Etapa 1.2 je schválena. Základy designového systému v etapě 2.1 čekají na kontrolu uživatele.
+**Stav projektu:** Základní kostra portálu je funkční. Etapa 1.2 je schválena. Etapa 2.1 je schválena. Základní layout v etapě 2.2 čeká na kontrolu uživatele.
 
 ## O projektu
 
@@ -27,7 +27,7 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 
 ## Plánované funkce
 
-- Responzivní rozhraní se společnou horní lištou a minimalizovatelnou boční navigací.
+- Finální vzhled horní lišty a navigace.
 - Přepínání jazyků a barevných motivů.
 - Ukládání uživatelských preferencí v prohlížeči pomocí `localStorage`.
 - Fulltextové vyhledávání a oblíbené položky.
@@ -135,7 +135,7 @@ web/
     │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
     │   ├── ubuntu-mono-LICENSE.txt
     │   └── jetbrains-mono-LICENSE.txt
-    ├── js/
+    ├── js/layout.js
     ├── data/
     │   ├── config.json
     │   ├── navigation.json
@@ -153,7 +153,7 @@ web/
         └── logo.svg
 ```
 
-Adresář `public/js/` je zatím prázdný. Git prázdné adresáře nesleduje.
+Skript `public/js/layout.js` ovládá šířku desktopové navigace a mobilní panel.
 
 ## Projektová dokumentace
 
@@ -172,6 +172,7 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 - [x] Příprava základní projektové dokumentace.
 - [x] Kontrola repozitáře a vytvoření základní kostry portálu.
 - [x] Základy designového systému, lokální písma a CSS proměnné.
+- [x] Základní responzivní layout a ovládání navigace.
 - [ ] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
 - [ ] Přepínání jazyků a motivů a ukládání preferencí.
 - [ ] Realizace interaktivních funkcí a tematických stránek.

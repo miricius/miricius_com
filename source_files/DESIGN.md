@@ -133,7 +133,7 @@ Ovládací prvky jsou vizuálně sjednocené, mají obdobné zarovnání, dostat
 
 ### 5.2 Levá navigace
 
-Rozbalená navigace má šířku 240 px, minimalizovaná 64 px.
+Desktopový panel je ve výchozím stavu rozbalený. Šířka včetně okrajů je 240 px, po minimalizaci 64 px. Panel má od levého okraje, horní lišty a spodního okraje okna odstup 16 px. Mezera mezi panelem a hlavním obsahem je 16 px. Navigace se svým okolím zabírá 272 px nebo 96 px. Minimalizace uvolní 176 px pro obsah.
 
 - Rozbalený stav: ikony a textové názvy položek.
 - Minimalizovaný stav: pouze ikony při zachování přístupu k položkám a jejich názvům prostřednictvím popisků.
@@ -145,7 +145,7 @@ Pro navigaci je schválena varianta C1 – Glass Circuit. Průsvitný povrch, je
 
 ### 5.3 Hlavní obsahová oblast
 
-Obsahová oblast využívá prostor zbývající pod horní lištou a vedle navigace. Při změně šířky navigace se jí přizpůsobí. Žádná důležitá část obsahu nesmí být překrytá fixními prvky portálu.
+Obsahová oblast využívá prostor zbývající pod horní lištou a vedle navigace. Při změně šířky navigace se jí přizpůsobí. Horní lišta zůstává viditelná. Navigační panel a hlavní obsah se při přetečení posouvají svisle nezávisle. Výška obou oblastí se přizpůsobuje viditelné výšce okna.
 
 Konkrétní vnitřní uspořádání se může lišit podle tematické stránky, přičemž zůstávají zachovány základní designové principy. Samostatné aplikace a hry mohou mít vlastní specifické vizuální potřeby; společné rozhraní portálu se nemá měnit.
 
@@ -153,8 +153,11 @@ Konkrétní vnitřní uspořádání se může lišit podle tematické stránky,
 
 Web musí být použitelný na počítači, tabletu i mobilním telefonu.
 
-- Na větších obrazovkách se využívá plnohodnotná horní lišta, levá navigace a obsahová oblast.
-- Na menších obrazovkách se navigace a horní lišta přizpůsobují dostupnému prostoru; zachovávají dostupnost všech požadovaných funkcí.
+- Nad 768 px zůstává navigace vedle obsahu. Tlačítko v horní liště mění její šířku.
+- Při šířce do 768 px včetně je navigace výchozím stavem skrytá. Obsah zabírá celou šířku. Otevřený panel překrývá obsah, který ztlumí překryvná vrstva.
+- Panel zavírá tlačítko, kliknutí na překryvnou vrstvu, Escape nebo výběr cílové stránky. Rozbalení skupiny má panel ponechat otevřený.
+- Při změně režimu se mobilní panel zavře. Desktopová šířka se zachová.
+- Na užších obrazovkách se skupina ovládacích prvků v horní liště může posouvat vodorovně.
 - Mobilní breakpoint je 768 px. Rozhraní nemá vytvářet vodorovný posuv celé stránky.
 - Na úzkých displejích se ovládací prvky nesmějí nepřehledně překrývat ani zmenšovat na obtížně ovladatelnou velikost.
 - Textová pole, karty, nabídky a dialogy se přizpůsobují dostupné šířce. Delší překlady nesmějí způsobovat ořezávání podstatného textu.
@@ -173,6 +176,8 @@ Následující hodnoty odpovídají konfiguraci `layout` v `data/config.json`.
 | Výška horní lišty | 72 px | `headerHeightPx` |
 | Šířka rozbalené navigace | 240 px | `sidebarExpandedWidthPx` |
 | Šířka minimalizované navigace | 64 px | `sidebarCollapsedWidthPx` |
+| Vnější odsazení navigace vlevo, nahoře a dole | 16 px | `sidebarOuterSpacingPx` |
+| Mezera mezi navigací a obsahem | 16 px | `sidebarContentGapPx` |
 | Velikost navigačních ikon | 24 px | `navigationIconSizePx` |
 | Šířka vyhledávání na desktopu | 260 px | `desktopSearchWidthPx` |
 | Mobilní breakpoint | 768 px | `mobileBreakpointPx` |

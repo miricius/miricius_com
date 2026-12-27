@@ -77,7 +77,7 @@ web/
     │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
     │   ├── ubuntu-mono-LICENSE.txt
     │   └── jetbrains-mono-LICENSE.txt
-    ├── js/
+    ├── js/layout.js
     ├── data/
     │   ├── config.json
     │   ├── navigation.json
@@ -164,7 +164,7 @@ Barevné role, ID a pořadí motivů jsou definovány v DESIGN.md. Výchozí je 
 - PHP ověřuje deset barevných rolí z `themes.json` a v šabloně `includes/layout.php` nastaví proměnné `--color-<role>` na `:root`. Při chybě motivu platí záložní hodnoty z `tokens.css`.
 - Styly komponent odkazují na proměnné pomocí `var()`. Při změně motivu není potřeba měnit třídy všech komponent ani jejich jednotlivé styly.
 - Rozměry definované v `config.json` převést na odpovídající CSS proměnné. Typografii, mezery, zaoblení a přechody sjednotit ve sdílených CSS proměnných.
-- Mobilní breakpoint 768 px vychází z DESIGN.md a `layout.mobileBreakpointPx`. CSS custom properties nelze použít jako běžnou hodnotu podmínky `@media`; způsob udržení breakpointu v CSS a případném JavaScriptu v souladu se schválenou konfigurací vyřešit při implementaci. Hodnoty neduplikovat bez jasné kontroly jejich shody.
+- PHP sestaví z ověřeného `layout.mobileBreakpointPx` jediný dotaz `(max-width: 768px)` v atributu `data-mobile-query`. JavaScript jej předá `matchMedia()` a při změně nastaví třídu `mobile` na `body`. CSS reaguje na tuto třídu. Hodnota breakpointu se v CSS ani JavaScriptu neopakuje.
 - Pokud motiv nelze načíst, použít dostupný bezpečný výchozí motiv a zachovat čitelnost rozhraní. Způsob počátečního nastavení barev má předcházet výraznému probliknutí jiného motivu.
 
 Šablona načítá styly v tomto pořadí:
@@ -178,6 +178,24 @@ Glass Circuit odvozuje `--glass-background`, `--glass-border`, `--glass-highligh
 Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, JetBrains Mono pro kód řez 400. Každý řez obsahuje soubory Latin a Latin Extended. Záložní rodina je systémové monospace. Zdrojové balíčky Fontsource jsou `@fontsource/ubuntu-mono` 6.0.0 (UFL 1.0) a `@fontsource/jetbrains-mono` 6.0.1 (OFL 1.1). Licence jsou u písem. Prohlížeč načítá soubory relativně k `base.css`.
 
 Používat jednotnou sadu liniových ikon vytvořených jako lokální SVG soubory uložené v projektu. Ikony se nesmějí při běhu portálu načítat z externí služby nebo CDN. Dostupná konfigurace obsahuje identifikátory jako `github`, `zap`, `bookmark` a `palette`; mapovat je na příslušné lokální SVG soubory. Přesné umístění souborů a způsob vykreslování upřesnit při implementaci ikon. Nepoužívat neověřený identifikátor jako libovolnou cestu k souboru.
+
+### 6.1 Rozložení portálu
+
+Funkce `layoutDimensions()` v `includes/data.php` ověřuje osm hodnot ze skupiny `layout` v `config.json`. Přijímá celá čísla od poloviny do dvojnásobku výchozí hodnoty. Chybějící či neplatná hodnota se nahradí výchozí. Pokud je minimalizovaný panel stejně široký nebo širší než rozbalený nebo zbývá při breakpointu méně než 160 px pro obsah, použije se celá výchozí sada.
+
+| Konfigurace | CSS proměnná | Výchozí hodnota |
+| --- | --- | ---: |
+| `headerHeightPx` | `--header-height` | 72 px |
+| `sidebarExpandedWidthPx` | `--sidebar-expanded-width` | 240 px |
+| `sidebarCollapsedWidthPx` | `--sidebar-collapsed-width` | 64 px |
+| `sidebarOuterSpacingPx` | `--sidebar-outer-spacing` | 16 px |
+| `sidebarContentGapPx` | `--sidebar-content-gap` | 16 px |
+| `navigationIconSizePx` | `--navigation-icon-size` | 24 px |
+| `desktopSearchWidthPx` | `--desktop-search-width` | 260 px |
+
+Šablona `includes/layout.php` předává hodnoty na `:root`. Grid na `body` používá výšku `100dvh` se zálohou `100vh`. První řádek tvoří horní lišta, druhý vyplňuje `.portal`. Vnitřní Grid rezervuje navigaci šířku panelu a levé odsazení. Mezera mezi sloupci odděluje panel od obsahu. Navigace a hlavní obsah mají samostatný posuv.
+
+`public/js/layout.js` řídí stav tlačítka pomocí `aria-controls`, `aria-expanded` a existujících překladů `ui.*Sidebar`. Třída `collapsed` mění desktopovou hodnotu `--sidebar-width`. Mobilní třída `drawer-open` zobrazuje panel a překryvnou vrstvu. Při změně režimu se dočasný stav zruší. Během otevření je pozadí označeno `inert`, fokus se přesune na první odkaz a zůstává mezi panelem a tlačítkem. Po zavření se vrací na tlačítko.
 
 ## 7. Preference návštěvníka a stav
 

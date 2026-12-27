@@ -10,13 +10,17 @@ function renderMenu(array $menu, string $baseUrl, ?string $active): void
             renderMenu($item['children'], $baseUrl, $active);
         } else {
             $current = $item['id'] === $active ? ' aria-current="page"' : '';
-            echo '<a href="', escape($baseUrl . $item['href']), '"', $current, '>', $label, '</a>';
+            // Dočasná zkratka pro úzký panel, celý název zůstává dostupný.
+            preg_match('/^.{1,3}/u', preg_replace('/\s+/u', '', $item['label']), $short);
+            echo '<a href="', escape($baseUrl . $item['href']), '" aria-label="', $label, '"', $current, '>';
+            echo '<span class="short-label" aria-hidden="true">', escape($short[0] ?? $item['id']), '</span>';
+            echo '<span class="full-label">', $label, '</span></a>';
         }
         echo '</li>';
     }
     echo '</ul>';
 }
 ?>
-<nav>
+<nav id="sidebar">
     <?php renderMenu($menu, $baseUrl, $active); ?>
 </nav>

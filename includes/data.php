@@ -88,6 +88,35 @@ function headerItems(array $list, array $translations): array
     return $list;
 }
 
+function layoutDimensions(mixed $layout): array
+{
+    $defaults = [
+        'headerHeightPx' => 72,
+        'sidebarExpandedWidthPx' => 240,
+        'sidebarCollapsedWidthPx' => 64,
+        'sidebarOuterSpacingPx' => 16,
+        'sidebarContentGapPx' => 16,
+        'navigationIconSizePx' => 24,
+        'desktopSearchWidthPx' => 260,
+        'mobileBreakpointPx' => 768,
+    ];
+    $dimensions = $defaults;
+    foreach ($defaults as $key => $default) {
+        $value = $layout[$key] ?? null;
+        if (is_int($value) && $value >= $default / 2 && $value <= $default * 2) {
+            $dimensions[$key] = $value;
+        }
+    }
+
+    $expanded = $dimensions['sidebarExpandedWidthPx'];
+    $reserved = $expanded + $dimensions['sidebarOuterSpacingPx'] + $dimensions['sidebarContentGapPx'];
+    if ($dimensions['sidebarCollapsedWidthPx'] >= $expanded
+        || $reserved + 160 > $dimensions['mobileBreakpointPx']) {
+        return $defaults;
+    }
+    return $dimensions;
+}
+
 function themeColors(mixed $path): array
 {
     try {
