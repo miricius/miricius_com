@@ -5,16 +5,16 @@ $root = dirname(__DIR__);
 require $root . '/includes/data.php';
 
 $routes = [
-    'home' => 'home.php',
-    'about' => 'section.php',
-    'applications' => 'section.php',
-    'games' => 'section.php',
-    'stock-analysis' => 'section.php',
-    'company-reports' => 'section.php',
-    'english' => 'section.php',
-    'croatian' => 'section.php',
-    'tools' => 'section.php',
-    'contact' => 'section.php',
+    'home' => ['file' => 'home.php'],
+    'about' => ['file' => 'about.php'],
+    'applications' => ['file' => 'applications.php'],
+    'games' => ['file' => 'games.php'],
+    'stock-analysis' => ['file' => 'stock-analysis.php'],
+    'company-reports' => ['file' => 'company-reports.php'],
+    'english' => ['file' => 'english.php'],
+    'croatian' => ['file' => 'croatian.php'],
+    'tools' => ['file' => 'tools.php'],
+    'contact' => ['file' => 'contact.php'],
 ];
 
 $baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
@@ -55,6 +55,12 @@ try {
     exit('Portál je dočasne nedostupný.');
 }
 
-$title = $labels[$active] ?? '404 – Stránka sa nenašla';
-$content = $root . '/pages/' . ($routes[$active] ?? '404.php');
+if ($active === null) {
+    $title = '404 – Stránka sa nenašla';
+    $pageOptions = ['file' => '404.php'];
+} else {
+    $title = $labels[$active];
+    $pageOptions = $routes[$active];
+}
+$content = $root . '/pages/' . $pageOptions['file'];
 require $root . '/includes/layout.php';

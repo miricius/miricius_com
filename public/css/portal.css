@@ -6,19 +6,19 @@ body {
     overflow: hidden;
 }
 
-header, nav {
+body > header, nav {
     background: var(--color-surface);
     line-height: var(--line-control);
 }
 
-header, .header-items {
+body > header, .header-items {
     display: flex;
     align-items: center;
     gap: var(--space-3);
     min-width: 0;
 }
 
-header {
+body > header {
     padding-inline: var(--space-4);
     border-bottom: 1px solid var(--color-border);
     font-size: var(--size-header);
@@ -89,7 +89,49 @@ nav, main {
 }
 
 main {
-    padding: var(--space-4) var(--space-8);
+    --content-padding: clamp(var(--space-4), 4%, var(--space-8));
+    padding: var(--content-padding);
+}
+
+main.full-bleed {
+    padding: 0;
+}
+
+.page-header,
+.content-section {
+    margin-block-end: var(--space-6);
+}
+
+.page-header > :last-child,
+.content-section > :last-child,
+.content-card > :last-child,
+.text-block > :last-child,
+.content-notice {
+    margin-block-end: 0;
+}
+
+.page-header p,
+.content-notice {
+    color: var(--color-text-muted);
+}
+
+.content-card,
+.text-block {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.content-card {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-4);
 }
 
 main:focus-visible {
@@ -155,17 +197,13 @@ body:not(.mobile) .collapsed .short-label {
     grid-template-columns: minmax(0, 1fr);
 }
 
-.mobile header {
+.mobile > header {
     gap: var(--space-2);
     padding-inline: var(--space-2);
 }
 
 .mobile .brand {
     flex-basis: min(7rem, 24vw);
-}
-
-.mobile main {
-    padding: var(--space-4);
 }
 
 .mobile nav {

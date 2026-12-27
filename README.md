@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Základní kostra portálu je funkční. Etapa 1.2 je schválena. Etapa 2.1 je schválena. Základní layout v etapě 2.2 čeká na kontrolu uživatele.
+**Stav projektu:** Etapa 2.2 je schválená. Obsahová struktura v etapě 2.3 čeká na kontrolu uživatele.
 
 ## O projektu
 
@@ -99,7 +99,7 @@ Na webovém serveru nastavte jako jediný veřejný kořen adresář `public/`. 
 
 ## Směrování a konfigurace
 
-Jediný vstupní soubor `public/index.php` vybírá stránku podle parametru `page` a seznamu deseti povolených identifikátorů. Bez parametru zobrazí úvod. Neplatný identifikátor vrátí HTTP 404. Tematické stránky zatím zobrazují nadpis a ID. Sdílené šablony jsou v `includes/`, obsah v `pages/`.
+Jediný vstupní soubor `public/index.php` vybírá stránku podle parametru `page` a seznamu deseti povolených identifikátorů. Bez parametru zobrazí úvod. Neplatný identifikátor vrátí HTTP 404. Každá stránka má vlastní PHP šablonu. Devět tematických stránek zatím zobrazuje nadpis a lokalizovanou informaci o připravovaném obsahu. Sdílené šablony jsou v `includes/`, obsah v `pages/`.
 
 PHP načítá z `public/data/` nastavení portálu a horní lišty z `config.json`, strukturu menu z `navigation.json`, palety z `themes.json` a slovenské popisky z `lang/sk.json`. Výchozí motiv je Ice Blue. Veřejné odkazy se odvozují od umístění vstupního souboru v URL.
 
@@ -119,11 +119,20 @@ web/
 │   ├── header.php
 │   ├── layout.php
 │   ├── main.php
-│   └── navigation.php
+│   ├── navigation.php
+│   └── placeholder.php
 ├── pages/
 │   ├── 404.php
 │   ├── home.php
-│   └── section.php
+│   ├── about.php
+│   ├── applications.php
+│   ├── games.php
+│   ├── stock-analysis.php
+│   ├── company-reports.php
+│   ├── english.php
+│   ├── croatian.php
+│   ├── tools.php
+│   └── contact.php
 └── public/
     ├── index.php
     ├── css/
@@ -173,6 +182,7 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 - [x] Kontrola repozitáře a vytvoření základní kostry portálu.
 - [x] Základy designového systému, lokální písma a CSS proměnné.
 - [x] Základní responzivní layout a ovládání navigace.
+- [x] Samostatné obsahové šablony a sdílené obsahové komponenty.
 - [ ] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
 - [ ] Přepínání jazyků a motivů a ukládání preferencí.
 - [ ] Realizace interaktivních funkcí a tematických stránek.

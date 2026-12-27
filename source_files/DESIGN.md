@@ -147,7 +147,11 @@ Pro navigaci je schválena varianta C1 – Glass Circuit. Průsvitný povrch, je
 
 Obsahová oblast využívá prostor zbývající pod horní lištou a vedle navigace. Při změně šířky navigace se jí přizpůsobí. Horní lišta zůstává viditelná. Navigační panel a hlavní obsah se při přetečení posouvají svisle nezávisle. Výška obou oblastí se přizpůsobuje viditelné výšce okna.
 
-Konkrétní vnitřní uspořádání se může lišit podle tematické stránky, přičemž zůstávají zachovány základní designové principy. Samostatné aplikace a hry mohou mít vlastní specifické vizuální potřeby; společné rozhraní portálu se nemá měnit.
+Obsah využívá celou dostupnou šířku bez globálního maxima. Vnitřní odsazení se přizpůsobuje šířce oblasti v rozsahu 16–32 px při výchozí velikosti písma. Jednotlivé bloky mohou mít vlastní maximální šířku.
+
+Hlavička stránky je volitelná. Obsahuje H1 a případný krátký popis. Tělo stránky může kombinovat sekce, textové bloky, články, karty a tabulky. Sekce používají nadpisy H2, podsekce a karty v nich H3. Aplikace a hry mohou využít celou plochu bez hlavičky a odsazení.
+
+Mezi sekcemi je mezera 24 px. Karty používají roli surface, jemný okraj border, vnitřní odsazení 16 px a zaoblení 8 px. Mřížka přizpůsobuje počet sloupců dostupnému prostoru, s mezerami 16 px. Dlouhé texty se zalamují. Informace o připravovaném obsahu používá barvu text-muted. Hodnoty mezer odpovídají výchozí velikosti písma.
 
 ## 6. Responzivní design
 

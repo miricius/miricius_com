@@ -37,6 +37,7 @@
     "unavailable": "El código QR de pago aún no está disponible."
   },
   "ui": {
+    "contentPending": "Contenido en preparación",
     "expandSidebar": "Expandir menú",
     "collapseSidebar": "Contraer menú",
     "openSidebar": "Abrir menú",

@@ -51,6 +51,12 @@ Portál používá jeden veřejný vstupní soubor `public/index.php` (front con
 
 Veřejná data již načtená serverem, která potřebuje klient, je vhodné bezpečně serializovat do stránky a znovu využít; neduplikovat načítání ani logiku. Další jazykové soubory může JavaScript načíst podle zvoleného jazyka. Při serializaci a vykreslení zajistit bezpečné escapování. Preferenci jazyka z localStorage aplikuje klient; PHP ji přímo nečte.
 
+### 2.3 Obsahové šablony
+
+Každá z deseti povolených tras má v `public/index.php` explicitně uvedený soubor `file` v adresáři `pages/`. Při neplatném parametru se použije samostatná šablona `404.php` a stav HTTP 404. Nadpis platné stránky vychází z překladu položky navigace.
+
+`includes/main.php` vykreslí jediný element `main` a vloží přímo obsah vybrané šablony. Hlavička s H1 se zobrazuje ve výchozím stavu. Volitelný klíč `descriptionKey` určuje překlad popisu. Nastavení `showHeader: false` skryje hlavičku a `fullBleed: true` odstraní odsazení. Devět tematických šablon dočasně vkládá `includes/placeholder.php` s překladem `ui.contentPending`.
+
 ## 3. Adresářová struktura (schváleno 26. 12. 2026)
 
 Cílové uspořádání repozitáře `web/`:
@@ -65,7 +71,24 @@ web/
 │   ├── TECHNICAL.md
 │   └── STATUS.md
 ├── includes/                # společné neveřejné PHP části
-├── pages/                   # neveřejné šablony tematických stránek
+│   ├── data.php
+│   ├── header.php
+│   ├── layout.php
+│   ├── main.php
+│   ├── navigation.php
+│   └── placeholder.php
+├── pages/
+│   ├── 404.php
+│   ├── home.php
+│   ├── about.php
+│   ├── applications.php
+│   ├── games.php
+│   ├── stock-analysis.php
+│   ├── company-reports.php
+│   ├── english.php
+│   ├── croatian.php
+│   ├── tools.php
+│   └── contact.php
 └── public/                  # jediný veřejný kořen webu
     ├── index.php
     ├── css/
@@ -196,6 +219,12 @@ Funkce `layoutDimensions()` v `includes/data.php` ověřuje osm hodnot ze skupin
 Šablona `includes/layout.php` předává hodnoty na `:root`. Grid na `body` používá výšku `100dvh` se zálohou `100vh`. První řádek tvoří horní lišta, druhý vyplňuje `.portal`. Vnitřní Grid rezervuje navigaci šířku panelu a levé odsazení. Mezera mezi sloupci odděluje panel od obsahu. Navigace a hlavní obsah mají samostatný posuv.
 
 `public/js/layout.js` řídí stav tlačítka pomocí `aria-controls`, `aria-expanded` a existujících překladů `ui.*Sidebar`. Třída `collapsed` mění desktopovou hodnotu `--sidebar-width`. Mobilní třída `drawer-open` zobrazuje panel a překryvnou vrstvu. Při změně režimu se dočasný stav zruší. Během otevření je pozadí označeno `inert`, fokus se přesune na první odkaz a zůstává mezi panelem a tlačítkem. Po zavření se vrací na tlačítko.
+
+### 6.2 Obsahové komponenty
+
+V `portal.css` používá hlavní obsah `--content-padding` s hodnotou `clamp(var(--space-4), 4%, var(--space-8))`. Třída `full-bleed` odstraní odsazení. Vnitřní rozložení si určuje každá šablona.
+
+Třídy `page-header`, `content-section`, `content-card`, `card-grid`, `text-block` a `content-notice` používají společné proměnné typografie, barev a mezer. Mřížka karet používá `repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`. Počet sloupců vychází ze šířky kontejneru. Při nedostatku místa se karta zúží na dostupnou šířku. Posouvání zajišťuje hlavní oblast.
 
 ## 7. Preference návštěvníka a stav
 

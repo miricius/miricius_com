@@ -37,6 +37,7 @@
     "unavailable": "The payment QR code is not available yet."
   },
   "ui": {
+    "contentPending": "Content is in preparation",
     "expandSidebar": "Expand menu",
     "collapseSidebar": "Collapse menu",
     "openSidebar": "Open menu",

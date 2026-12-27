@@ -37,6 +37,7 @@
     "unavailable": "Platobný QR kód zatiaľ nie je dostupný."
   },
   "ui": {
+    "contentPending": "Obsah sa pripravuje",
     "expandSidebar": "Rozbaliť menu",
     "collapseSidebar": "Minimalizovať menu",
     "openSidebar": "Otvoriť menu",
