@@ -131,6 +131,10 @@ Fixní lišta v horní části obrazovky má výšku 72 px. Vlevo je hlavní log
 
 Ovládací prvky jsou vizuálně sjednocené, mají obdobné zarovnání, dostatečné mezery a srozumitelné popisky či tooltipy. Viditelný text SUPPORT zůstává zachován. Neaktivní nastavení je vizuálně odlišeno od funkčních prvků. Obsah a pořadí ovládacích prvků vychází z projektové konfigurace.
 
+Na desktopu jsou vedle ikon viditelné SUPPORT, aktuální jazyk, název motivu a vyhledávací pole. Ovládací plochy mají nejméně 44 × 44 px. Aktivní ovládací prvky při najetí používají barvy primary a surface-hover, při ovládání klávesnicí mají dvoupixelový obrys primary. Neaktivní prvky používají text-muted.
+
+Kompaktní varianta B ponechává tlačítko navigace, logo, ikonu vyhledávání a svislé tři tečky. Nabídka dalších funkcí obsahuje ikony s lokalizovanými názvy a při nedostatku výšky se posouvá samostatně. Otevření mobilní navigace nabídku zavře.
+
 ### 5.2 Levá navigace
 
 Desktopový panel je ve výchozím stavu rozbalený. Šířka včetně okrajů je 240 px, po minimalizaci 64 px. Panel má od levého okraje, horní lišty a spodního okraje okna odstup 16 px. Mezera mezi panelem a hlavním obsahem je 16 px. Navigace se svým okolím zabírá 272 px nebo 96 px. Minimalizace uvolní 176 px pro obsah.
@@ -199,7 +203,7 @@ Jde o základní konfigurační hodnoty; na menších obrazovkách se musí resp
 
 ## 8. Ikonografie
 
-Používat jednotnou sadu jednoduchých liniových ikon. Ikony mají mít konzistentní velikost, tloušťku tahů a optické zarovnání. Navigační ikony mají základní velikost 24 px.
+Používat liniové ikony Lucide s výchozí kresbou 24 × 24 a tahem 2 jednotky. Horní lišta používá 20 px, indikátory skupin 16 px. Aktivní stránku označuje akcentní pruh, aktivní skupinu zvýrazněné pozadí. V úzkém panelu se popisek zobrazí při najetí nebo fokusu. Finální Glass Circuit patří do etapy 2.6. Ikony mají mít konzistentní velikost, tloušťku tahů a optické zarovnání. Navigační ikony mají základní velikost 24 px.
 
 Ikony se barevně řídí stavem prvku a aktivním motivem. Dekorativní ikony nemají soutěžit s důležitým obsahem. U samostatných ikonových tlačítek musí být zřejmá jejich funkce i bez viditelného textu, například z přístupného názvu a tooltipu.
 

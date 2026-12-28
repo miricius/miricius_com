@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__);
 require $root . '/includes/data.php';
+require $root . '/includes/icons.php';
 
 $routes = [
     'home' => ['file' => 'home.php'],
@@ -35,6 +36,8 @@ try {
     $localization = $config['localization'] ?? null;
     validate(is_array($localization) && ($localization['defaultLanguage'] ?? null) === 'sk');
     $languages = array_column(items($localization['languages'] ?? null), 'file', 'id');
+    $languageName = array_column($localization['languages'], 'name', 'id')['sk'] ?? 'SK';
+    validate(is_string($languageName));
     $translations = readJson($languages['sk'] ?? null);
     $header = headerItems(items($config['header']['items'] ?? null), $translations);
     $navigation = readJson($config['data']['navigation'] ?? null);
@@ -42,7 +45,8 @@ try {
     $menu = navigationItems(items($navigation['items'] ?? null), $translations, $routes, $labels);
     validate(!array_diff_key($routes, $labels));
 
-    $colors = themeColors($config['data']['themes'] ?? null);
+    $themeName = '';
+    $colors = themeColors($config['data']['themes'] ?? null, $themeName);
     $layout = layoutDimensions($config['layout'] ?? null);
     $sidebarLabels = [];
     foreach (['openSidebar', 'closeSidebar', 'expandSidebar', 'collapseSidebar'] as $key) {

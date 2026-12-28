@@ -117,7 +117,7 @@ function layoutDimensions(mixed $layout): array
     return $dimensions;
 }
 
-function themeColors(mixed $path): array
+function themeColors(mixed $path, string &$themeName = ''): array
 {
     try {
         $data = readJson($path);
@@ -129,6 +129,8 @@ function themeColors(mixed $path): array
         foreach ($roles as $role) {
             validate(is_string($colors[$role] ?? null) && preg_match('/^#[a-fA-F0-9]{6}$/D', $colors[$role]));
         }
+        $names = array_column($data['themes'], 'name', 'id');
+        $themeName = is_string($names[$id] ?? null) ? $names[$id] : '';
         return array_intersect_key($colors, array_flip($roles));
     } catch (RuntimeException | JsonException $error) {
         error_log($error->getMessage());

@@ -200,7 +200,11 @@ Glass Circuit odvozuje `--glass-background`, `--glass-border`, `--glass-highligh
 
 Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, JetBrains Mono pro kód řez 400. Každý řez obsahuje soubory Latin a Latin Extended. Záložní rodina je systémové monospace. Zdrojové balíčky Fontsource jsou `@fontsource/ubuntu-mono` 6.0.0 (UFL 1.0) a `@fontsource/jetbrains-mono` 6.0.1 (OFL 1.1). Licence jsou u písem. Prohlížeč načítá soubory relativně k `base.css`.
 
-Používat jednotnou sadu liniových ikon vytvořených jako lokální SVG soubory uložené v projektu. Ikony se nesmějí při běhu portálu načítat z externí služby nebo CDN. Dostupná konfigurace obsahuje identifikátory jako `github`, `zap`, `bookmark` a `palette`; mapovat je na příslušné lokální SVG soubory. Přesné umístění souborů a způsob vykreslování upřesnit při implementaci ikon. Nepoužívat neověřený identifikátor jako libovolnou cestu k souboru.
+Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 26 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
+
+Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
+
+Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary, při načtení jsou otevřené.
 
 ### 6.1 Rozložení portálu
 
@@ -350,7 +354,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 - **Bod 7 – PHP (část):** minimální cílová verze 8.3, vývoj a kontroly také na dostupné 8.6. Produkční hosting a nasazení zůstávají otevřené.
 
 - **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2 a struktura stylů podle kapitoly 6.
-- **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Přesné umístění a způsob vykreslování se doladí při implementaci.
+- **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí

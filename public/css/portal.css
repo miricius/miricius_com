@@ -11,31 +11,24 @@ body > header, nav {
     line-height: var(--line-control);
 }
 
-body > header, .header-items {
+body > header, .header-items, .header-items > *, .search, .compact-search, .sidebar-toggle, .more {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
+    gap: var(--space-2);
 }
 
 body > header {
+    min-width: 0;
     padding-inline: var(--space-4);
     border-bottom: 1px solid var(--color-border);
     font-size: var(--size-header);
+    white-space: nowrap;
 }
 
-.sidebar-toggle {
+header svg, nav svg {
     flex: none;
-    max-width: 46%;
-    overflow: auto;
-    max-height: 100%;
-    scrollbar-width: thin;
-    padding: var(--space-2);
-    color: var(--color-text);
-    background: var(--color-surface-active);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
+    width: 20px;
+    height: 20px;
 }
 
 .brand {
@@ -44,30 +37,132 @@ body > header {
 }
 
 .header-items {
-    flex: 1 1 auto;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    padding: var(--space-1);
-    white-space: nowrap;
+    margin-inline-start: auto;
+    gap: var(--space-1);
 }
 
-.header-items > * {
+.header-items > *, .search, .compact-search, .sidebar-toggle, .more {
     flex: none;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font: inherit;
+    text-decoration: none;
 }
 
-.header-items input {
-    width: var(--desktop-search-width);
+.sidebar-toggle, .more {
+    color: var(--color-text);
+    cursor: pointer;
 }
 
-:disabled, [aria-disabled] {
+.sidebar-toggle svg, .more, .compact-search, .item-label, .compact .item-value,
+.compact .search, .compact .header-items {
+    display: none;
+}
+
+.sidebar-toggle svg:first-child,
+.sidebar-toggle[aria-expanded="false"] svg:nth-child(2),
+.mobile .sidebar-toggle[aria-expanded="false"] svg:nth-child(3),
+.mobile .sidebar-toggle[aria-expanded="true"] svg:last-child {
+    display: block;
+}
+
+.sidebar-toggle[aria-expanded="false"] svg:first-child,
+.mobile .sidebar-toggle svg:nth-child(-n+2) {
+    display: none;
+}
+
+.header-items button, .header-items label, .search, :disabled {
     color: var(--color-text-muted);
     background: transparent;
     border: 0;
     opacity: 1;
 }
 
+.header-items select {
+    appearance: none;
+}
+
+.search {
+    border: 1px solid var(--color-border);
+    width: var(--desktop-search-width);
+}
+
+.search input {
+    min-width: 0;
+    flex: 1;
+}
+
 input::placeholder {
     color: inherit;
+}
+
+header :is(a, button:enabled):hover, nav :is(a, summary):hover {
+    color: var(--color-primary);
+    background: var(--color-surface-hover);
+}
+
+header :focus-visible, nav :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.compact {
+    gap: min(var(--space-2), 8px);
+    padding-inline: min(var(--space-2), 8px);
+}
+
+.compact .brand {
+    flex-shrink: 1;
+}
+
+.compact .compact-search {
+    display: flex;
+    margin-inline-start: auto;
+}
+
+.compact .more {
+    order: 1;
+    display: flex;
+}
+
+.compact .header-items.open {
+    display: flex;
+    position: fixed;
+    z-index: 3;
+    top: var(--header-height);
+    right: 0;
+    width: min(100%, 22rem);
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    flex-direction: column;
+    align-items: stretch;
+    white-space: normal;
+}
+
+.compact .header-items > * {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.header-items :is(a, button):not(:has(svg)) .item-label,
+.compact .item-label {
+    display: block;
+    min-width: 0;
+}
+
+.compact select {
+    margin-inline-start: auto;
 }
 
 .portal {
@@ -155,17 +250,51 @@ nav > ul {
     padding: 0;
 }
 
-nav a {
-    display: block;
+nav :is(a, summary) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
     padding: var(--space-1);
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
 }
 
-[aria-current="page"] {
+nav summary::-webkit-details-marker {
+    display: none;
+}
+
+nav svg {
+    width: var(--navigation-icon-size);
+    height: var(--navigation-icon-size);
+}
+
+.indicator {
+    margin-inline-start: auto;
+    display: flex;
+}
+
+.indicator svg {
+    width: 16px;
+    height: 16px;
+}
+
+details:not([open]) .indicator {
+    transform: rotate(-90deg);
+}
+
+[aria-current="page"], .active-group > summary {
     background: var(--color-surface-active);
+    color: var(--color-primary);
     font-weight: var(--weight-bold);
 }
 
-.short-label, .backdrop {
+[aria-current="page"] {
+    box-shadow: inset 3px 0 var(--color-primary);
+}
+
+.backdrop {
     display: none;
 }
 
@@ -174,8 +303,7 @@ body:not(.mobile) .collapsed {
 }
 
 body:not(.mobile) .collapsed nav {
-    padding-inline: var(--space-1);
-    text-align: center;
+    padding-inline: 2px;
     scrollbar-width: thin;
 }
 
@@ -183,27 +311,35 @@ body:not(.mobile) .collapsed nav ul {
     padding: 0;
 }
 
-body:not(.mobile) .collapsed :is(strong, .full-label) {
+body:not(.mobile) .collapsed nav :is(a, summary) {
+    justify-content: center;
+    position: relative;
+    padding: 0;
+}
+
+body:not(.mobile) .collapsed .indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+body:not(.mobile) .collapsed :is(a, summary):has(> svg) .full-label {
     display: none;
 }
 
-body:not(.mobile) .collapsed .short-label {
-    display: inline-block;
-    min-width: var(--navigation-icon-size);
-    line-height: var(--navigation-icon-size);
+.nav-tooltip {
+    position: fixed;
+    z-index: 4;
+    max-width: calc(100vw - var(--sidebar-collapsed-width) - 32px);
+    padding: var(--space-2);
+    background: var(--color-surface-active);
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    pointer-events: none;
 }
 
 .mobile .portal {
     grid-template-columns: minmax(0, 1fr);
-}
-
-.mobile > header {
-    gap: var(--space-2);
-    padding-inline: var(--space-2);
-}
-
-.mobile .brand {
-    flex-basis: min(7rem, 24vw);
 }
 
 .mobile nav {
