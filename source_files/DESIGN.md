@@ -25,7 +25,8 @@ Název značky se zapisuje vždy jako `miricius`, výhradně malými písmeny.
 | Varianta | Soubor | Použití |
 | --- | --- | --- |
 | Hlavní logo | `img/logo.svg` | Horní lišta a další vhodná místa pro zobrazení celé značky. |
-| Kompaktní logo (m) | `img/logo-m.svg` | Prostorově omezená použití, zejména favicon. |
+| Kompaktní logo (m) | `img/logo-m.svg` | Prostorově omezená použití. |
+| Favicon | `img/favicon.svg` | Varianta D. Kompaktní m v barvě #76D8FF na zaobleném čtverci #071222. |
 
 Používat schválená vlastní loga s hackerskou estetikou, nikoli nahrazovat jejich kresbu běžným písmem. Zachovávat proporce, tvar, dostatek volného prostoru kolem loga a dobrou rozpoznatelnost při zmenšení.
 
@@ -137,7 +138,7 @@ Kompaktní varianta B ponechává tlačítko navigace, logo, ikonu vyhledáván�
 
 ### 5.2 Levá navigace
 
-Desktopový panel je ve výchozím stavu rozbalený. Šířka včetně okrajů je 240 px, po minimalizaci 64 px. Panel má od levého okraje, horní lišty a spodního okraje okna odstup 16 px. Mezera mezi panelem a hlavním obsahem je 16 px. Navigace se svým okolím zabírá 272 px nebo 96 px. Minimalizace uvolní 176 px pro obsah.
+Desktopový panel je ve výchozím stavu rozbalený. Šířka včetně okrajů je 240 px, po minimalizaci 64 px. Panel má od levého okraje a horní lišty odstup 16 px. Výška odpovídá obsahu včetně prostoru pro obvody. Při nedostatku místa zůstává u spodního okraje nejméně 16 px a seznam se posouvá samostatně. Mezera mezi panelem a hlavním obsahem je 16 px. Navigace se svým okolím zabírá 272 px nebo 96 px. Minimalizace uvolní 176 px pro obsah.
 
 - Rozbalený stav: ikony a textové názvy položek.
 - Minimalizovaný stav: pouze ikony při zachování přístupu k položkám a jejich názvům prostřednictvím popisků.
@@ -145,7 +146,7 @@ Desktopový panel je ve výchozím stavu rozbalený. Šířka včetně okrajů j
 - Skupiny s podpoložkami: čitelně rozlišené, s indikací rozbaleného nebo sbaleného stavu.
 - Navigace má být vizuálně oddělena od hlavního obsahu jemným okrajem či změnou povrchu.
 
-Pro navigaci je schválena varianta C1 – Glass Circuit. Průsvitný povrch, jemný okraj, odlesk a světelné linie vycházejí z aktivního motivu. Etapa 2.1 připravuje proměnné, jejich vizuální použití v navigaci je plánováno na etapu 2.6.
+Pro navigaci je schválena varianta C1 – Glass Circuit. Průsvitný povrch, jemný okraj, odlesk a světelné linie vycházejí z aktivního motivu. Panel má zaoblení 24 px, v úzkém stavu 16 px. Světelný obrys, vnitřní stíny a odlesky v protilehlých rozích zvýrazňují hloubku skla. Horní a spodní okraj zdobí lomené obvody s kruhovými uzly. Podpoložky spojují svislé linie s odbočkami a uzly. V úzkém stavu se zobrazuje jen krajní část obvodů a spojnice ustupují ikonám. Běžné položky používají barvu text. Aktivní stránku označuje zkosený světelný rámeček, akcentní ikona a světlý popisek. Její skupina má jemnější obrys. Při najetí na položku, skupinu nebo podpoložku používá zvýraznění stejný řez rohů 9 px pod úhlem 45° jako aktivní rámeček. Aktivní položka si ponechává akcentní obrys a záři. Klávesnicový fokus zůstává samostatně viditelný. Mobilní panel používá stejný povrch nad ztmaveným obsahem.
 
 ### 5.3 Hlavní obsahová oblast
 
@@ -203,7 +204,7 @@ Jde o základní konfigurační hodnoty; na menších obrazovkách se musí resp
 
 ## 8. Ikonografie
 
-Používat liniové ikony Lucide s výchozí kresbou 24 × 24 a tahem 2 jednotky. Horní lišta používá 20 px, indikátory skupin 16 px. Aktivní stránku označuje akcentní pruh, aktivní skupinu zvýrazněné pozadí. V úzkém panelu se popisek zobrazí při najetí nebo fokusu. Finální Glass Circuit patří do etapy 2.6. Ikony mají mít konzistentní velikost, tloušťku tahů a optické zarovnání. Navigační ikony mají základní velikost 24 px.
+Používat liniové ikony Lucide s výchozí kresbou 24 × 24 a tahem 2 jednotky. Horní lišta používá 20 px, indikátory skupin 16 px. Aktivní stránku označuje zkosený rámeček, aktivní skupinu zvýrazněné pozadí. V úzkém panelu se popisek zobrazí při najetí nebo fokusu. Glass Circuit používá stejnou sadu ikon ve všech stavech. Ikony mají mít konzistentní velikost, tloušťku tahů a optické zarovnání. Navigační ikony mají základní velikost 24 px.
 
 Ikony se barevně řídí stavem prvku a aktivním motivem. Dekorativní ikony nemají soutěžit s důležitým obsahem. U samostatných ikonových tlačítek musí být zřejmá jejich funkce i bez viditelného textu, například z přístupného názvu a tooltipu.
 

@@ -1,6 +1,6 @@
 /* Courier New and Liberation Mono have a 0.6em advance. Ubuntu Mono uses 0.5em. */
 @font-face {
-    font-family: "Header Fallback";
+    font-family: "Ubuntu Mono Fallback";
     src: local("Courier New"), local("Liberation Mono");
     size-adjust: 83.33%;
 }
@@ -10,7 +10,7 @@
     src: url("../fonts/ubuntu-mono-latin-400-normal.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
-    font-display: swap;
+    font-display: optional;
     unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC;
 }
 
@@ -19,7 +19,7 @@
     src: url("../fonts/ubuntu-mono-latin-ext-400-normal.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
-    font-display: swap;
+    font-display: optional;
     unicode-range: U+0100-017F;
 }
 
@@ -28,7 +28,7 @@
     src: url("../fonts/ubuntu-mono-latin-700-normal.woff2") format("woff2");
     font-style: normal;
     font-weight: 700;
-    font-display: swap;
+    font-display: optional;
     unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC;
 }
 
@@ -37,7 +37,7 @@
     src: url("../fonts/ubuntu-mono-latin-ext-700-normal.woff2") format("woff2");
     font-style: normal;
     font-weight: 700;
-    font-display: swap;
+    font-display: optional;
     unicode-range: U+0100-017F;
 }
 

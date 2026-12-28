@@ -2,6 +2,10 @@ const portal = document.querySelector('.portal');
 const toggle = document.querySelector('.sidebar-toggle');
 const sidebar = document.getElementById(toggle.getAttribute('aria-controls'));
 const links = sidebar.querySelectorAll('a[href]');
+const menuList = sidebar.querySelector('ul');
+const groups = menuList.querySelectorAll('details[data-group-id]');
+const groupsKey = document.body.dataset.groupsKey;
+const groupStates = Object.create(null);
 const backdrop = document.querySelector('.backdrop');
 const mobile = window.matchMedia(document.body.dataset.mobileQuery);
 const background = document.querySelectorAll('.brand, .header-items, .more, main');
@@ -18,6 +22,39 @@ function readCollapsed() {
     }
     return defaultCollapsed;
 }
+
+function restoreGroups() {
+    let saved = null;
+    try {
+        saved = JSON.parse(localStorage.getItem(groupsKey));
+    } catch {
+        // Invalid JSON or unavailable storage.
+    }
+
+    const valid = saved !== null && typeof saved === 'object' && !Array.isArray(saved);
+    groups.forEach(group => {
+        const id = group.dataset.groupId;
+        const open = valid && Object.hasOwn(saved, id) && typeof saved[id] === 'boolean'
+            ? saved[id]
+            : true;
+        groupStates[id] = open;
+        group.open = open;
+    });
+}
+
+groups.forEach(group => {
+    group.addEventListener('toggle', () => {
+        const id = group.dataset.groupId;
+        // Restoring the open attribute also queues a native toggle event.
+        if (groupStates[id] === group.open) return;
+        groupStates[id] = group.open;
+        try {
+            localStorage.setItem(groupsKey, JSON.stringify(groupStates));
+        } catch {
+            // The group remains usable without storage.
+        }
+    });
+});
 
 function updateLayout(open = false) {
     const drawerOpen = mobile.matches && open;
@@ -86,7 +123,9 @@ document.addEventListener('keydown', event => {
         event.preventDefault();
         closeDrawer();
     } else if (event.key === 'Tab') {
-        const last = [...sidebar.querySelectorAll('summary, a[href]')].filter(item => item.offsetWidth).pop();
+        const last = [...sidebar.querySelectorAll('summary, a[href]')]
+            .filter(item => !item.closest('details:not([open]) > ul'))
+            .pop();
         if (event.shiftKey && document.activeElement === toggle) {
             event.preventDefault();
             last.focus();
@@ -159,7 +198,8 @@ function showTooltip(target) {
     if (!item || mobile.matches || !portal.classList.contains('collapsed')) return;
     const rect = item.getBoundingClientRect();
     const panel = sidebar.getBoundingClientRect();
-    if (rect.bottom < panel.top || rect.top > panel.bottom) return;
+    const visible = menuList.getBoundingClientRect();
+    if (rect.bottom <= visible.top || rect.top >= visible.bottom) return;
     tooltip.textContent = item.getAttribute('aria-label');
     tooltip.hidden = false;
     tooltip.style.left = panel.right + 6 + 'px';
@@ -173,12 +213,13 @@ sidebar.addEventListener('mouseleave', () => {
     tooltip.hidden = true;
     if (sidebar.contains(document.activeElement)) showTooltip(document.activeElement);
 });
-sidebar.addEventListener('scroll', () => {
+menuList.addEventListener('scroll', () => {
     tooltip.hidden = true;
     if (sidebar.contains(document.activeElement)) showTooltip(document.activeElement);
 });
 
 function restoreLayout() {
+    restoreGroups();
     portal.classList.toggle('collapsed', readCollapsed());
     updateLayout();
 }

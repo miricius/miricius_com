@@ -20,7 +20,7 @@
     --circuit-color: var(--color-primary);
     --circuit-glow: 0 0 12px color-mix(in srgb, var(--circuit-color) 30%, transparent);
 
-    --font-body: "Ubuntu Mono", monospace;
+    --font-body: "Ubuntu Mono", "Ubuntu Mono Fallback", monospace;
     --font-code: "JetBrains Mono", monospace;
     --weight-regular: 400;
     --weight-bold: 700;

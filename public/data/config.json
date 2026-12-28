@@ -4,7 +4,7 @@
     "brandCase": "lowercase",
     "logo": "img/logo.svg",
     "compactLogo": "img/logo-m.svg",
-    "favicon": "img/logo-m.svg"
+    "favicon": "img/favicon.svg"
   },
   "data": {
     "themes": "data/themes.json",
@@ -139,6 +139,7 @@
       "theme": "miricius.theme",
       "language": "miricius.language",
       "sidebarCollapsed": "miricius.sidebarCollapsed",
+      "navigationGroups": "miricius.navigationGroups",
       "animationsEnabled": "miricius.animationsEnabled",
       "favorites": "miricius.favorites"
     },

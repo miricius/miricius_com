@@ -22,7 +22,6 @@ body > header {
     min-width: 0;
     padding-inline: var(--space-4);
     border-bottom: 1px solid var(--color-border);
-    font-family: "Ubuntu Mono", "Header Fallback", monospace;
     font-size: var(--size-header);
     white-space: nowrap;
 }
@@ -39,6 +38,13 @@ header svg {
 .brand {
     flex: 0 0 min(10rem, 22vw);
     min-width: 0;
+}
+
+.brand .miricius-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--color-primary);
 }
 
 .header-items {
@@ -181,7 +187,7 @@ header :focus-visible, nav :focus-visible {
     position: relative;
 }
 
-nav, main {
+nav > ul, main {
     overflow: auto;
     overscroll-behavior: contain;
     min-width: 0;
@@ -239,11 +245,125 @@ main:focus-visible {
 }
 
 nav {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-self: start;
+    position: relative;
+    min-width: 0;
+    max-height: calc(100% - 2 * var(--sidebar-outer-spacing));
+    overflow: hidden;
     margin: var(--sidebar-outer-spacing) 0 var(--sidebar-outer-spacing) var(--sidebar-outer-spacing);
-    padding: var(--space-4);
+    padding: 26px 0;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-panel);
+    border-radius: calc(var(--radius-panel) * 1.5);
     font-size: var(--size-navigation);
+}
+
+nav .circuit {
+    position: absolute;
+    width: 220px;
+    height: 26px;
+    top: 0;
+    right: 0;
+    color: var(--circuit-color);
+    opacity: .9;
+    pointer-events: none;
+}
+
+nav .circuit:last-child {
+    top: auto;
+    bottom: 0;
+    transform: rotate(180deg);
+}
+
+body:not(.mobile) .collapsed nav .circuit:last-child {
+    transform: scaleY(-1);
+}
+
+@supports (background: color-mix(in srgb, currentColor, transparent)) {
+    nav {
+        --rim: color-mix(in srgb, var(--circuit-color) 75%, var(--color-text));
+        --reflection: color-mix(in srgb, var(--circuit-color) 25%, transparent);
+        border-color: var(--rim);
+        box-shadow: var(--glass-shadow), var(--circuit-glow),
+            inset 0 0 18px var(--reflection), inset 0 1px 3px var(--glass-highlight);
+        background-image:
+            radial-gradient(ellipse at top left, var(--reflection), transparent 28%),
+            radial-gradient(ellipse at bottom right, var(--reflection), transparent 32%),
+            linear-gradient(115deg, var(--glass-highlight), transparent 45%, var(--glass-highlight)),
+            linear-gradient(90deg, var(--reflection), transparent 8%, transparent 92%, var(--reflection));
+    }
+
+    nav .active-group > summary {
+        background: color-mix(in srgb, var(--color-surface-active) 48%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--glass-border) 55%, transparent);
+    }
+
+    nav :is(a, summary):hover,
+    nav [aria-current="page"] {
+        --cut: 9px;
+        --frame: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut),
+            100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%,
+            0 calc(100% - var(--cut)), 0 var(--cut));
+        position: relative;
+        isolation: isolate;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    nav [aria-current="page"] {
+        --frame-color: var(--circuit-color);
+        color: var(--color-text);
+        filter: drop-shadow(0 0 5px var(--reflection));
+    }
+
+    nav [aria-current="page"] > svg {
+        color: var(--circuit-color);
+    }
+
+    nav :is(a, summary):hover::before,
+    nav :is(a, summary):hover::after,
+    nav [aria-current="page"]::before,
+    nav [aria-current="page"]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        clip-path: var(--frame);
+        background: var(--frame-color, var(--glass-highlight));
+        pointer-events: none;
+    }
+
+    nav :is(a, summary):hover::after {
+        inset: 1px;
+        background: var(--color-surface-hover);
+    }
+
+    nav [aria-current="page"]::after {
+        inset: 1px;
+        background: linear-gradient(110deg, var(--reflection), transparent 80%),
+            color-mix(in srgb, var(--color-surface-active) 85%, transparent);
+    }
+
+    nav [aria-current="page"]:hover {
+        color: var(--color-text);
+    }
+
+    nav [aria-current="page"]:hover::after {
+        background: linear-gradient(110deg, var(--reflection), transparent 80%), var(--color-surface-hover);
+    }
+
+    nav [aria-current="page"]:focus-visible {
+        outline-offset: 2px;
+        outline-color: var(--color-text);
+    }
+}
+
+@supports (backdrop-filter: blur(1px)) and (background: color-mix(in srgb, currentColor, transparent)) {
+    nav {
+        background-color: var(--glass-background);
+        backdrop-filter: blur(var(--glass-blur));
+    }
 }
 
 nav ul {
@@ -252,7 +372,49 @@ nav ul {
 }
 
 nav > ul {
-    padding: 0;
+    padding: 2px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+nav details > ul {
+    padding-inline-start: 28px;
+}
+
+nav details > ul > li {
+    position: relative;
+}
+
+nav details > ul > li::before,
+nav details > ul > li::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+nav details > ul > li::before {
+    left: -17px;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    border-left: 1px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) left center / 100% 1px no-repeat;
+    color: var(--glass-border, var(--color-border));
+}
+
+nav details > ul > li:last-child::before {
+    bottom: 50%;
+    background-position: left bottom;
+}
+
+nav details > ul > li::after {
+    left: -7px;
+    top: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--circuit-color);
+    border-radius: 50%;
+    background: var(--color-surface);
 }
 
 nav :is(a, summary) {
@@ -262,8 +424,14 @@ nav :is(a, summary) {
     min-height: 44px;
     padding: var(--space-1);
     cursor: pointer;
+    color: var(--color-text);
     text-decoration: none;
     border-radius: var(--radius-sm);
+}
+
+nav .full-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 nav summary::-webkit-details-marker {
@@ -308,11 +476,19 @@ body:not(.mobile) .collapsed {
 }
 
 body:not(.mobile) .collapsed nav {
-    padding-inline: 2px;
-    scrollbar-width: thin;
+    border-radius: var(--radius-panel);
+}
+
+body:not(.mobile) .collapsed nav details > ul > li::before,
+body:not(.mobile) .collapsed nav details > ul > li::after {
+    display: none;
 }
 
 body:not(.mobile) .collapsed nav ul {
+    padding: 2px 4px;
+}
+
+body:not(.mobile) .collapsed nav details > ul {
     padding: 0;
 }
 
@@ -350,13 +526,13 @@ body:not(.mobile) .collapsed :is(a, summary):has(> svg) .full-label {
 .mobile nav {
     display: none;
     position: absolute;
-    inset: 0 auto 0 0;
+    inset: 0 auto auto 0;
     width: min(var(--sidebar-width), 100% - 2 * var(--sidebar-outer-spacing));
     z-index: 2;
 }
 
 .mobile .drawer-open nav {
-    display: block;
+    display: grid;
 }
 
 .mobile .drawer-open .backdrop {

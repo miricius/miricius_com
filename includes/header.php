@@ -10,7 +10,18 @@
         <?= icon('x') ?>
     </button>
     <a class="brand" href="<?= escape($baseUrl . 'index.php') ?>">
-        <img src="<?= escape($baseUrl . $site['logo']) ?>" alt="<?= escape($site['name']) ?>">
+        <?php
+        // Only the reviewed SVG may be embedded as markup.
+        $logoHash = 'a2998f887a0af865d273180d47ee97586dfa8606c609f66888537c0f27c1beaf';
+        $logo = $site['logo'] === 'img/logo.svg'
+            ? @file_get_contents(__DIR__ . '/../public/img/logo.svg')
+            : false;
+        if ($logo !== false && hash('sha256', str_replace("\r\n", "\n", $logo)) === $logoHash):
+            echo $logo;
+        else:
+        ?>
+            <img src="<?= escape($baseUrl . $site['logo']) ?>" alt="<?= escape($site['name']) ?>">
+        <?php endif; ?>
     </a>
     <button class="more" type="button" aria-expanded="false" aria-controls="header-items"
         aria-label="<?= escape(label(['labelKey' => 'header.more'], $translations)) ?>">

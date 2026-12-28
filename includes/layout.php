@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= escape($title) ?> | <?= escape($site['name']) ?></title>
     <link rel="icon" href="<?= escape($baseUrl . $site['favicon']) ?>">
+    <?php foreach ([400, 700] as $weight): ?>
+    <link rel="preload" href="<?= escape($baseUrl) ?>fonts/ubuntu-mono-latin-<?= $weight ?>-normal.woff2"
+        as="font" type="font/woff2" crossorigin>
+    <?php endforeach; ?>
+    <link rel="preload" href="<?= escape($baseUrl) ?>fonts/ubuntu-mono-latin-ext-400-normal.woff2"
+        as="font" type="font/woff2" crossorigin media="(width > <?= $layout['mobileBreakpointPx'] ?>px)">
+    <?php if (preg_match('/[\x{0100}-\x{017F}]/u', $title)): ?>
+    <link rel="preload" href="<?= escape($baseUrl) ?>fonts/ubuntu-mono-latin-ext-700-normal.woff2"
+        as="font" type="font/woff2" crossorigin>
+    <?php endif; ?>
     <?php foreach (['tokens', 'base', 'portal'] as $stylesheet): ?>
     <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
     <?php endforeach; ?>
@@ -25,6 +35,7 @@
     </style>
 </head>
 <body data-sidebar-key="<?= escape($config['preferences']['storageKeys']['sidebarCollapsed'] ?? 'miricius.sidebarCollapsed') ?>"
+    data-groups-key="<?= escape($config['preferences']['storageKeys']['navigationGroups'] ?? 'miricius.navigationGroups') ?>"
     data-sidebar-default="<?= ($config['preferences']['sidebarCollapsedByDefault'] ?? false) === true ? 'true' : 'false' ?>"
     data-mobile-query="(max-width: <?= $layout['mobileBreakpointPx'] ?>px)">
     <?php require __DIR__ . '/header.php'; ?>

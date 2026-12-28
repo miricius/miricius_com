@@ -114,6 +114,7 @@ web/
     │       └── hr.json
     └── img/
         ├── logo.svg
+        ├── favicon.svg
         ├── logo-m.svg
         └── donate_LN.webp
 ```
@@ -193,20 +194,32 @@ Barevné role, ID a pořadí motivů jsou definovány v DESIGN.md. Výchozí je 
 Šablona načítá styly v tomto pořadí:
 
 1. `css/tokens.css` obsahuje záložní barvy, typografii, mezery, zaoblení a odvozené proměnné.
-2. `css/base.css` definuje písma přes `@font-face` s `font-display: swap`, základní styly HTML a normalizaci.
+2. `css/base.css` definuje písma přes `@font-face` s `font-display: optional` pro Ubuntu Mono a `swap` pro JetBrains Mono, základní styly HTML a normalizaci.
 3. `css/portal.css` obsahuje rozložení a styly společných komponent.
 
 Glass Circuit odvozuje `--glass-background`, `--glass-border`, `--glass-highlight`, `--glass-shadow`, `--circuit-color` a `--circuit-glow` z aktivních barev pomocí `var()` a `color-mix()`. Hodnota `--glass-blur` je 16 px. Všechny motivy používají stejná pravidla.
 
+Panel v portal.css používá průsvitné pozadí, backdrop-filter, vrstvené gradienty a vnitřní i vnější stíny. Bez podpory rozostření zůstává neprůsvitný povrch. Bez color-mix se použijí základní barvy a okraj.
+
+Šablona navigation.php vykresluje dva dekorativní inline SVG s currentColor. Jsou absolutně umístěné v horním a spodním pásu o výšce 26 px, skryté před asistivními technologiemi a bez zachytávání kliknutí. Zkosený rámeček aktivní stránky tvoří dvě vrstvy s clip-path a rozdílem 1 px. Spojnice a uzly vznikají pseudoelementy každé podpoložky, poslední svislá linie končí v polovině řádku.
+
+Panel je zarovnaný nahoru a jeho maximální výška odpovídá dostupné výšce po odečtení dvojnásobku sidebarOuterSpacingPx. Grid s řádkem minmax(0, 1fr) nechá panel růst podle obsahu. Při přetečení se posouvá pouze přímý seznam nav > ul. layout.js sleduje jeho posouvání a viditelnou oblast pro tooltipy. Mobilní panel má pevný horní okraj a automatickou výšku.
+
 Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, JetBrains Mono pro kód řez 400. Každý řez obsahuje soubory Latin a Latin Extended. Záložní rodina je systémové monospace. Zdrojové balíčky Fontsource jsou `@fontsource/ubuntu-mono` 6.0.0 (UFL 1.0) a `@fontsource/jetbrains-mono` 6.0.1 (OFL 1.1). Licence jsou u písem. Prohlížeč načítá soubory relativně k `base.css`.
+
+Šablona layout.php přednostně načítá Ubuntu Mono Latin 400 a 700 přes preload s crossorigin. Latin Extended 400 přednačítá nad mobilním breakpointem kvůli navigaci, řez 700 při výskytu znaků daného rozsahu v titulku. JetBrains Mono se načítá podle potřeby. Náhradní Courier New nebo Liberation Mono používá size-adjust 83,33 % pro celé rozhraní. Při pomalém načítání může prohlížeč ponechat náhradní písmo po celou návštěvu stránky. Tím se předejde pozdní výměně kresby.
 
 Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 26 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
-Šablona načítá layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo hlavičky používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+Šablona načítá layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
-Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary, při načtení jsou otevřené.
+Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary. Při prvním otevření bez preference jsou všechny rozbalené.
+
+Hlavní logo v includes/header.php se vkládá jako inline SVG z pevné cesty public/img/logo.svg. PHP před vložením ověří SHA-256 po sjednocení konců řádků. Při změně kresby je potřeba zkontrolovat SVG a aktualizovat otisk. Při neshodě nebo jiném konfigurovaném souboru se použije původní img s alternativním textem.
+
+Pravidlo .brand .miricius-logo v portal.css nastavuje color na var(--color-primary). Tahy a uzly používají currentColor, takže reagují na změnu motivu i na záložní hodnotu z tokens.css. Šířku určuje odkaz, výšku poměr stran viewBoxu. Skupiny letter, trace a node, pořadí písmen a pathLength zůstávají dostupné pro budoucí animace. Favicon používá samostatný soubor img/favicon.svg s pevnými barvami Ice Blue. Cestu určuje site.favicon. Kompaktní logo zůstává v logo-m.svg.
 
 ### 6.1 Rozložení portálu
 
@@ -241,12 +254,15 @@ Pro ukládání lokálních preferencí používat nativní API `localStorage`. 
 | `miricius.theme` | ID motivu | `ice-blue` |
 | `miricius.language` | ID jazyka | `sk` |
 | `miricius.sidebarCollapsed` | boolean | `false` |
+| `miricius.navigationGroups` | Objekt ID skupin a hodnot boolean | Všechny skupiny rozbalené |
 | `miricius.animationsEnabled` | boolean | `true` |
 | `miricius.favorites` | pole stabilních ID položek (návrh) | prázdné pole |
 
 Hodnoty ukládat a načítat prostřednictvím společné logiky. Při práci s localStorage respektovat, že vrací řetězce; objektové hodnoty a booleany bezpečně serializovat, deserializovat a validovat. Neplatná nebo zastaralá hodnota se nahradí výchozí hodnotou, nedostupnost úložiště nesmí zablokovat web.
 
 PHP předává klíč sidebarCollapsed a výchozí hodnotu v atributech data-sidebar-key a data-sidebar-default. layout.js načte při inicializaci a při návratu z mezipaměti historie pouze řetězce true a false. Při chybě nebo neplatné hodnotě použije výchozí stav. Zápis probíhá pouze při změně desktopového panelu. Mobilní nabídka používá samostatnou třídu drawer-open.
+
+PHP předává konfigurovaný klíč v data-groups-key a stabilní ID skupin z navigation.json v data-group-id. Při inicializaci a při návratu z mezipaměti historie obnoví layout.js stav details.open ještě před úpravou rozložení. Hodnota true znamená rozbalení. Chybějící nebo neplatné údaje pro danou skupinu znamenají výchozí rozbalení. Neznámá ID se ignorují. Zápis JSON probíhá při skutečné změně stavu skupiny v události toggle, včetně ovládání na mobilu. Obnova, změna šířky a otevření panelu samy o sobě zápis nevyvolají. Při nedostupném úložišti fungují skupiny v rámci aktuální stránky. Aktivní stránka a skupina se označují nezávisle na otevření.
 
 Mobilní dočasné otevření navigace oddělit od trvalé preference její minimalizace na desktopu. Stav režimu celé obrazovky sledovat podle skutečného stavu prohlížeče, nikoli podle uloženého nastavení. Struktura a chování oblíbených položek budou potvrzeny při jejich implementaci.
 
@@ -357,7 +373,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 - **Bod 2 – Struktura a načítání dat:** veřejný kořen `public/`, oddělené neveřejné šablony a dokumentace, sdílené základní URL a rozdělení odpovědnosti PHP/JS dle kapitol 2.2 a 3.
 - **Bod 7 – PHP (část):** minimální cílová verze 8.3, vývoj a kontroly také na dostupné 8.6. Produkční hosting a nasazení zůstávají otevřené.
 
-- **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2 a struktura stylů podle kapitoly 6.
+- **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2, struktura stylů a dynamické obarvení hlavního loga pomocí inline SVG a currentColor podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
@@ -367,7 +383,7 @@ Otevřené otázky není nutné vyřešit všechny před zahájením vývoje. Ro
 
 | Bod | Otevřené rozhodnutí | Kdy řešit |
 | --- | --- | --- |
-| 3 (zbývající část) | Technika obarvení a animace loga. | Při realizaci loga a animací. |
+| 3 (zbývající část) | Technika úvodní a klidové animace loga. | Při realizaci animací. |
 | 6 | Způsob vkládání samostatných aplikací a her (návrh: iframe), jejich adresy a případné datové rozhraní. | Před integrací prvního samostatného projektu. |
 | 7 (zbývající část) | Produkční hosting, bezpečné oddělení veřejného kořene, dostupná verze PHP a pravidla nasazení. | Nejpozději před publikováním. |
 | 8 | Indexace fulltextového vyhledávání a konkrétní chování budoucích funkcí. | Při návrhu jednotlivých funkcí. |
