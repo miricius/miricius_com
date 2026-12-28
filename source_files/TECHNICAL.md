@@ -204,6 +204,8 @@ Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/luc
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
+Šablona načítá layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo hlavičky používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+
 Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary, při načtení jsou otevřené.
 
 ### 6.1 Rozložení portálu
@@ -243,6 +245,8 @@ Pro ukládání lokálních preferencí používat nativní API `localStorage`. 
 | `miricius.favorites` | pole stabilních ID položek (návrh) | prázdné pole |
 
 Hodnoty ukládat a načítat prostřednictvím společné logiky. Při práci s localStorage respektovat, že vrací řetězce; objektové hodnoty a booleany bezpečně serializovat, deserializovat a validovat. Neplatná nebo zastaralá hodnota se nahradí výchozí hodnotou, nedostupnost úložiště nesmí zablokovat web.
+
+PHP předává klíč sidebarCollapsed a výchozí hodnotu v atributech data-sidebar-key a data-sidebar-default. layout.js načte při inicializaci a při návratu z mezipaměti historie pouze řetězce true a false. Při chybě nebo neplatné hodnotě použije výchozí stav. Zápis probíhá pouze při změně desktopového panelu. Mobilní nabídka používá samostatnou třídu drawer-open.
 
 Mobilní dočasné otevření navigace oddělit od trvalé preference její minimalizace na desktopu. Stav režimu celé obrazovky sledovat podle skutečného stavu prohlížeče, nikoli podle uloženého nastavení. Struktura a chování oblíbených položek budou potvrzeny při jejich implementaci.
 

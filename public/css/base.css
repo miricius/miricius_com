@@ -1,3 +1,10 @@
+/* Courier New and Liberation Mono have a 0.6em advance. Ubuntu Mono uses 0.5em. */
+@font-face {
+    font-family: "Header Fallback";
+    src: local("Courier New"), local("Liberation Mono");
+    size-adjust: 83.33%;
+}
+
 @font-face {
     font-family: "Ubuntu Mono";
     src: url("../fonts/ubuntu-mono-latin-400-normal.woff2") format("woff2");

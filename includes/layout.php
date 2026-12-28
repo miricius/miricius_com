@@ -8,7 +8,7 @@
     <?php foreach (['tokens', 'base', 'portal'] as $stylesheet): ?>
     <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
     <?php endforeach; ?>
-    <script defer src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
     <style>
         :root {
             --header-height: <?= $layout['headerHeightPx'] ?>px;
@@ -24,7 +24,9 @@
         }
     </style>
 </head>
-<body data-mobile-query="(max-width: <?= $layout['mobileBreakpointPx'] ?>px)">
+<body data-sidebar-key="<?= escape($config['preferences']['storageKeys']['sidebarCollapsed'] ?? 'miricius.sidebarCollapsed') ?>"
+    data-sidebar-default="<?= ($config['preferences']['sidebarCollapsedByDefault'] ?? false) === true ? 'true' : 'false' ?>"
+    data-mobile-query="(max-width: <?= $layout['mobileBreakpointPx'] ?>px)">
     <?php require __DIR__ . '/header.php'; ?>
     <div class="portal">
         <?php require __DIR__ . '/navigation.php'; ?>

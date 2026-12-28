@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 28. 12. 2026
-**Aktuální fáze:** Etapa 2.4 je implementována a čeká na kontrolu a schválení uživatelem. Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Etapa 2.4.1 je implementována a čeká na ruční kontrolu. Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -35,7 +35,7 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 
 ### 2.3 Stav funkčních částí
 
-Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Ostatní konfigurované ovládací prvky jsou neaktivní. Finální design, přepínání motivů a jazyků, preference, interakce, tematický obsah a nasazení zůstávají plánované.
+Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Ostatní konfigurované ovládací prvky jsou neaktivní. Ukládá se pouze desktopová minimalizace navigace. Finální design, přepínání motivů a jazyků, ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
 ## 3. Schválená rozhodnutí
 
@@ -82,7 +82,8 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 2.1 | Základy designového systému. | Dokončeno a schváleno uživatelem. |
 | 2.2 | Základní layout portálu. | Dokončeno a schváleno uživatelem. Commit `57aa66b`. |
 | 2.3 | Obsahová struktura portálu. | Schváleno, commit 3b17429. |
-| 2.4 | Horní lišta a systém ikon. | Implementováno, čeká na kontrolu a schválení. |
+| 2.4 | Horní lišta a systém ikon. | Ručně zkontrolováno, commit 877fa2c. |
+| 2.4.1 | Stabilizace layoutu a zachování stavu navigace. | Implementováno, čeká na ruční kontrolu. |
 | 2.6 | Vizuální realizace navigace C1 – Glass Circuit. | Plánováno. |
 | 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Plánováno; základní načítání dat může být součástí dřívější etapy. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
@@ -108,7 +109,8 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Implementovat a ověřit etapu 2.3 – Obsahová struktura portálu.
 - [x] Zkontrolovat a schválit etapu 2.3.
 - [x] Implementovat a ověřit etapu 2.4 – Horní lišta a systém ikon.
-- [ ] Zkontrolovat a schválit etapu 2.4.
+- [x] Ručně zkontrolovat a commitnout etapu 2.4.
+- [ ] Ručně ověřit stabilitu layoutu a zachování stavu navigace po opravě 2.4.1.
 - [ ] Ověřit zobrazení a ovládání na skutečném mobilním zařízení.
 - [ ] V etapě 2 dynamicky obarvit logo podle aktivního motivu. Hlavní logo je zatím zelené i v Ice Blue.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
@@ -140,6 +142,12 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Etapa 2.4 | Syntaxe PHP 8.3.38 a 8.6.1 a JavaScriptu v pořádku. Devět platných JSON, 41 shodných klíčů a typů v šesti jazycích. Ověřeno 26 SVG, jejich otisky a odmítnutí neplatných identifikátorů. Deset tras a aktivní položky ověřeny přes HTTP v kořeni a s prefixem /portal/ simulovaným v CLI. |
 | 28. 12. 2026 | Chrome headless | Šířky 320, 375, 480, 768, 769, 1024, 1280, 1440 a 1920 px bez vodorovného přesahu. Ověřeny oba režimy, nabídka, fokus, klávesnice, emulovaný dotyk, skupiny, tooltipy, samostatné posouvání a text 200 % s dosazenými překlady. Bez chyb konzole a externích požadavků na ikony. |
 | 28. 12. 2026 | Motivy a omezení | V pěti motivech ověřena shoda tahu s currentColor. Nejnižší vypočtený kontrast primary a text-muted na kontrolovaných površích 4,73 : 1. Otevřena ruční vizuální kontrola, fyzické mobilní zařízení, skutečný provoz v podadresáři a ověření externích aplikací pro odkazy. |
+| 28. 12. 2026 | Etapa 2.4.1 | Původní SVG měly atributy 24 × 24 i pro ikony 20 a 16 px. PHP nyní nastavuje rozměry podle použití včetně konfigurované velikosti navigace. Před spuštěním odloženého layout.js se na mobilu zobrazovala plná lišta. První pokus s inicializací v šabloně hlavičky podle ruční kontroly problém nevyřešil. |
+| 28. 12. 2026 | Chrome headless | V 575 snímcích při sedmi načteních na šířkách 375, 1024 a 1440 px odpovídaly viditelné ikony rozměrům 20, 24 a 16 px. Ověřeny přechody, obnovení, vypnutá cache, latence 220 ms, rychlost 48 kB/s, oba stavy panelu a mobilní nabídka. Bez chyb konzole. Zvětšení ikon se nepodařilo reprodukovat ani před úpravou. Při jednom načtení na 1024 px se na prvním snímku zobrazila plná lišta. |
+| 28. 12. 2026 | Etapa 2.4.1 – opakovaná kontrola | Grafický Chrome při pomalém načítání vykreslil hlavičku bez navigace a hlavního obsahu. Hlavní obsah následoval za 263 ms. Po načtení písma se první ovládací prvek posunul o téměř 23 px. Šířka ikon byla stabilní. Při navigaci se vždy ztratil stav panelu. |
+| 28. 12. 2026 | Stabilizace layoutu | Odstraněn skript uvnitř hlavičky. Odložený layout.js s blocking="render" inicializuje kompletní DOM. Vnější Grid má explicitní sloupec, náhradní písmo hlavičky odpovídá šířce Ubuntu Mono. Rozměry SVG z prvního pokusu zachovány. |
+| 28. 12. 2026 | Grafický Chrome a Edge | V měřených snímcích při 375, 1024 a 1440 px byla navigace i hlavní obsah přítomny od prvního vykreslení. Záznam Performance v Chromu potvrdil první vykreslení po inicializaci. Posun prvků hlavičky pod 0,01 px. Ověřeny přechody, obnovení, vypnutá cache, latence 150 ms a rychlost 40 kB/s. Bez chyb konzole. |
+| 28. 12. 2026 | Preference | Chrome obnovil stav po přechodu, obnovení a opětovném spuštění. Panel 240 nebo 64 px, začátek obsahu 272 nebo 96 px. Mobilní nabídka nemění uložený stav. Neplatná hodnota a blokované úložiště použily výchozí stav. Otevřena ruční kontrola a ověření mimo Chromium a na fyzickém telefonu. |
 
 ## 8. Historie změn a aktualizace stavu
 
@@ -153,6 +161,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 27. 12. 2026 | Etapa 2.2 | Uživatel schválil etapu 2.1 a požadavky 2.2-A až 2.2-F. Layout byl implementován a otestován. Čeká na kontrolu uživatele. |
 | 28. 12. 2026 | Etapa 2.3 | Schválena etapa 2.2. Implementována a otestována obsahová struktura, čeká na schválení uživatelem. |
 | 28. 12. 2026 | Etapa 2.4 | Uživatel schválil etapu 2.3. Horní lišta a systém ikon implementovány a otestovány, čekají na schválení. |
+| 28. 12. 2026 | Etapa 2.4.1 | Ruční kontrola etapy 2.4 a commit 877fa2c. Po neúspěšném prvním pokusu upraveno vykreslení společného rozložení a ukládání stavu panelu. Otevřena ruční kontrola opravy a test na skutečném mobilním zařízení. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 

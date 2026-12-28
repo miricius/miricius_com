@@ -6,6 +6,19 @@ const backdrop = document.querySelector('.backdrop');
 const mobile = window.matchMedia(document.body.dataset.mobileQuery);
 const background = document.querySelectorAll('.brand, .header-items, .more, main');
 
+const sidebarKey = document.body.dataset.sidebarKey;
+const defaultCollapsed = document.body.dataset.sidebarDefault === 'true';
+
+function readCollapsed() {
+    try {
+        const value = localStorage.getItem(sidebarKey);
+        if (value === 'true' || value === 'false') return value === 'true';
+    } catch {
+        // Storage access can be disabled by the browser.
+    }
+    return defaultCollapsed;
+}
+
 function updateLayout(open = false) {
     const drawerOpen = mobile.matches && open;
     const expanded = mobile.matches ? drawerOpen : !portal.classList.contains('collapsed');
@@ -44,7 +57,12 @@ toggle.addEventListener('click', () => {
     if (mobile.matches) {
         updateLayout(!portal.classList.contains('drawer-open'));
     } else {
-        portal.classList.toggle('collapsed');
+        const collapsed = portal.classList.toggle('collapsed');
+        try {
+            localStorage.setItem(sidebarKey, String(collapsed));
+        } catch {
+            // Storage access can be disabled by the browser.
+        }
         updateLayout();
     }
 });
@@ -160,7 +178,16 @@ sidebar.addEventListener('scroll', () => {
     if (sidebar.contains(document.activeElement)) showTooltip(document.activeElement);
 });
 
-updateLayout();
+function restoreLayout() {
+    portal.classList.toggle('collapsed', readCollapsed());
+    updateLayout();
+}
+
+window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreLayout();
+});
+
+restoreLayout();
 new ResizeObserver(updateHeader).observe(header);
 document.fonts.addEventListener('loadingdone', updateHeader);
 window.addEventListener('resize', updateHeader);

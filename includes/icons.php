@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function icon(mixed $id): string
+function icon(mixed $id, int $size = 20): string
 {
     // Lucide 0.468.0 — ověřené soubory v public/img/icons.
     static $files = [
@@ -51,5 +51,9 @@ function icon(mixed $id): string
             ? str_replace('<svg', '<svg aria-hidden="true" focusable="false"', $svg)
             : '';
     }
-    return $cache[$id];
+    return str_replace(
+        ['width="24"', 'height="24"'],
+        ['width="' . $size . '"', 'height="' . $size . '"'],
+        $cache[$id]
+    );
 }
