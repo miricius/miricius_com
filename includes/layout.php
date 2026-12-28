@@ -18,6 +18,7 @@
     <?php foreach (['tokens', 'base', 'portal'] as $stylesheet): ?>
     <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
     <?php endforeach; ?>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/preferences.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
     <style>
         :root {
@@ -34,9 +35,7 @@
         }
     </style>
 </head>
-<body data-sidebar-key="<?= escape($config['preferences']['storageKeys']['sidebarCollapsed'] ?? 'miricius.sidebarCollapsed') ?>"
-    data-groups-key="<?= escape($config['preferences']['storageKeys']['navigationGroups'] ?? 'miricius.navigationGroups') ?>"
-    data-sidebar-default="<?= ($config['preferences']['sidebarCollapsedByDefault'] ?? false) === true ? 'true' : 'false' ?>"
+<body data-preferences="<?= escape($preferenceConfig) ?>"
     data-mobile-query="(max-width: <?= $layout['mobileBreakpointPx'] ?>px)">
     <?php require __DIR__ . '/header.php'; ?>
     <div class="portal">

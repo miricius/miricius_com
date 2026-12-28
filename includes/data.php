@@ -117,21 +117,32 @@ function layoutDimensions(mixed $layout): array
     return $dimensions;
 }
 
-function themeColors(mixed $path, string &$themeName = ''): array
+function themeColors(mixed $path, string &$themeName = '', array &$themeOptions = []): array
 {
+    $themeOptions = ['ids' => [], 'default' => null];
     try {
         $data = readJson($path);
-        $themes = array_column(items($data['themes'] ?? null), 'colors', 'id');
-        $id = $data['defaultTheme'] ?? null;
-        validate(is_string($id) && is_array($themes[$id] ?? null));
-        $colors = $themes[$id];
         $roles = ['background', 'surface', 'primary', 'text', 'text-muted', 'border', 'surface-hover', 'surface-active', 'disabled', 'on-primary'];
-        foreach ($roles as $role) {
-            validate(is_string($colors[$role] ?? null) && preg_match('/^#[a-fA-F0-9]{6}$/D', $colors[$role]));
+        $themes = [];
+        foreach (items($data['themes'] ?? null) as $theme) {
+            $colors = $theme['colors'] ?? null;
+            if (!is_array($colors)) {
+                continue;
+            }
+            foreach ($roles as $role) {
+                if (!is_string($colors[$role] ?? null) || !preg_match('/^#[a-fA-F0-9]{6}$/D', $colors[$role])) {
+                    continue 2;
+                }
+            }
+            $themes[$theme['id']] = $theme;
         }
-        $names = array_column($data['themes'], 'name', 'id');
-        $themeName = is_string($names[$id] ?? null) ? $names[$id] : '';
-        return array_intersect_key($colors, array_flip($roles));
+
+        $id = $data['defaultTheme'] ?? null;
+        validate(is_string($id) && isset($themes[$id]));
+        $themeOptions = ['ids' => array_keys($themes), 'default' => $id];
+        $name = $themes[$id]['name'] ?? null;
+        $themeName = is_string($name) ? $name : '';
+        return array_intersect_key($themes[$id]['colors'], array_flip($roles));
     } catch (RuntimeException | JsonException $error) {
         error_log($error->getMessage());
         return [];

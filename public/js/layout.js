@@ -4,41 +4,15 @@ const sidebar = document.getElementById(toggle.getAttribute('aria-controls'));
 const links = sidebar.querySelectorAll('a[href]');
 const menuList = sidebar.querySelector('ul');
 const groups = menuList.querySelectorAll('details[data-group-id]');
-const groupsKey = document.body.dataset.groupsKey;
-const groupStates = Object.create(null);
+let groupStates;
 const backdrop = document.querySelector('.backdrop');
 const mobile = window.matchMedia(document.body.dataset.mobileQuery);
 const background = document.querySelectorAll('.brand, .header-items, .more, main');
 
-const sidebarKey = document.body.dataset.sidebarKey;
-const defaultCollapsed = document.body.dataset.sidebarDefault === 'true';
-
-function readCollapsed() {
-    try {
-        const value = localStorage.getItem(sidebarKey);
-        if (value === 'true' || value === 'false') return value === 'true';
-    } catch {
-        // Storage access can be disabled by the browser.
-    }
-    return defaultCollapsed;
-}
-
 function restoreGroups() {
-    let saved = null;
-    try {
-        saved = JSON.parse(localStorage.getItem(groupsKey));
-    } catch {
-        // Invalid JSON or unavailable storage.
-    }
-
-    const valid = saved !== null && typeof saved === 'object' && !Array.isArray(saved);
+    groupStates = preferences.get('navigationGroups');
     groups.forEach(group => {
-        const id = group.dataset.groupId;
-        const open = valid && Object.hasOwn(saved, id) && typeof saved[id] === 'boolean'
-            ? saved[id]
-            : true;
-        groupStates[id] = open;
-        group.open = open;
+        group.open = groupStates[group.dataset.groupId];
     });
 }
 
@@ -48,11 +22,7 @@ groups.forEach(group => {
         // Restoring the open attribute also queues a native toggle event.
         if (groupStates[id] === group.open) return;
         groupStates[id] = group.open;
-        try {
-            localStorage.setItem(groupsKey, JSON.stringify(groupStates));
-        } catch {
-            // The group remains usable without storage.
-        }
+        preferences.set('navigationGroups', groupStates);
     });
 });
 
@@ -95,11 +65,7 @@ toggle.addEventListener('click', () => {
         updateLayout(!portal.classList.contains('drawer-open'));
     } else {
         const collapsed = portal.classList.toggle('collapsed');
-        try {
-            localStorage.setItem(sidebarKey, String(collapsed));
-        } catch {
-            // Storage access can be disabled by the browser.
-        }
+        preferences.set('sidebarCollapsed', collapsed);
         updateLayout();
     }
 });
@@ -220,7 +186,7 @@ menuList.addEventListener('scroll', () => {
 
 function restoreLayout() {
     restoreGroups();
-    portal.classList.toggle('collapsed', readCollapsed());
+    portal.classList.toggle('collapsed', preferences.get('sidebarCollapsed'));
     updateLayout();
 }
 

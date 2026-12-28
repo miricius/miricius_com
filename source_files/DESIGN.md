@@ -228,7 +228,7 @@ Všechny společné komponenty mají respektovat barvy, typografii, tvarosloví 
 | Tooltip | Kompaktní, čitelný popisek, který nepřekrývá ovládání déle, než je potřeba. |
 | Oddělovač | Jemná linie v barvě `border`, případně prostorové oddělení. |
 
-Nabídka jazyků a motivů má zřetelně indikovat aktuální výběr. Volič motivu má umožnit vizuálně rozlišit jednotlivé motivy. Nabídka SUPPORT zobrazuje platební QR kód v čitelné, dostatečně kontrastní podobě bez barevných filtrů, animací či efektů narušujících jeho skenování. Ostatní funkcionalita vychází z PROJECT.md.
+Schválený návrh pro etapy 3.2 a 3.3 počítá s viditelným označením aktuálního výběru. Nabídka motivů zobrazí vlastní nepřekládaný název a barevný vzorek každého motivu. Nabídka jazyků zobrazí kód a název v příslušném jazyce bez státních vlajek. V etapě 3.1 jsou oba voliče neaktivní. Nabídka SUPPORT zobrazuje platební QR kód v čitelné, dostatečně kontrastní podobě bez barevných filtrů, animací či efektů narušujících jeho skenování. Ostatní funkcionalita vychází z PROJECT.md.
 
 Konkrétní podoba specializovaných komponent jednotlivých aplikací a her se stanoví při návrhu těchto projektů.
 

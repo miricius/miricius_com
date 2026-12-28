@@ -100,7 +100,9 @@ web/
     │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
     │   ├── ubuntu-mono-LICENSE.txt
     │   └── jetbrains-mono-LICENSE.txt
-    ├── js/layout.js
+    ├── js/
+    │   ├── preferences.js
+    │   └── layout.js
     ├── data/
     │   ├── config.json
     │   ├── navigation.json
@@ -213,7 +215,7 @@ Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/luc
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
-Šablona načítá layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+Šablona načítá preferences.js a poté layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
 Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary. Při prvním otevření bez preference jsou všechny rozbalené.
 
@@ -260,9 +262,11 @@ Pro ukládání lokálních preferencí používat nativní API `localStorage`. 
 
 Hodnoty ukládat a načítat prostřednictvím společné logiky. Při práci s localStorage respektovat, že vrací řetězce; objektové hodnoty a booleany bezpečně serializovat, deserializovat a validovat. Neplatná nebo zastaralá hodnota se nahradí výchozí hodnotou, nedostupnost úložiště nesmí zablokovat web.
 
-PHP předává klíč sidebarCollapsed a výchozí hodnotu v atributech data-sidebar-key a data-sidebar-default. layout.js načte při inicializaci a při návratu z mezipaměti historie pouze řetězce true a false. Při chybě nebo neplatné hodnotě použije výchozí stav. Zápis probíhá pouze při změně desktopového panelu. Mobilní nabídka používá samostatnou třídu drawer-open.
+PHP předává v escapovaném atributu data-preferences JSON s klíči z preferences.storageKeys, výchozími hodnotami a povolenými ID jazyků a motivů. Jazyky pocházejí z localization.languages. PHP kontroluje barevné role všech motivů z themes.json a předává ID platných motivů. Při chybě výchozího motivu zůstává záloha CSS a seznam motivů je prázdný. ID skupin se získávají z data-group-id v navigaci. Klient kvůli preferencím znovu nestahuje konfiguraci.
 
-PHP předává konfigurovaný klíč v data-groups-key a stabilní ID skupin z navigation.json v data-group-id. Při inicializaci a při návratu z mezipaměti historie obnoví layout.js stav details.open ještě před úpravou rozložení. Hodnota true znamená rozbalení. Chybějící nebo neplatné údaje pro danou skupinu znamenají výchozí rozbalení. Neznámá ID se ignorují. Zápis JSON probíhá při skutečné změně stavu skupiny v události toggle, včetně ovládání na mobilu. Obnova, změna šířky a otevření panelu samy o sobě zápis nevyvolají. Při nedostupném úložišti fungují skupiny v rámci aktuální stránky. Aktivní stránka a skupina se označují nezávisle na otevření.
+preferences.js poskytuje objekt preferences s metodami get, set, getDefault a isValid. ID jazyka a motivu se ukládají jako prosté řetězce, booleany a objekt skupin jako JSON. Při neplatné hodnotě nebo chybě čtení vrací get výchozí hodnotu. set vrací false při neplatné hodnotě nebo neúspěšném zápisu. Oblíbené položky mají zatím pouze rezervovaný klíč v konfiguraci.
+
+layout.js obnovuje minimalizaci a details.open při inicializaci a návratu z mezipaměti historie. U skupin se ignorují neznámá ID a chybějící či neplatné hodnoty jednotlivých skupin se nahradí true. Zápis nastává při skutečné změně skupiny nebo desktopové minimalizace. Obnova, změna šířky a otevření mobilní nabídky samy o sobě zápis nevyvolají. Při nedostupném úložišti zůstává navigace ovladatelná na aktuální stránce.
 
 Mobilní dočasné otevření navigace oddělit od trvalé preference její minimalizace na desktopu. Stav režimu celé obrazovky sledovat podle skutečného stavu prohlížeče, nikoli podle uloženého nastavení. Struktura a chování oblíbených položek budou potvrzeny při jejich implementaci.
 
@@ -375,6 +379,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 
 - **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2, struktura stylů a dynamické obarvení hlavního loga pomocí inline SVG a currentColor podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
+- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Přepínání a prvotní aplikace jsou plánovány v etapách 3.2 až 3.4.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí

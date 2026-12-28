@@ -46,7 +46,16 @@ try {
     validate(!array_diff_key($routes, $labels));
 
     $themeName = '';
-    $colors = themeColors($config['data']['themes'] ?? null, $themeName);
+    $themeOptions = [];
+    $colors = themeColors($config['data']['themes'] ?? null, $themeName, $themeOptions);
+    $preferences = $config['preferences'] ?? [];
+    $preferenceConfig = json_encode([
+        'keys' => $preferences['storageKeys'] ?? [],
+        'theme' => $themeOptions,
+        'language' => ['ids' => array_keys($languages), 'default' => $localization['defaultLanguage']],
+        'sidebarCollapsed' => ($preferences['sidebarCollapsedByDefault'] ?? false) === true,
+        'animationsEnabled' => ($preferences['animationsEnabledByDefault'] ?? true) === true,
+    ], JSON_THROW_ON_ERROR);
     $layout = layoutDimensions($config['layout'] ?? null);
     $sidebarLabels = [];
     foreach (['openSidebar', 'closeSidebar', 'expandSidebar', 'collapseSidebar'] as $key) {

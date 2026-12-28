@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
-**Poslední aktualizace:** 28. 12. 2026
-**Aktuální fáze:** Uživatel závěrečně schválil etapu 2 jako celek. Následuje plánovaná etapa 3. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Poslední aktualizace:** 29. 12. 2026
+**Aktuální fáze:** Etapa 3.1 je implementována a čeká na kontrolu a schválení uživatelem. Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -35,7 +35,7 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 
 ### 2.3 Stav funkčních částí
 
-Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Ostatní konfigurované ovládací prvky jsou neaktivní. Ukládá se desktopová minimalizace navigace a individuální stav skupin. Navigace používá Glass Circuit a favicon variantu D. Přepínání motivů a jazyků, ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
+Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Ostatní konfigurované ovládací prvky jsou neaktivní. Společný systém preferences.js ukládá desktopovou minimalizaci navigace a individuální stav skupin. Validace jazyka, motivu a animací je připravena pro další etapy. Navigace používá Glass Circuit a favicon variantu D. Přepínání motivů a jazyků, ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
 ## 3. Schválená rozhodnutí
 
@@ -51,6 +51,7 @@ Závazné podrobnosti zůstávají v příslušných dokumentech. Tento přehled
 - **Etapa 2.3:** schválena samostatná šablona pro každou stránku, volitelná hlavička a popis, responzivní obsah a společné komponenty s lokalizovanou zprávou.
 - **Etapa 2.4:** schválena sada Lucide, lokální SVG vykreslované PHP a kompaktní varianta B. Glass Circuit zůstává pro etapu 2.6.
 - **TECHNICAL.md, bod 4:** používat lokálně uložené SVG ikony, nikoli načítání ikon z externích CDN při běhu portálu.
+- **Etapa 3:** uživatel schválil body 3-A až 3-G. Technické řešení je v TECHNICAL.md, podoba budoucích nabídek v DESIGN.md.
 - **TECHNICAL.md, bod 5:** preference návštěvníka ukládat pomocí localStorage; podrobnou strukturu oblíbených položek upřesnit při jejich realizaci.
 - **AGENTS.md:** postupná realizace, kontrola rozsahu změn, správa dokumentace a schvalování commitů a pushů.
 
@@ -89,7 +90,12 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 2.6 | Vizuální realizace navigace C1 – Glass Circuit. | Původní vzhled neschválen, přepracován v etapě 2.6.1. |
 | 2.6.1 | Vizuální doladění a dynamická výška panelu. | Celkový vzhled a dynamická výška schváleny uživatelem. |
 | 2.6.2 | Zkosený hover a ukládání stavu skupin. | Schváleno v rámci etapy 2. |
-| 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Plánováno; základní načítání dat může být součástí dřívější etapy. |
+| 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Rozpracováno. |
+| 3.1 | Centralizovaná správa uživatelských preferencí. | Implementováno, čeká na kontrolu a schválení. |
+| 3.2 | Přepínání barevných motivů. | Plánováno. |
+| 3.3 | Přepínání jazyků a lokalizace. | Plánováno. |
+| 3.4 | Stabilizace prvotního vykreslení. | Plánováno. |
+| 3.5 | Integrační kontrola a uzavření etapy 3. | Plánováno. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
 | 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
 | 6 | Samostatné aplikace, hry, nástroje a rozšířené funkce portálu. | Plánováno. |
@@ -124,7 +130,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Ručně ověřit vzhled a dynamickou výšku v etapě 2.6.1.
 - [x] Implementovat úpravy etapy 2.6.2.
 - [x] Závěrečné schválení etapy 2 uživatelem.
-- [ ] Následující plánovaná etapa 3 – konfigurace, lokalizace, motivy a preference.
+- [x] Implementovat a ověřit etapu 3.1.
+- [ ] Zkontrolovat a schválit etapu 3.1.
+- [ ] Etapa 3.2 – přepínání barevných motivů.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -169,6 +177,8 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Kontrola 2.6.1 | Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez vodorovného přesahu. Ověřeno oddělené posouvání, poslední položka, tooltipy, hover, fokus, emulovaný dotyk a uložená minimalizace. Při běžném i pomalém načítání bez cache se měřené texty během načítání neposouvaly. Bez chyb konzole. Otevřena ruční kontrola, další prohlížeče a fyzické mobilní zařízení. |
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 3.1 | Syntaxe PHP 8.3.38 a 8.6.1 a JavaScriptu, platnost JSON a pořadí skriptů v kořeni a s prefixem /portal/ v CLI. Ověřena validace ID, booleanů, objektu skupin, chybějících a poškozených údajů. Při blokovaném úložišti a chybě zápisu navigace fungovala. |
+| 29. 12. 2026 | Grafický Chrome | Ověřeny přechody, obnovení, návrat z mezipaměti historie a restart prohlížeče, oba stavy panelu, smíšené skupiny, mobilní nabídka a klávesnicový fokus. Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez přesahu. Pomalé připojení bez cache zachovalo stav od prvního měřeného snímku. Bez zápisů při inicializaci a změně režimu. Bez chyb konzole. Otevřeny další prohlížeče, fyzické mobilní zařízení a HTTP v podadresáři. |
 
 ## 8. Historie změn a aktualizace stavu
 
@@ -188,6 +198,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Etapa 2.6.1 | Původní vzhled 2.6 uživatel neschválil. Podle předlohy upraveny sklo, obvody, aktivní položka, spojnice a výška panelu. Čeká na ruční vizuální kontrolu. |
 | 28. 12. 2026 | Etapa 2.6.2 | Schválen vzhled a výška panelu 2.6.1. Doplněn zkosený hover a ukládání stavu skupin. Čeká na závěrečnou ruční kontrolu. |
 | 28. 12. 2026 | Závěrečné schválení etapy 2 | Uživatel schválil etapu 2 jako celek včetně úprav 2.6.2. Následující plánovanou etapou je etapa 3. |
+| 29. 12. 2026 | Etapa 3.1 | Ověřen commit etapy 2 (6ea7ccb). Uživatel schválil body 3-A až 3-G. Správa preferencí implementována a otestována, čeká na schválení. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 
