@@ -23,6 +23,7 @@
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/themes.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/localization.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/animations.js') ?>"></script>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/fullscreen.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
     <style>
         :root {

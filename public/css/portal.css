@@ -331,6 +331,16 @@ header :focus-visible, nav :focus-visible {
     display: block;
 }
 
+.fullscreen-toggle svg + svg,
+.fullscreen-toggle[aria-pressed="true"] svg:first-child {
+    display: none;
+}
+
+.fullscreen-toggle[aria-pressed="true"] svg + svg {
+    display: block;
+}
+
+.header-items .fullscreen-toggle:where(:enabled),
 .header-items .selector-toggle {
     color: var(--color-text);
     cursor: pointer;

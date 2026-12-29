@@ -30,6 +30,7 @@
     "enableAnimations": "Uključi animacije",
     "disableAnimations": "Isključi animacije",
     "reducedMotion": "Postavke sustava ograničavaju animacije.",
+    "fullscreenUnavailable": "Prikaz preko cijelog zaslona nije dostupan",
     "exitFullscreen": "Izađi iz prikaza preko cijelog zaslona"
   },
   "support": {

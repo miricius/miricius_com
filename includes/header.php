@@ -46,6 +46,13 @@
                     <?= ($item['newTab'] ?? false) ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
                     <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
                 </a>
+            <?php elseif ($item['id'] === 'fullscreen' && $item['type'] === 'toggle' && $item['enabled']): ?>
+                <?php $unavailable = escape(label(['labelKey' => 'header.fullscreenUnavailable'], $translations)); ?>
+                <button class="fullscreen-toggle" type="button" disabled aria-label="<?= $unavailable ?>"
+                    title="<?= $unavailable ?>" aria-pressed="false">
+                    <?= $symbol ?><?= icon('minimize') ?>
+                    <span class="item-label"><?= $unavailable ?></span>
+                </button>
             <?php elseif ($item['id'] === 'animations' && $item['type'] === 'toggle' && $item['enabled']): ?>
                 <button class="animations-toggle" type="button" disabled
                     aria-label="<?= $label ?>" aria-pressed="false">

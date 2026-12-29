@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 je schválená. Etapa 4.3 zavádí klidové animace loga a čeká na ruční kontrolu.
+**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 je schválená. Etapa 4.3 je schválená. Etapa 4.4 zavádí režim celé obrazovky a čeká na ruční kontrolu.
 
 ## O projektu
 
@@ -31,13 +31,13 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 - Přepínání šesti jazyků a pěti motivů bez obnovení stránky.
 - Ukládání jazyka, motivu, minimalizace panelu, stavu skupin a volby animací přes `localStorage`.
 - Přepínač animací respektující systémové omezení pohybu.
+- Přepínání celého portálu do režimu celé obrazovky v podporovaných prohlížečích.
 - Jednorázová úvodní animace loga pro každou relaci záložky a klidové efekty s nastavitelnou pauzou.
 - Odkazy na GitHub a e-mail. Přístup bez registrace a uživatelského účtu.
 
 ## Plánované funkce
 
 - Fulltextové vyhledávání a oblíbené položky.
-- Režim celé obrazovky.
 - Integrace samostatně vyvíjených aplikací a her.
 - Dobrovolná podpora tvorby prostřednictvím Bitcoin Lightning Network.
 
@@ -164,6 +164,7 @@ web/
     │   ├── themes.js
     │   ├── localization.js
     │   ├── animations.js
+    │   ├── fullscreen.js
     │   └── layout.js
     ├── data/
     │   ├── config.json
@@ -182,10 +183,10 @@ web/
         ├── logo.svg
         ├── favicon.svg
         ├── LUCIDE-LICENSE.txt
-        └── icons/ (28 SVG)
+        └── icons/ (29 SVG)
 ```
 
-Skripty v `public/js/` spravují preference, společné nabídky, motivy, lokalizaci, stav animací a rozložení v tomto pořadí.
+Skripty v `public/js/` spravují preference, společné nabídky, motivy, lokalizaci, stav animací, režim celé obrazovky a rozložení v tomto pořadí.
 
 ## Projektová dokumentace
 
@@ -213,6 +214,7 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 - [x] Centrální správa animací.
 - [x] Úvodní animace loga.
 - [x] Klidová animace loga.
+- [x] Režim celé obrazovky.
 - [ ] Realizace interaktivních funkcí a tematických stránek.
 - [ ] Integrace aplikací, her a online nástrojů.
 - [ ] Testování a produkční nasazení.

@@ -30,6 +30,7 @@
     "enableAnimations": "Attiva animazioni",
     "disableAnimations": "Disattiva animazioni",
     "reducedMotion": "Le impostazioni di sistema limitano le animazioni.",
+    "fullscreenUnavailable": "Lo schermo intero non è disponibile",
     "exitFullscreen": "Esci da schermo intero"
   },
   "support": {

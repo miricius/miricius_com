@@ -107,6 +107,7 @@ web/
     │   ├── themes.js
     │   ├── localization.js
     │   ├── animations.js
+    │   ├── fullscreen.js
     │   └── layout.js
     ├── data/
     │   ├── config.json
@@ -125,7 +126,7 @@ web/
         ├── logo-m.svg
         ├── donate_LN.webp
         ├── LUCIDE-LICENSE.txt
-        └── icons/ (28 SVG)
+        └── icons/ (29 SVG)
 ```
 
 - Adresáře `data/` a `img/` jsou součástí `public/`.
@@ -196,7 +197,7 @@ PHP načítá všechny slovníky podle localization.languages v config.json. Ov�
 
 Šablony používají data-i18n pro text, data-i18n-label pro existující title a aria-label, data-i18n-placeholder pro vyhledávání a data-i18n-title pro titulek dokumentu. Nadpis a titulek sdílejí klíč navigace nebo ui.pageNotFound. Značka se připojí z data-site-name. layout.js získává aktuální popisek tlačítka navigace přes localization.translate(key). Tooltip přebírá aria-label položky.
 
-Skripty s defer a blocking="render" se spouštějí v pořadí preferences.js, selectors.js, themes.js, localization.js, animations.js a layout.js. Po aplikaci motivu localization.js synchronně načte uložené ID přes preferences.get('language') a použije slovník z dokumentu. layout.js poté obnoví stav navigace a skupin a změří již přeloženou lištu. Při návratu z mezipaměti historie proběhne obnova ve stejném pořadí. Přepnutí jazyka nevyžaduje další HTTP požadavek.
+Skripty s defer a blocking="render" se spouštějí v pořadí preferences.js, selectors.js, themes.js, localization.js, animations.js, fullscreen.js a layout.js. Po aplikaci motivu localization.js synchronně načte uložené ID přes preferences.get('language') a použije slovník z dokumentu. layout.js poté obnoví stav navigace a skupin a změří již přeloženou lištu. Při návratu z mezipaměti historie proběhne obnova ve stejném pořadí. Přepnutí jazyka nevyžaduje další HTTP požadavek.
 
 Chybějící, prázdnou nebo neplatnou hodnotu nahradí slovenský text a při jeho absenci samotný klíč. Pokud je soubor nedostupný, poškozený nebo bez platných textů, jeho položka je zakázaná a ID se vyřadí z povolených voleb. Po opravě souboru se slovník načte při dalším požadavku na stránku. Při neplatném uloženém ID zůstane výchozí slovenština.
 
@@ -237,11 +238,11 @@ Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, 
 
 Šablona layout.php přednostně načítá Ubuntu Mono Latin 400 a 700 přes preload s crossorigin. Latin Extended 400 přednačítá nad mobilním breakpointem kvůli navigaci, řez 700 při výskytu znaků daného rozsahu v titulku. JetBrains Mono se načítá podle potřeby. Náhradní Courier New nebo Liberation Mono používá size-adjust 83,33 % pro celé rozhraní. Při pomalém načítání může prohlížeč ponechat náhradní písmo po celou návštěvu stránky. Tím se předejde pozdní výměně kresby.
 
-Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 28 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
+Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 29 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
-Šablona načítá preferences.js, selectors.js, themes.js, localization.js, animations.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+Šablona načítá preferences.js, selectors.js, themes.js, localization.js, animations.js, fullscreen.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
 Při vypnutém JavaScriptu použije includes/layout.php záložní pravidla v noscript. V horní liště zůstanou logo a odkazy. Do šířky mobileBreakpointPx se navigace a hlavní obsah řadí pod sebe a dokument se posouvá svisle. Při zapnutém JavaScriptu se tato pravidla neuplatní.
 
@@ -339,7 +340,9 @@ Mobilní dočasné otevření navigace oddělit od trvalé preference její mini
 
 - Ovládací prvky mají používat standardní HTML a pouze nezbytnou JavaScriptovou logiku.
 - Rozbalovací nabídky, dialogy a navigace musejí konzistentně řídit otevřený stav, klávesnicový fokus a přístupné atributy.
-- Pro celou obrazovku je navrženo standardní Fullscreen API; pokud není dostupné nebo požadavek selže, zachovat funkčnost portálu a zobrazit odpovídající stav.
+- fullscreen.js volá document.documentElement.requestFullscreen() přímo při stisku tlačítka. Opakované stisknutí zavolá document.exitFullscreen(). V kompaktním režimu se po vyvolání požadavku zavře nabídka dalších funkcí a fokus se vrátí na tři tečky.
+- Skutečný stav určuje document.fullscreenElement. Události fullscreenchange, pageshow a miricius:languagechange synchronizují ikony maximize a minimize, aria-pressed, aria-label, title a viditelný text. Při odmítnutí požadavku se znovu přečte skutečný stav. Režim se nikam neukládá.
+- Při nedostupnosti metod nebo zakázaném fullscreenEnabled zůstane tlačítko viditelné a vypnuté. Popisek header.fullscreenUnavailable je dostupný ve všech šesti slovnících. Rozložení při změně rozměrů přepočítá layout.js.
 - Animace ovládat společným stavem a CSS; respektovat `prefers-reduced-motion`. Je-li část animace implementována v JS nebo SVG, musí rovněž reagovat na vypnutí. Nevytvářet animace, které znemožní ovládání.
 - SUPPORT načítá schválený QR obrázek podle konfigurace. Pokud chybí, zobrazí lokalizovanou informaci o nedostupnosti. Nepoužívat smyšlený QR kód, platební adresu, LNURL ani tajné údaje. Portál nemusí zpracovávat platby sám.
 - Konkrétní implementace fulltextového vyhledávání a oblíbených položek není schválena. Vyhledávání se nemá vydávat za plně funkční pouze tím, že existuje pole nebo filtr navigace.

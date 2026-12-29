@@ -30,6 +30,7 @@
     "enableAnimations": "Zapnúť animácie",
     "disableAnimations": "Vypnúť animácie",
     "reducedMotion": "Animácie obmedzuje nastavenie systému.",
+    "fullscreenUnavailable": "Celá obrazovka nie je dostupná",
     "exitFullscreen": "Opustiť celú obrazovku"
   },
   "support": {

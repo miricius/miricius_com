@@ -30,6 +30,7 @@
     "enableAnimations": "Enable animations",
     "disableAnimations": "Disable animations",
     "reducedMotion": "Animations are limited by your system settings.",
+    "fullscreenUnavailable": "Full screen is unavailable",
     "exitFullscreen": "Exit full screen"
   },
   "support": {
