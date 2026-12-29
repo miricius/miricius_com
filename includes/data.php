@@ -126,7 +126,7 @@ function themeColors(mixed $path, string &$themeName = '', array &$themeOptions 
         $themes = [];
         foreach (items($data['themes'] ?? null) as $theme) {
             $colors = $theme['colors'] ?? null;
-            if (!is_array($colors)) {
+            if (!is_array($colors) || !is_string($theme['name'] ?? null) || trim($theme['name']) === '') {
                 continue;
             }
             foreach ($roles as $role) {
@@ -134,15 +134,17 @@ function themeColors(mixed $path, string &$themeName = '', array &$themeOptions 
                     continue 2;
                 }
             }
-            $themes[$theme['id']] = $theme;
+            $themes[$theme['id']] = [
+                'name' => $theme['name'],
+                'colors' => array_intersect_key($colors, array_flip($roles)),
+            ];
         }
 
         $id = $data['defaultTheme'] ?? null;
         validate(is_string($id) && isset($themes[$id]));
-        $themeOptions = ['ids' => array_keys($themes), 'default' => $id];
-        $name = $themes[$id]['name'] ?? null;
-        $themeName = is_string($name) ? $name : '';
-        return array_intersect_key($themes[$id]['colors'], array_flip($roles));
+        $themeOptions = ['ids' => array_keys($themes), 'default' => $id, 'palettes' => $themes];
+        $themeName = $themes[$id]['name'];
+        return $themes[$id]['colors'];
     } catch (RuntimeException | JsonException $error) {
         error_log($error->getMessage());
         return [];

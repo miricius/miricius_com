@@ -102,6 +102,7 @@ web/
     │   └── jetbrains-mono-LICENSE.txt
     ├── js/
     │   ├── preferences.js
+    │   ├── themes.js
     │   └── layout.js
     ├── data/
     │   ├── config.json
@@ -199,6 +200,12 @@ Barevné role, ID a pořadí motivů jsou definovány v DESIGN.md. Výchozí je 
 2. `css/base.css` definuje písma přes `@font-face` s `font-display: optional` pro Ubuntu Mono a `swap` pro JetBrains Mono, základní styly HTML a normalizaci.
 3. `css/portal.css` obsahuje rozložení a styly společných komponent.
 
+V etapě 3.2 funkce themeColors() v includes/data.php vybere pouze povolené role s hodnotami ve formátu #RRGGBB. Při chybě jedné role vyřadí celý motiv. Při chybě výchozího motivu nebo souboru použije šablona záložní barvy z tokens.css a volič zůstane zakázaný. includes/header.php vykreslí položky v pořadí dat a použije ověřený vzorek primary a ikonu check.svg. Konfigurace header.items již povoluje výběr motivu.
+
+preferences.js zpřístupní palety z data-preferences. themes.js před inicializací layout.js přečte preferences.get('theme') a nastaví deset proměnných na document.documentElement. Stejnou obnovu provede při návratu z mezipaměti historie. Neplatné ID nahradí výchozí volba. Při změně se aktualizuje název, aria-checked a měření lišty. preferences.set('theme', id) zapisuje pouze změněné ID. Při chybě zápisu platí volba na aktuální stránce.
+
+Tlačítko ovládá seznam role="menu" s položkami menuitemradio. Fokus začíná na aktivní položce. Šipky, Home a End mění fokus, Enter a mezerník vybírají. Escape, Tab, kliknutí mimo a změna rozměrů nabídku zavřou. V kompaktním režimu se nejprve zavře nabídka dalších funkcí a seznam se ukotví pod tlačítko tří teček. Měřicí kopie lišty vynechává seznam, odstraňuje ID a aria-controls a deaktivuje ovládací prvky.
+
 Glass Circuit odvozuje `--glass-background`, `--glass-border`, `--glass-highlight`, `--glass-shadow`, `--circuit-color` a `--circuit-glow` z aktivních barev pomocí `var()` a `color-mix()`. Hodnota `--glass-blur` je 16 px. Všechny motivy používají stejná pravidla.
 
 Panel v portal.css používá průsvitné pozadí, backdrop-filter, vrstvené gradienty a vnitřní i vnější stíny. Bez podpory rozostření zůstává neprůsvitný povrch. Bez color-mix se použijí základní barvy a okraj.
@@ -211,11 +218,11 @@ Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, 
 
 Šablona layout.php přednostně načítá Ubuntu Mono Latin 400 a 700 přes preload s crossorigin. Latin Extended 400 přednačítá nad mobilním breakpointem kvůli navigaci, řez 700 při výskytu znaků daného rozsahu v titulku. JetBrains Mono se načítá podle potřeby. Náhradní Courier New nebo Liberation Mono používá size-adjust 83,33 % pro celé rozhraní. Při pomalém načítání může prohlížeč ponechat náhradní písmo po celou návštěvu stránky. Tím se předejde pozdní výměně kresby.
 
-Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 26 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
+Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 27 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
-Šablona načítá preferences.js a poté layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+Šablona načítá preferences.js, themes.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
 Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary. Při prvním otevření bez preference jsou všechny rozbalené.
 
@@ -262,7 +269,7 @@ Pro ukládání lokálních preferencí používat nativní API `localStorage`. 
 
 Hodnoty ukládat a načítat prostřednictvím společné logiky. Při práci s localStorage respektovat, že vrací řetězce; objektové hodnoty a booleany bezpečně serializovat, deserializovat a validovat. Neplatná nebo zastaralá hodnota se nahradí výchozí hodnotou, nedostupnost úložiště nesmí zablokovat web.
 
-PHP předává v escapovaném atributu data-preferences JSON s klíči z preferences.storageKeys, výchozími hodnotami a povolenými ID jazyků a motivů. Jazyky pocházejí z localization.languages. PHP kontroluje barevné role všech motivů z themes.json a předává ID platných motivů. Při chybě výchozího motivu zůstává záloha CSS a seznam motivů je prázdný. ID skupin se získávají z data-group-id v navigaci. Klient kvůli preferencím znovu nestahuje konfiguraci.
+PHP předává v escapovaném atributu data-preferences JSON s klíči z preferences.storageKeys, výchozími hodnotami a povolenými ID jazyků a motivů. Jazyky pocházejí z localization.languages. PHP kontroluje názvy a deset barevných rolí z themes.json a předává ID, názvy a palety platných motivů. Při chybě výchozího motivu zůstává záloha CSS a seznam motivů je prázdný. ID skupin se získávají z data-group-id v navigaci. Klient kvůli preferencím znovu nestahuje konfiguraci.
 
 preferences.js poskytuje objekt preferences s metodami get, set, getDefault a isValid. ID jazyka a motivu se ukládají jako prosté řetězce, booleany a objekt skupin jako JSON. Při neplatné hodnotě nebo chybě čtení vrací get výchozí hodnotu. set vrací false při neplatné hodnotě nebo neúspěšném zápisu. Oblíbené položky mají zatím pouze rezervovaný klíč v konfiguraci.
 
@@ -379,7 +386,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 
 - **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2, struktura stylů a dynamické obarvení hlavního loga pomocí inline SVG a currentColor podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
-- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Přepínání a prvotní aplikace jsou plánovány v etapách 3.2 až 3.4.
+- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Lokalizace a společná stabilizace prvního vykreslení jsou plánovány v etapách 3.3 a 3.4.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí

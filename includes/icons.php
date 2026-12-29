@@ -13,6 +13,7 @@ function icon(mixed $id, int $size = 20): string
         'heart-handshake' => 'b6f1de75b5cf1ab52a84d8344752cd355a8659bdf93be9308fa6913efbf2c6b0',
         'mail' => 'fc5396c50d0cecd4273e1f6cf533827a0d06b9dc3867d52d8031133561d2536a',
         'languages' => 'ae9048feb2c7b19855da9a8f5414f68125573039777a89b9c253cceed5dc5075',
+        'check' => '7f33acc9a77a61659531044525fc008edebe215bf4dcf1c789c8674ad3277db0',
         'palette' => 'fbe81d6b4e00ee35dfc9100ddeaaee72e2e1aeb4acb16568b768c316588d104d',
         'search' => '9322d964b61cf729b3a81210568d5a97eaf4a1f3239f25a056fda3013bf35611',
         'ellipsis-vertical' => '655ee2104d9540cc9377c83f3b9fea628d78d9f4e1cdca7c1b36e952599944d7',

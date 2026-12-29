@@ -47,6 +47,13 @@
                     <?= ($item['newTab'] ?? false) ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
                     <?= $symbol ?><span class="item-label"><?= $label ?></span>
                 </a>
+            <?php elseif ($item['id'] === 'theme' && $item['type'] === 'select' && $item['enabled'] && $themeName !== ''): ?>
+                <?php $themeLabel = $label; ?>
+                <button class="theme-toggle" type="button" aria-label="<?= $label ?>" title="<?= $label ?>" aria-haspopup="menu"
+                    aria-expanded="false" aria-controls="theme-menu">
+                    <?= $symbol ?><span class="item-label"><?= $label ?></span>
+                    <span class="item-value"><?= escape($themeName) ?></span>
+                </button>
             <?php elseif ($item['type'] === 'select'): ?>
                 <label title="<?= $label ?>">
                     <?= $symbol ?><span class="item-label"><?= $label ?></span>
@@ -60,6 +67,18 @@
             <?php endif; ?>
         <?php endforeach; ?>
     </div>
+    <?php if (isset($themeLabel)): ?>
+        <div id="theme-menu" role="menu" aria-label="<?= $themeLabel ?>" hidden>
+            <?php foreach ($themeOptions['palettes'] as $id => $theme): ?>
+                <button type="button" role="menuitemradio" tabindex="-1" data-theme="<?= escape($id) ?>"
+                    aria-checked="<?= $id === $themeOptions['default'] ? 'true' : 'false' ?>">
+                    <span class="theme-swatch" style="background-color: <?= escape($theme['colors']['primary']) ?>"></span>
+                    <span><?= escape($theme['name']) ?></span>
+                    <?= icon('check') ?>
+                </button>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
     <?php if (isset($search)): ?>
         <button class="compact-search" type="button" disabled aria-label="<?= escape($search['label']) ?>"
             title="<?= escape($search['label']) ?>"><?= icon($search['icon'] ?? null) ?></button>

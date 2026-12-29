@@ -172,6 +172,69 @@ header :focus-visible, nav :focus-visible {
     min-width: 0;
 }
 
+.header-items .theme-toggle {
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+#theme-menu {
+    position: fixed;
+    z-index: 4;
+    width: max-content;
+    min-width: min(250px, 100vw - 16px);
+    max-width: calc(100vw - 16px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-1);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--glass-shadow);
+    white-space: normal;
+}
+
+#theme-menu button {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-1) var(--space-3);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.theme-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+#theme-menu svg {
+    color: var(--color-primary);
+    visibility: hidden;
+}
+
+#theme-menu [aria-checked="true"] {
+    background: var(--color-surface-active);
+    border-color: var(--color-primary);
+}
+
+#theme-menu [aria-checked="true"] svg {
+    visibility: visible;
+}
+
+#theme-menu button:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-primary);
+}
+
 .compact select {
     margin-inline-start: auto;
 }

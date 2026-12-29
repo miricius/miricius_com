@@ -123,6 +123,14 @@ function updateHeader() {
         const measure = header.cloneNode(true);
         measure.classList.remove('compact');
         measure.inert = true;
+        measure.querySelector('#theme-menu')?.remove();
+        measure.querySelectorAll('button, input, select').forEach(control => {
+            control.disabled = true;
+        });
+        measure.querySelectorAll('[id], [aria-controls]').forEach(element => {
+            element.removeAttribute('id');
+            element.removeAttribute('aria-controls');
+        });
         measure.style.cssText = 'position:fixed;visibility:hidden;width:max-content;top:0;left:0';
         header.after(measure);
         compact = measure.getBoundingClientRect().width > header.clientWidth;
@@ -132,7 +140,10 @@ function updateHeader() {
     const inside = items.contains(focused);
     const changed = compact !== header.classList.contains('compact');
     header.classList.toggle('compact', compact);
-    if (changed || portal.classList.contains('drawer-open')) closeMore();
+    if (changed || portal.classList.contains('drawer-open')) {
+        themeMenu.close(!portal.classList.contains('drawer-open'));
+        closeMore();
+    }
     if (changed && compact && inside) more.focus();
     if (changed && !compact && focused === more) {
         (items.querySelector('a[href]') || toggle).focus();
@@ -197,4 +208,7 @@ window.addEventListener('pageshow', event => {
 restoreLayout();
 new ResizeObserver(updateHeader).observe(header);
 document.fonts.addEventListener('loadingdone', updateHeader);
-window.addEventListener('resize', updateHeader);
+window.addEventListener('resize', () => {
+    themeMenu.close(true);
+    updateHeader();
+});

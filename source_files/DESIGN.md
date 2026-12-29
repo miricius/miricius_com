@@ -228,7 +228,13 @@ Všechny společné komponenty mají respektovat barvy, typografii, tvarosloví 
 | Tooltip | Kompaktní, čitelný popisek, který nepřekrývá ovládání déle, než je potřeba. |
 | Oddělovač | Jemná linie v barvě `border`, případně prostorové oddělení. |
 
-Schválený návrh pro etapy 3.2 a 3.3 počítá s viditelným označením aktuálního výběru. Nabídka motivů zobrazí vlastní nepřekládaný název a barevný vzorek každého motivu. Nabídka jazyků zobrazí kód a název v příslušném jazyce bez státních vlajek. V etapě 3.1 jsou oba voliče neaktivní. Nabídka SUPPORT zobrazuje platební QR kód v čitelné, dostatečně kontrastní podobě bez barevných filtrů, animací či efektů narušujících jeho skenování. Ostatní funkcionalita vychází z PROJECT.md.
+Uživatel schválil pro volič motivů variantu A – Kompaktní. Svislý seznam má šířku přibližně 250 px, povrch surface, okraj border, mírné zaoblení a stín. Řádky vysoké nejméně 44 px používají Ubuntu Mono. Vlevo je kruhový vzorek o průměru 18 px v barvě primary daného motivu, uprostřed jeho nepřekládaný název a vpravo vyhrazené místo pro zaškrtnutí.
+
+Aktivní řádek má pozadí surface-active, jemný okraj a zaškrtnutí v barvě primary. Při najetí se použije surface-hover a aktivní řádek si ponechá okraj i zaškrtnutí. Klávesnicový fokus označuje dvoupixelový obrys primary.
+
+V plné liště je název motivu vedle ikony palety a seznam se otevírá pod tlačítkem. V kompaktní variantě B volba motivu v nabídce tří teček otevře stejný seznam místo nabídky dalších funkcí. Při malé výšce okna lze seznam posouvat.
+
+Nabídka jazyků zobrazí kód a název v příslušném jazyce bez státních vlajek. Volič jazyků zůstává neaktivní do etapy 3.3. Nabídka SUPPORT zobrazuje platební QR kód v čitelné, dostatečně kontrastní podobě bez barevných filtrů, animací či efektů narušujících jeho skenování. Ostatní funkcionalita vychází z PROJECT.md.
 
 Konkrétní podoba specializovaných komponent jednotlivých aplikací a her se stanoví při návrhu těchto projektů.
 

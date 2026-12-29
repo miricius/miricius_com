@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
     <?php endforeach; ?>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/preferences.js') ?>"></script>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/themes.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
     <style>
         :root {
