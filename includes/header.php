@@ -46,6 +46,15 @@
                     <?= ($item['newTab'] ?? false) ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
                     <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
                 </a>
+            <?php elseif ($item['id'] === 'animations' && $item['type'] === 'toggle' && $item['enabled']): ?>
+                <button class="animations-toggle" type="button" disabled
+                    aria-label="<?= $label ?>" aria-pressed="false">
+                    <?= $symbol ?><?= icon('zap-off') ?>
+                    <span class="item-label">
+                        <span data-i18n="<?= $key ?>"><?= $label ?></span>
+                        <small class="motion-note" data-i18n="header.reducedMotion"><?= escape(label(['labelKey' => 'header.reducedMotion'], $translations)) ?></small>
+                    </span>
+                </button>
             <?php elseif ($item['type'] === 'select' && $item['enabled'] && $value !== ''
                 && in_array($item['id'], ['language', 'theme'], true)): ?>
                 <?php

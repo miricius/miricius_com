@@ -29,6 +29,7 @@
     "searchPlaceholder": "Hľadať…",
     "enableAnimations": "Zapnúť animácie",
     "disableAnimations": "Vypnúť animácie",
+    "reducedMotion": "Animácie obmedzuje nastavenie systému.",
     "exitFullscreen": "Opustiť celú obrazovku"
   },
   "support": {

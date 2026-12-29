@@ -172,6 +172,36 @@ header :focus-visible, nav :focus-visible {
     min-width: 0;
 }
 
+.header-items .animations-toggle:enabled {
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.header-items .animations-toggle[aria-pressed="true"]:enabled,
+.header-items .animations-toggle:enabled:hover,
+.animations-toggle:enabled svg {
+    color: var(--color-primary);
+}
+
+.motion-note {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .compact .motion-note {
+        display: block;
+    }
+}
+
+.animations-toggle svg + svg,
+[data-animations="disabled"] .animations-toggle svg:first-child {
+    display: none;
+}
+
+[data-animations="disabled"] .animations-toggle svg + svg {
+    display: block;
+}
+
 .header-items .selector-toggle {
     color: var(--color-text);
     cursor: pointer;

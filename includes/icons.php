@@ -6,6 +6,7 @@ function icon(mixed $id, int $size = 20): string
     // Lucide 0.468.0 — ověřené soubory v public/img/icons.
     static $files = [
         'github' => '793554449a3078923edeeff585ecc04c44b0d8de17f7e6b5b0e74399f0fd744b',
+        'zap-off' => '495e1644769f3b7868a00466fcbe112dd9adfe60bf57b6eaa5e38ecbfeabc463',
         'zap' => '6dd11565c1b7dfd277840499505ec96c2cc9201aa2a003beacb25225602b6831',
         'maximize' => '1f790856b0de805ab62e871609f1990b89d227d472022e57a11fde015aad4826',
         'bookmark' => 'ffd4af03f3aa7a2a83a5a0e3ad406308f11a5ca8948cbda7edf2ee7183a04c3a',

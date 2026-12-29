@@ -43,6 +43,7 @@ const localization = (() => {
             element.placeholder = translate(element.dataset.i18nPlaceholder);
         });
         mark(id, id.toUpperCase());
+        document.dispatchEvent(new Event('miricius:languagechange'));
         return true;
     }
 

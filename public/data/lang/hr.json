@@ -29,6 +29,7 @@
     "searchPlaceholder": "Pretraži…",
     "enableAnimations": "Uključi animacije",
     "disableAnimations": "Isključi animacije",
+    "reducedMotion": "Postavke sustava ograničavaju animacije.",
     "exitFullscreen": "Izađi iz prikaza preko cijelog zaslona"
   },
   "support": {

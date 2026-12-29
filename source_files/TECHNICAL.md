@@ -106,6 +106,7 @@ web/
     │   ├── selectors.js
     │   ├── themes.js
     │   ├── localization.js
+    │   ├── animations.js
     │   └── layout.js
     ├── data/
     │   ├── config.json
@@ -124,7 +125,7 @@ web/
         ├── logo-m.svg
         ├── donate_LN.webp
         ├── LUCIDE-LICENSE.txt
-        └── icons/ (27 SVG)
+        └── icons/ (28 SVG)
 ```
 
 - Adresáře `data/` a `img/` jsou součástí `public/`.
@@ -194,7 +195,7 @@ PHP načítá všechny slovníky podle localization.languages v config.json. Ov�
 
 Šablony používají data-i18n pro text, data-i18n-label pro existující title a aria-label, data-i18n-placeholder pro vyhledávání a data-i18n-title pro titulek dokumentu. Nadpis a titulek sdílejí klíč navigace nebo ui.pageNotFound. Značka se připojí z data-site-name. layout.js získává aktuální popisek tlačítka navigace přes localization.translate(key). Tooltip přebírá aria-label položky.
 
-Skripty s defer a blocking="render" se spouštějí v pořadí preferences.js, selectors.js, themes.js, localization.js a layout.js. Po aplikaci motivu localization.js synchronně načte uložené ID přes preferences.get('language') a použije slovník z dokumentu. layout.js poté obnoví stav navigace a skupin a změří již přeloženou lištu. Při návratu z mezipaměti historie proběhne obnova ve stejném pořadí. Přepnutí jazyka nevyžaduje další HTTP požadavek.
+Skripty s defer a blocking="render" se spouštějí v pořadí preferences.js, selectors.js, themes.js, localization.js, animations.js a layout.js. Po aplikaci motivu localization.js synchronně načte uložené ID přes preferences.get('language') a použije slovník z dokumentu. layout.js poté obnoví stav navigace a skupin a změří již přeloženou lištu. Při návratu z mezipaměti historie proběhne obnova ve stejném pořadí. Přepnutí jazyka nevyžaduje další HTTP požadavek.
 
 Chybějící, prázdnou nebo neplatnou hodnotu nahradí slovenský text a při jeho absenci samotný klíč. Pokud je soubor nedostupný, poškozený nebo bez platných textů, jeho položka je zakázaná a ID se vyřadí z povolených voleb. Po opravě souboru se slovník načte při dalším požadavku na stránku. Při neplatném uloženém ID zůstane výchozí slovenština.
 
@@ -235,11 +236,11 @@ Písma jsou lokální WOFF2 v `public/fonts/`. Ubuntu Mono má řezy 400 a 700, 
 
 Šablona layout.php přednostně načítá Ubuntu Mono Latin 400 a 700 přes preload s crossorigin. Latin Extended 400 přednačítá nad mobilním breakpointem kvůli navigaci, řez 700 při výskytu znaků daného rozsahu v titulku. JetBrains Mono se načítá podle potřeby. Náhradní Courier New nebo Liberation Mono používá size-adjust 83,33 % pro celé rozhraní. Při pomalém načítání může prohlížeč ponechat náhradní písmo po celou návštěvu stránky. Tím se předejde pozdní výměně kresby.
 
-Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 27 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
+Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0/icons). V public/img/icons/ je 28 souborů. Licenční text vydání (ISC, části Feather pod MIT) je v public/img/LUCIDE-LICENSE.txt.
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
-Šablona načítá preferences.js, selectors.js, themes.js, localization.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+Šablona načítá preferences.js, selectors.js, themes.js, localization.js, animations.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
 Při vypnutém JavaScriptu použije includes/layout.php záložní pravidla v noscript. V horní liště zůstanou logo a odkazy. Do šířky mobileBreakpointPx se navigace a hlavní obsah řadí pod sebe a dokument se posouvá svisle. Při zapnutém JavaScriptu se tato pravidla neuplatní.
 
@@ -291,6 +292,12 @@ Hodnoty ukládat a načítat prostřednictvím společné logiky. Při práci s 
 PHP předává v escapovaném atributu data-preferences JSON s klíči z preferences.storageKeys, výchozími hodnotami a povolenými ID jazyků a motivů. Jazyky pocházejí z localization.languages. PHP kontroluje názvy a deset barevných rolí z themes.json a předává ID, názvy a palety platných motivů. Při chybě výchozího motivu zůstává záloha CSS a seznam motivů je prázdný. ID skupin se získávají z data-group-id v navigaci. Klient kvůli preferencím znovu nestahuje konfiguraci.
 
 preferences.js poskytuje objekt preferences s metodami get, set, getDefault a isValid. ID jazyka a motivu se ukládají jako prosté řetězce, booleany a objekt skupin jako JSON. Při neplatné hodnotě nebo chybě čtení vrací get výchozí hodnotu. set vrací false při neplatné hodnotě nebo neúspěšném zápisu. Oblíbené položky mají zatím pouze rezervovaný klíč v konfiguraci.
+
+animations.js běží po lokalizaci a před měřením rozložení. Načítá preferences.get('animationsEnabled') při startu a při pageshow s persisted. Při stisku tlačítka uloží boolean přes preferences.set(). Při chybě zápisu zůstane volba v paměti stránky. Klíč a výchozí hodnotu předává PHP z config.json.
+
+Efektivní stav je enabled pouze při zapnuté volbě a bez systémového omezení pohybu. Změna matchMedia('(prefers-reduced-motion: reduce)') okamžitě přepočítá efektivní stav bez zápisu preference. CSS a budoucí skripty čtou data-animations na html. Dekorativní pohyb se povoluje selektorem html[data-animations="enabled"]. Výchozí statické styly zajistí viditelnost i při chybějícím atributu. JavaScript může sledovat změny atributu přes MutationObserver.
+
+Tlačítko používá aria-pressed pro uživatelskou volbu. CSS podle efektivního stavu zobrazuje zap nebo zap-off. Tooltip a aria-description popisují dostupnou akci a případné systémové omezení. Po události miricius:languagechange se aktualizuje přístupný název a popis.
 
 layout.js obnovuje minimalizaci a details.open při inicializaci a návratu z mezipaměti historie. U skupin se ignorují neznámá ID a chybějící či neplatné hodnoty jednotlivých skupin se nahradí true. Zápis nastává při skutečné změně skupiny nebo desktopové minimalizace. Obnova, změna šířky a otevření mobilní nabídky samy o sobě zápis nevyvolají. Při nedostupném úložišti zůstává navigace ovladatelná na aktuální stránce.
 
@@ -407,6 +414,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
 - **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Etapa 3.3 zavádí lokalizaci společného rozhraní. Etapa 3.3.1 přesouvá načítání slovníků do PHP a aplikuje jazyk před měřením rozložení. Etapa 3.4 ověřuje prvotní vykreslení a doplňuje záložní rozložení pro vypnutý JavaScript.
 - **Etapa 3.4 (3.4-A až 3.4-D):** Při návratu z BFCache může prohlížeč před událostí pageshow krátce zobrazit původní snímek. BFCache zůstává aktivní bez nuceného obnovení. Skripty používají blocking="render" a defer. Cílem jsou aktuální verze hlavních prohlížečů. Kompatibilita se dále ověřuje. Optimalizaci cache, komprese a přenosu dat řeší příprava produkčního nasazení.
+- **Etapa 4 (4-A až 4-I):** Centrální správa animací používá preferences.js, výchozí hodnotu true a přednost systémového omezení pohybu. Budoucí animace loga využijí CSS nad existujícím SVG. Úvodní fáze proběhne jednou za relaci záložky, poté následuje jemná klidová fáze. Fullscreen využije nativní Fullscreen API a SUPPORT samostatný lokalizovaný dialog. Oblíbené položky, vyhledávání a nastavení zůstanou neaktivní. Zachovat stabilitu prvního vykreslení.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí
@@ -415,7 +423,6 @@ Otevřené otázky není nutné vyřešit všechny před zahájením vývoje. Ro
 
 | Bod | Otevřené rozhodnutí | Kdy řešit |
 | --- | --- | --- |
-| 3 (zbývající část) | Technika úvodní a klidové animace loga. | Při realizaci animací. |
 | 6 | Způsob vkládání samostatných aplikací a her (návrh: iframe), jejich adresy a případné datové rozhraní. | Před integrací prvního samostatného projektu. |
 | 7 (zbývající část) | Produkční hosting, bezpečné oddělení veřejného kořene, dostupná verze PHP a pravidla nasazení. | Nejpozději před publikováním. |
 | 8 | Indexace fulltextového vyhledávání a konkrétní chování budoucích funkcí. | Při návrhu jednotlivých funkcí. |

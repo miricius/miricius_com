@@ -29,6 +29,7 @@
     "searchPlaceholder": "Cerca…",
     "enableAnimations": "Attiva animazioni",
     "disableAnimations": "Disattiva animazioni",
+    "reducedMotion": "Le impostazioni di sistema limitano le animazioni.",
     "exitFullscreen": "Esci da schermo intero"
   },
   "support": {

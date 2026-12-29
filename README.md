@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Etapa 3 je implementovaná a integračně ověřená. Čeká na závěrečné schválení uživatelem.
+**Stav projektu:** Etapa 3 je schválená. Etapa 4.1 zavádí ovládání animací a čeká na ruční kontrolu.
 
 ## O projektu
 
@@ -29,13 +29,14 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 
 - Deset tras, společná horní lišta a responzivní navigace Glass Circuit.
 - Přepínání šesti jazyků a pěti motivů bez obnovení stránky.
-- Ukládání jazyka, motivu, minimalizace panelu a stavu skupin přes `localStorage`.
+- Ukládání jazyka, motivu, minimalizace panelu, stavu skupin a volby animací přes `localStorage`.
+- Přepínač animací respektující systémové omezení pohybu.
 - Odkazy na GitHub a e-mail. Přístup bez registrace a uživatelského účtu.
 
 ## Plánované funkce
 
 - Fulltextové vyhledávání a oblíbené položky.
-- Ovládání animací a režimu celé obrazovky.
+- Úvodní a klidová animace loga a režim celé obrazovky.
 - Integrace samostatně vyvíjených aplikací a her.
 - Dobrovolná podpora tvorby prostřednictvím Bitcoin Lightning Network.
 
@@ -153,6 +154,7 @@ web/
     │   ├── selectors.js
     │   ├── themes.js
     │   ├── localization.js
+    │   ├── animations.js
     │   └── layout.js
     ├── data/
     │   ├── config.json
@@ -171,10 +173,10 @@ web/
         ├── logo.svg
         ├── favicon.svg
         ├── LUCIDE-LICENSE.txt
-        └── icons/ (27 SVG)
+        └── icons/ (28 SVG)
 ```
 
-Skripty v `public/js/` spravují preference, společné nabídky, motivy, lokalizaci a rozložení v tomto pořadí.
+Skripty v `public/js/` spravují preference, společné nabídky, motivy, lokalizaci, stav animací a rozložení v tomto pořadí.
 
 ## Projektová dokumentace
 
@@ -198,7 +200,8 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 - [x] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
 - [x] Přepínání jazyků a motivů a ukládání preferencí.
 - [x] Integrační kontrola etapy 3.
-- [ ] Závěrečné schválení etapy 3.
+- [x] Závěrečné schválení etapy 3.
+- [x] Centrální správa animací.
 - [ ] Realizace interaktivních funkcí a tematických stránek.
 - [ ] Integrace aplikací, her a online nástrojů.
 - [ ] Testování a produkční nasazení.

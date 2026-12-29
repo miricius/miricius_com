@@ -265,10 +265,10 @@ Animace podporují technologickou identitu webu, ale jsou doplňkem, nikoli podm
 
 Schválené logo s hackerskou estetikou má používat dvě fáze:
 
-1. **Úvodní animace (intro):** krátká animace při úvodním zobrazení loga, která představí značku.
+1. **Úvodní animace (intro):** krátká animace při prvním vstupu na portál. Přehraje se jednou za relaci dané záložky. Přechody mezi stránkami ji znovu nespustí.
 2. **Klidová animace (idle):** jemná opakující se animace po dokončení úvodní fáze.
 
-Klidová fáze nesmí působit rušivě při čtení nebo používání portálu. Logo zůstává rozpoznatelné v klidovém stavu a po vypnutí animací. Není zatím závazně stanoveno, zda bude animace realizována uvnitř SVG, pomocí CSS či kombinací vhodných technik; tento detail se rozhodne při realizaci.
+Klidová fáze nesmí působit rušivě při čtení nebo používání portálu. Obě fáze budou používat CSS nad existujícím SVG. Při vypnutí animací nebo systémovém omezení pohybu je logo plně viditelné a statické.
 
 ### 11.2 Animace rozhraní
 
@@ -279,7 +279,7 @@ Klidová fáze nesmí působit rušivě při čtení nebo používání portálu
 
 ### 11.3 Vypnutí animací
 
-Animace jsou ve výchozím stavu zapnuté. Ovládací prvek v horní liště je umožňuje vypnout a znovu zapnout. Preference se zachovává lokálně.
+Animace jsou ve výchozím stavu zapnuté. Ovládací prvek v horní liště je umožňuje vypnout a znovu zapnout. Preference se zachovává lokálně. Blesk označuje povolený pohyb a přeškrtnutý blesk jeho vypnutí. Barva primary označuje zapnutou uživatelskou volbu. Při systémovém omezení se zobrazí přeškrtnutý blesk i při zapnuté volbě. Důvod uvádí tooltip a v kompaktní nabídce také text pod názvem tlačítka.
 
 Po vypnutí animačních efektů musí zůstat dostupné všechny funkce i viditelná zpětná vazba stavů. Respektovat také systémovou preferenci omezeného pohybu (`prefers-reduced-motion`) a nezobrazovat zbytečné pohybové efekty uživatelům, kteří o jejich omezení požádali.
 
