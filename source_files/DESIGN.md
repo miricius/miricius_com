@@ -132,7 +132,7 @@ Fixní lišta v horní části obrazovky má výšku 72 px. Vlevo je hlavní log
 
 Ovládací prvky jsou vizuálně sjednocené, mají obdobné zarovnání, dostatečné mezery a srozumitelné popisky či tooltipy. Viditelný text SUPPORT zůstává zachován. Neaktivní nastavení je vizuálně odlišeno od funkčních prvků. Obsah a pořadí ovládacích prvků vychází z projektové konfigurace.
 
-Na desktopu jsou vedle ikon viditelné SUPPORT, aktuální jazyk, název motivu a vyhledávací pole. Ovládací plochy mají nejméně 44 × 44 px. Aktivní ovládací prvky při najetí používají barvy primary a surface-hover, při ovládání klávesnicí mají dvoupixelový obrys primary. Neaktivní prvky používají text-muted.
+Na desktopu jsou vedle ikon viditelné SUPPORT, aktuální jazyk, název motivu a vyhledávací pole. Ovládací plochy mají nejméně 44 × 44 px. Aktivní ovládací prvky při najetí používají barvy primary a surface-hover, při ovládání klávesnicí mají dvoupixelový obrys primary. Neaktivní prvky používají text-muted. Ikony funkčního přepínače celé obrazovky a obou voličů používají primary i bez najetí. Stejnou barvu má aktuální kód jazyka a název motivu.
 
 Kompaktní varianta B ponechává tlačítko navigace, logo, ikonu vyhledávání a svislé tři tečky. Nabídka dalších funkcí obsahuje ikony s lokalizovanými názvy a při nedostatku výšky se posouvá samostatně. Otevření mobilní navigace nabídku zavře.
 

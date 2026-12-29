@@ -340,6 +340,12 @@ header :focus-visible, nav :focus-visible {
     display: block;
 }
 
+.fullscreen-toggle:enabled svg,
+.selector-toggle:enabled svg,
+.selector-toggle:enabled .item-value {
+    color: var(--color-primary);
+}
+
 .header-items .fullscreen-toggle:where(:enabled),
 .header-items .selector-toggle {
     color: var(--color-text);

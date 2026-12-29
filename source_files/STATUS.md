@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Etapa 4.4 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel schválil etapu 4.3, commit 7950b35. Uživatel schválil etapu 4.2, commit fc0344b. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Etapa 4.4.1 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel schválil etapu 4.4, commit 998909dbb5d. Uživatel schválil etapu 4.3, commit 7950b35. Uživatel schválil etapu 4.2, commit fc0344b. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -53,7 +53,7 @@ Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu
 
 Kompatibilita je částečně ověřena. Chrome a Edge prošly kontrolou. Firefox, Safari a fyzické mobilní prohlížeče zůstávají otevřené. Zbývá kontrola skutečného zoomu 200 %, čtečky obrazovky a úplný audit přístupnosti. Odkazy na GitHub a e-mail byly ověřeny v HTML včetně zabezpečení nové karty. Dostupnost externí služby a odeslání e-mailu nebyly testovány.
 
-Po schválení etapy 4.4 lze zahájit etapu 4.5. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
+Po schválení etapy 4.4.1 lze zahájit etapu 4.5. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
 
 ## 3. Schválená rozhodnutí
 
@@ -126,7 +126,8 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 4.1.1 | Barevnost ikon animací. | Schváleno, commit 50a57c1. |
 | 4.2 | Úvodní animace loga. | Schváleno, commit fc0344b. |
 | 4.3 | Klidová animace loga. | Schváleno, commit 7950b35. |
-| 4.4 | Režim celé obrazovky. | Implementováno, čeká na ruční kontrolu a schválení. |
+| 4.4 | Režim celé obrazovky. | Schváleno, commit 998909dbb5d. |
+| 4.4.1 | Sjednocení barev ovládacích prvků horní lišty. | Opraveno, čeká na ruční kontrolu a schválení. |
 | 4.5 | Dialog SUPPORT. | Plánováno. |
 | 4.6 | Integrační kontrola a uzavření etapy 4. | Plánováno. |
 | 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
@@ -181,7 +182,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Implementovat a ověřit klidové efekty loga.
 - [x] Ručně zkontrolovat a schválit etapu 4.3.
 - [x] Implementovat a ověřit režim celé obrazovky.
-- [ ] Ručně zkontrolovat a schválit etapu 4.4.
+- [x] Ručně zkontrolovat a schválit etapu 4.4.
+- [x] Opravit barevnost ikon a hodnot voličů v etapě 4.4.1.
+- [ ] Ručně zkontrolovat a schválit etapu 4.4.1.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -226,6 +229,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Kontrola 2.6.1 | Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez vodorovného přesahu. Ověřeno oddělené posouvání, poslední položka, tooltipy, hover, fokus, emulovaný dotyk a uložená minimalizace. Při běžném i pomalém načítání bez cache se měřené texty během načítání neposouvaly. Bez chyb konzole. Otevřena ruční kontrola, další prohlížeče a fyzické mobilní zařízení. |
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 4.4.1 | Ikony fullscreen a obou voličů i jejich hodnoty dědily barvu text. CSS nyní používá primary pro ikony funkčních tlačítek a hodnoty obou voličů. Chrome headless ověřil všech pět motivů, oba stavy fullscreen, změny jazyka a motivu bez obnovení i barvy po obnovení při 1440 a 375 px. Nedostupné tlačítko zůstalo tlumené. Bez chyb konzole. |
 | 29. 12. 2026 | Etapa 4.4 | Grafický Chrome 159.0.8154.113 ověřil nativní přechod z 1427 × 807 na 1920 × 1080 px a ukončení tlačítkem. Ověřena změna jazyka a motivu, navigace, obnovení a přechod na jinou stránku. Automatizovaný Escape režim neukončil. Zbývá ruční kontrola fyzickou klávesou. |
 | 29. 12. 2026 | Fullscreen | Chrome a Edge 159.0.4402.78 headless ověřily nativní API, oba režimy lišty, devět šířek od 320 do 1920 px, šest jazyků, pět motivů, klávesnici, animace, návrat přes exitFullscreen a absenci klíče fullscreen v úložištích. Edge ověřil simulovaný dotyk. Chrome ověřil hover, nezávislý posuv, vypnutý JavaScript, simulovanou nedostupnost API a odmítnutí vstupu i ukončení. Bez chyb konzole. PHP 8.3.38, sedm skriptů, devět JSON, 44 společných překladových klíčů, 29 otisků SVG a git diff --check prošly. Fyzický telefon a další prohlížeče zůstávají otevřené. |
 | 29. 12. 2026 | Etapa 4.3 | Chrome headless ověřil 15 kombinací efektů a motivů při šířkách 320 až 1920 px. Snímky před a po byly totožné, základní kresba viditelná a CLS 0. Při prvním pokusu s animací barvy tahu Node pulse Chrome přestal odpovídat. Po přechodu na jas a záři prošly opakované testy v Chromu a Edge. |
@@ -290,6 +294,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 29. 12. 2026 | Etapa 4.2 | Uživatel schválil etapy 4.1 a 4.1.1, ověřen commit 50a57c1. Schválena rozhodnutí 4.2-A až 4.2-H. Obě úvodní varianty implementovány, čekají na ruční kontrolu. |
 | 29. 12. 2026 | Etapa 4.3 | Uživatel schválil etapu 4.2, ověřen commit fc0344b, a rozhodnutí 4.3-A až 4.3-J. Klidové animace jsou implementované a čekají na ruční kontrolu. |
 | 29. 12. 2026 | Etapa 4.4 | Uživatel schválil etapu 4.3, ověřen commit 7950b35. Režim celé obrazovky je implementovaný a čeká na ruční kontrolu. |
+| 29. 12. 2026 | Etapa 4.4.1 | Uživatel schválil etapu 4.4, ověřen commit 998909dbb5d. Barevnost ovládacích prvků opravena, čeká na ruční kontrolu. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 
