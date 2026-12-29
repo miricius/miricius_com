@@ -161,6 +161,7 @@ Dostupný návrh `config.json` používá tyto skupiny. Jejich názvy a struktur
 | `localization` | Výchozí a záložní jazyk, seznam jazyků a jejich soubory. |
 | `header.items` | Definice ovládacích prvků a jejich pořadí. |
 | `support` | Způsob podpory, QR obrázek a překladové klíče. |
+| `animations.logo` | Volba varianty a délky úvodní animace, rezervovaná konfigurace klidové fáze. |
 | `preferences` | Klíče lokálního úložiště a výchozí hodnoty. |
 | `layout` | Konfigurovatelné rozměry rozhraní. |
 
@@ -248,7 +249,7 @@ Horní lišta používá jednu skupinu header.items. Vyhledávání má podle re
 
 Hlavní logo v includes/header.php se vkládá jako inline SVG z pevné cesty public/img/logo.svg. PHP před vložením ověří SHA-256 po sjednocení konců řádků. Při změně kresby je potřeba zkontrolovat SVG a aktualizovat otisk. Při neshodě nebo jiném konfigurovaném souboru se použije původní img s alternativním textem.
 
-Pravidlo .brand .miricius-logo v portal.css nastavuje color na var(--color-primary). Tahy a uzly používají currentColor, takže reagují na změnu motivu i na záložní hodnotu z tokens.css. Šířku určuje odkaz, výšku poměr stran viewBoxu. Skupiny letter, trace a node, pořadí písmen a pathLength zůstávají dostupné pro budoucí animace. Favicon používá samostatný soubor img/favicon.svg s pevnými barvami Ice Blue. Cestu určuje site.favicon. Kompaktní logo zůstává v logo-m.svg.
+Pravidlo .brand .miricius-logo v portal.css nastavuje color na var(--color-primary). Tahy a uzly používají currentColor, takže reagují na změnu motivu i na záložní hodnotu z tokens.css. Šířku určuje odkaz, výšku poměr stran viewBoxu. Úvodní animace využívá skupiny letter, trace a node, pořadí písmen a pathLength. Favicon používá samostatný soubor img/favicon.svg s pevnými barvami Ice Blue. Cestu určuje site.favicon. Kompaktní logo zůstává v logo-m.svg.
 
 ### 6.1 Rozložení portálu
 
@@ -298,6 +299,27 @@ animations.js běží po lokalizaci a před měřením rozložení. Načítá pr
 Efektivní stav je enabled pouze při zapnuté volbě a bez systémového omezení pohybu. Změna matchMedia('(prefers-reduced-motion: reduce)') okamžitě přepočítá efektivní stav bez zápisu preference. CSS a budoucí skripty čtou data-animations na html. Dekorativní pohyb se povoluje selektorem html[data-animations="enabled"]. Výchozí statické styly zajistí viditelnost i při chybějícím atributu. JavaScript může sledovat změny atributu přes MutationObserver.
 
 Tlačítko používá aria-pressed pro uživatelskou volbu. CSS podle efektivního stavu zobrazuje zap nebo zap-off. Tooltip a aria-description popisují dostupnou akci a případné systémové omezení. Po události miricius:languagechange se aktualizuje přístupný název a popis.
+
+### Úvodní animace loga
+
+V public/data/config.json je výchozí konfigurace
+
+```json
+{
+  "animations": {
+    "logo": {
+      "intro": { "variant": "system-boot", "durationMs": 1850 },
+      "idle": { "variant": "none" }
+    }
+  }
+}
+```
+
+Funkce logoIntro() v includes/data.php povolí system-boot, circuit-activation nebo none. Neznámá či chybějící varianta použije system-boot. Délka musí být celé číslo od 500 do 5 000 ms včetně. Při chybě platí 1 850 ms. PHP předá ověřenou dvojici jako logoIntro v data-preferences. Hodnota none vypne pouze intro. Klidová fáze je vyhrazena pro etapu 4.3.
+
+animations.js po aplikaci efektivního stavu ověří sessionStorage a při prvním vstupu uloží miricius.logoIntroPlayed. Záznam vznikne i při přeskočení intra. Při chybě čtení nebo zápisu zůstane logo statické. Obnovení, navigace, návrat z BFCache, změna motivu, jazyka či rozměrů a opětovné povolení pohybu intro nespustí. Nová nezávislá záložka má vlastní relaci.
+
+Při povoleném pohybu dostane ověřené inline SVG atribut data-intro, proměnnou --intro-duration a pořadí skupin podle data-order. CSS přepočítá všechny prodlevy a délky podle referenčního času varianty. Cesty využívají pathLength="1", stroke-dasharray a stroke-dashoffset. Uzly mění opacity a scale. Po dokončení animace na SVG, vypnutí pohybu nebo pagehide se odstraní dočasné atributy, proměnné a posluchače. Při vypnutém JavaScriptu a při použití záložního img platí statické zobrazení.
 
 layout.js obnovuje minimalizaci a details.open při inicializaci a návratu z mezipaměti historie. U skupin se ignorují neznámá ID a chybějící či neplatné hodnoty jednotlivých skupin se nahradí true. Zápis nastává při skutečné změně skupiny nebo desktopové minimalizace. Obnova, změna šířky a otevření mobilní nabídky samy o sobě zápis nevyvolají. Při nedostupném úložišti zůstává navigace ovladatelná na aktuální stránce.
 

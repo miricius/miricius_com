@@ -134,6 +134,17 @@
     "paymentLabelKey": "support.payment",
     "unavailableKey": "support.unavailable"
   },
+  "animations": {
+    "logo": {
+      "intro": {
+        "variant": "system-boot",
+        "durationMs": 1850
+      },
+      "idle": {
+        "variant": "none"
+      }
+    }
+  },
   "preferences": {
     "storageKeys": {
       "theme": "miricius.theme",

@@ -62,5 +62,10 @@ const preferences = (() => {
         }
     }
 
-    return { get, set, getDefault, isValid, palettes: config.theme.palettes ?? {}, languages: config.language };
+    return {
+        get, set, getDefault, isValid,
+        palettes: config.theme.palettes ?? {},
+        languages: config.language,
+        logoIntro: config.logoIntro,
+    };
 })();

@@ -270,6 +270,13 @@ Schválené logo s hackerskou estetikou má používat dvě fáze:
 
 Klidová fáze nesmí působit rušivě při čtení nebo používání portálu. Obě fáze budou používat CSS nad existujícím SVG. Při vypnutí animací nebo systémovém omezení pohybu je logo plně viditelné a statické.
 
+Úvodní animace má dvě schválené varianty. Obě zachovávají rozměry loga, používají primary aktivního motivu a končí totožným statickým obrazem.
+
+- **D – System boot (výchozí).** Nejprve se rozsvítí uzly. Poté se zleva doprava propojí vodivé cesty a celý obvod se krátce zvýrazní jemnou září. Při referenční délce 1 850 ms trvá aktivace uzlů 500 ms s odstupem 43 ms mezi písmeny. Cesty začínají po 350 ms a kreslí se 700 ms s odstupem 85 ms mezi písmeny. Záře vrcholí na 94 % průběhu.
+- **A – Circuit activation.** Zleva doprava se vykreslí cesty a postupně se rozsvítí uzly. Při referenční délce 1 600 ms trvá vykreslení cesty 700 ms. Písmena mají odstup 85 ms a cesty uvnitř písmene 60 ms. Uzly začínají po 610 ms a aktivují se 280 ms.
+
+Časování se úměrně přizpůsobí nastavené celkové délce. Průběh zůstává decentní a neruší čtení ani ovládání portálu. Varianta C – Energy scan je podkladem pro klidovou animaci v etapě 4.3.
+
 ### 11.2 Animace rozhraní
 
 - Plynulé, nenápadné přechody mezi interaktivními stavy a při změnách rozložení.

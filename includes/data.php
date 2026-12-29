@@ -112,6 +112,18 @@ function headerItems(array $list, array $translations): array
     return $list;
 }
 
+function logoIntro(mixed $intro): array
+{
+    $variant = $intro['variant'] ?? null;
+    $duration = $intro['durationMs'] ?? null;
+    return [
+        'variant' => in_array($variant, ['system-boot', 'circuit-activation', 'none'], true)
+            ? $variant : 'system-boot',
+        'durationMs' => is_int($duration) && $duration >= 500 && $duration <= 5000
+            ? $duration : 1850,
+    ];
+}
+
 function layoutDimensions(mixed $layout): array
 {
     $defaults = [

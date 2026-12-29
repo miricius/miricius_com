@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Etapa 4.1 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Etapa 4.2 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -49,11 +49,11 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 | 3-F | Uložený jazyk a motiv při prvním vykreslení. | Splněno s akceptovaným omezením. |
 | 3-G | Nepřekládané názvy motivů. | Splněno a ověřeno. |
 
-Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu stavu. Přepínač animací ukládá uživatelskou volbu a respektuje systémové omezení pohybu. Oblíbené položky mají rezervovaný klíč. Vyhledávání, nastavení, fullscreen, oblíbené položky a SUPPORT zůstávají neaktivní.
+Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu stavu. Přepínač animací ukládá uživatelskou volbu a respektuje systémové omezení pohybu. Úvodní animace loga se přehraje jednou za relaci záložky. Výchozí je System boot, alternativou Circuit activation. Oblíbené položky mají rezervovaný klíč. Vyhledávání, nastavení, fullscreen, oblíbené položky a SUPPORT zůstávají neaktivní.
 
 Kompatibilita je částečně ověřena. Chrome a Edge prošly kontrolou. Firefox, Safari a fyzické mobilní prohlížeče zůstávají otevřené. Zbývá kontrola skutečného zoomu 200 %, čtečky obrazovky a úplný audit přístupnosti. Odkazy na GitHub a e-mail byly ověřeny v HTML včetně zabezpečení nové karty. Dostupnost externí služby a odeslání e-mailu nebyly testovány.
 
-Po schválení etapy 4.1 lze zahájit etapu 4.2. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
+Po schválení etapy 4.2 lze zahájit etapu 4.3. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
 
 ## 3. Schválená rozhodnutí
 
@@ -74,6 +74,7 @@ Závazné podrobnosti zůstávají v příslušných dokumentech. Tento přehled
 - **3.4-B:** Zachovat blocking="render" a dále ověřovat kompatibilitu.
 - **3.4-C:** Cílit na aktuální verze hlavních prohlížečů.
 - **3.4-D:** Optimalizaci cache, komprese a přenosů odložit před produkční nasazení.
+- **Etapa 4.2:** Uživatel schválil rozhodnutí 4.2-A až 4.2-H. Obě úvodní varianty používají stejné SVG s odděleným CSS časováním. Výchozí je D – System boot. Varianta A – Circuit activation, délka a vypnutí přes none jsou dostupné v konfiguraci. Při chybě platí bezpečné výchozí hodnoty. Intro se přehraje jednou za relaci záložky. Varianta C – Energy scan je odložena jako podklad pro etapu 4.3.
 - **Etapa 4:** Uživatel schválil rozhodnutí 4-A až 4-I. Centrální správa animací, výchozí zapnutí a přednost omezení pohybu jsou součástí 4.1. CSS animace loga se jednou za relaci záložky uvede úvodní fází a pokračuje jemnou klidovou fází. Fullscreen využije nativní API a SUPPORT lokalizovaný dialog. Oblíbené položky, vyhledávání a nastavení zůstanou vypnuté. Zachovat stabilitu prvního vykreslení.
 - **TECHNICAL.md, bod 5:** preference návštěvníka ukládat pomocí localStorage; podrobnou strukturu oblíbených položek upřesnit při jejich realizaci.
 - **AGENTS.md:** postupná realizace, kontrola rozsahu změn, správa dokumentace a schvalování commitů a pushů.
@@ -120,9 +121,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 3.4 | Stabilizace prvotního vykreslení. | Schváleno, commit 6d5c9b9. |
 | 3.5 | Integrační kontrola a uzavření etapy 3. | Schváleno, commit f09aefa. |
 | 4 | Interaktivní prvky horní lišty a animace. | Rozpracováno. |
-| 4.1 | Centrální správa animací. | Implementováno, čeká na ruční kontrolu a schválení. |
-| 4.1.1 | Barevnost ikon animací. | Opraveno, čeká na ruční kontrolu. |
-| 4.2 | Úvodní animace loga. | Plánováno. |
+| 4.1 | Centrální správa animací. | Schváleno, commit 50a57c1. |
+| 4.1.1 | Barevnost ikon animací. | Schváleno, commit 50a57c1. |
+| 4.2 | Úvodní animace loga. | Implementováno, čeká na ruční kontrolu a schválení. |
 | 4.3 | Klidová animace loga. | Plánováno. |
 | 4.4 | Režim celé obrazovky. | Plánováno. |
 | 4.5 | Dialog SUPPORT. | Plánováno. |
@@ -173,7 +174,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Integrační kontrola etapy 3.5.
 - [x] Závěrečná kontrola a schválení celé etapy 3.
 - [x] Implementovat a ověřit centrální správu animací.
-- [ ] Ručně zkontrolovat a schválit etapu 4.1.
+- [x] Ručně zkontrolovat a schválit etapy 4.1 a 4.1.1.
+- [x] Implementovat a ověřit úvodní animace loga.
+- [ ] Ručně zkontrolovat a schválit etapu 4.2.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -218,6 +221,9 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Kontrola 2.6.1 | Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez vodorovného přesahu. Ověřeno oddělené posouvání, poslední položka, tooltipy, hover, fokus, emulovaný dotyk a uložená minimalizace. Při běžném i pomalém načítání bez cache se měřené texty během načítání neposouvaly. Bez chyb konzole. Otevřena ruční kontrola, další prohlížeče a fyzické mobilní zařízení. |
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 4.2 | Chrome headless ověřil obě varianty v pěti motivech při šířkách 320 až 1920 px. Zaznamenáno 31 dokončených CSS animací na průběh. Ověřeno časování, snímky fází a shoda finálního snímku se statickým logem. Bez změny rozměrů a s CLS 0. |
+| 29. 12. 2026 | Konfigurace a ovládání | Chrome a Edge headless ověřily none, chybějící a neplatnou konfiguraci, délky 500, 1 000, 1 850, 2 200, 2 800 a 5 000 ms, přerušení obou variant, všechny kombinace preferencí, změnu jazyka a motivu, navigaci, obnovu a návrat z BFCache. Ověřeno statické logo bez JavaScriptu a při blokovaném sessionStorage. |
+| 29. 12. 2026 | Prvotní vykreslení | Chrome ověřil samostatnou záložku a snímky při vypnuté cache, latenci 180 ms a 150 000 B/s. Výchozí D na desktopu a A na mobilní šířce, CLS 0. PHP 8.3.38, JavaScript, JSON, kontrolní otisk SVG a git diff --check prošly. CSS ověřeno v prohlížečích. Konzole bez chyb. Otevřena ruční kontrola a fyzické mobilní zařízení. |
 | 29. 12. 2026 | Etapa 4.1.1 | Ruční kontrola odhalila světlý přeškrtnutý blesk. Při vypnuté volbě bez hoveru dědil barvu text. Pravidlo v portal.css nyní nastavuje primary oběma SVG funkčního tlačítka. Tah currentColor a otisky SVG zůstaly zachovány. Chrome headless ověřil oba stavy v pěti motivech při 1440 a 375 px, hover, focus-visible, změny motivu bez načtení a snímky prvního vykreslení plné lišty. Bez chyb konzole. Etapy 4.1 a 4.1.1 čekají na ruční kontrolu. |
 | 29. 12. 2026 | Etapa 4.1 | Chrome 159.0.8154.113 a Edge 159.0.4402.78 headless. Ověřeny čtyři kombinace preferencí, změna systémového nastavení za běhu, přepínač myší a klávesnicí, pět motivů, šest jazyků, šířky 320 až 1920 px, oba režimy lišty, navigace, obnovení, BFCache, neplatná hodnota, výpadek úložiště a zápisu. Bez chyb konzole. |
 | 29. 12. 2026 | Regrese 4.1 | Chrome obnovil volbu po restartu. Při vypnuté cache, latenci 180 ms a 150 000 B/s byl na prvním snímku přeškrtnutý blesk, správný jazyk, motiv a stav navigace. CLS 0. Ověřeny snímky obou stavů v pěti motivech, omezený pohyb v šesti jazycích, přístupný popis a záloha bez JavaScriptu. PHP 8.3.38, šest skriptů, devět JSON, 43 shodných klíčů a 28 otisků SVG prošly. Fyzický telefon, čtečka obrazovky a další prohlížeče zůstávají otevřené. |
@@ -271,6 +277,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 29. 12. 2026 | Etapa 3.4 | Schváleny etapy 3.3 a 3.3.1, ověřen commit 00cabbd. Dokončen audit prvotního vykreslení a oprava mobilního rozložení bez JavaScriptu. Čeká na závěrečnou kontrolu a rozhodnutí uživatele. |
 | 29. 12. 2026 | Etapa 3.5 | Uživatel schválil etapu 3.4, commit 6d5c9b9. Dokončena integrační kontrola, aktualizovány README.md, TECHNICAL.md a STATUS.md. Etapa 3 čeká na závěrečné schválení. |
 | 29. 12. 2026 | Etapa 4.1 | Uživatel schválil etapu 3, ověřen commit f09aefa, a rozhodnutí 4-A až 4-I. Centrální správa animací implementována. Čeká na ruční kontrolu a schválení. |
+| 29. 12. 2026 | Etapa 4.2 | Uživatel schválil etapy 4.1 a 4.1.1, ověřen commit 50a57c1. Schválena rozhodnutí 4.2-A až 4.2-H. Obě úvodní varianty implementovány, čekají na ruční kontrolu. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 

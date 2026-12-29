@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Etapa 3 je schválená. Etapa 4.1 zavádí ovládání animací a čeká na ruční kontrolu.
+**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 zavádí úvodní animaci loga a čeká na ruční kontrolu.
 
 ## O projektu
 
@@ -31,12 +31,13 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 - Přepínání šesti jazyků a pěti motivů bez obnovení stránky.
 - Ukládání jazyka, motivu, minimalizace panelu, stavu skupin a volby animací přes `localStorage`.
 - Přepínač animací respektující systémové omezení pohybu.
+- Jednorázová úvodní animace loga pro každou relaci záložky.
 - Odkazy na GitHub a e-mail. Přístup bez registrace a uživatelského účtu.
 
 ## Plánované funkce
 
 - Fulltextové vyhledávání a oblíbené položky.
-- Úvodní a klidová animace loga a režim celé obrazovky.
+- Klidová animace loga a režim celé obrazovky.
 - Integrace samostatně vyvíjených aplikací a her.
 - Dobrovolná podpora tvorby prostřednictvím Bitcoin Lightning Network.
 
@@ -106,6 +107,12 @@ Na webovém serveru nastavte jako jediný veřejný kořen adresář `public/`. 
 Jediný vstupní soubor `public/index.php` vybírá stránku podle parametru `page` a seznamu deseti povolených identifikátorů. Bez parametru zobrazí úvod. Neplatný identifikátor vrátí HTTP 404. Každá stránka má vlastní PHP šablonu. Devět tematických stránek zatím zobrazuje nadpis a lokalizovanou informaci o připravovaném obsahu. Sdílené šablony jsou v `includes/`, obsah v `pages/`.
 
 PHP načítá z `public/data/` nastavení portálu a horní lišty z `config.json`, strukturu menu z `navigation.json`, palety z `themes.json` a všech šest slovníků z `lang/`. Slovníky předává v HTML pro okamžitou aplikaci uloženého jazyka. Výchozí motiv je Ice Blue. Veřejné odkazy se odvozují od umístění vstupního souboru v URL.
+
+### Nastavení úvodní animace loga
+
+V `public/data/config.json` nastavte `animations.logo.intro.variant` na `system-boot` (výchozí), `circuit-activation` nebo `none`. Délku `durationMs` zadejte jako celé číslo od 500 do 5 000 ms. Výchozí délka je 1 850 ms. Hodnotu `animations.logo.idle.variant` ponechte na `none`.
+
+Po změně otevřete portál v nové nezávislé záložce. Pro opakovanou zkoušku ve stejné záložce odstraňte v nástrojích pro vývojáře pouze klíč `miricius.logoIntroPlayed` ze sessionStorage a obnovte stránku. Při vypnutých animacích nebo systémovém omezení pohybu se zobrazí statické logo.
 
 ## Struktura projektu
 
@@ -202,6 +209,7 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 - [x] Integrační kontrola etapy 3.
 - [x] Závěrečné schválení etapy 3.
 - [x] Centrální správa animací.
+- [x] Úvodní animace loga.
 - [ ] Realizace interaktivních funkcí a tematických stránek.
 - [ ] Integrace aplikací, her a online nástrojů.
 - [ ] Testování a produkční nasazení.

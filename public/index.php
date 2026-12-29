@@ -67,6 +67,7 @@ try {
             'dictionaries' => $dictionaries,
         ],
         'sidebarCollapsed' => ($preferences['sidebarCollapsedByDefault'] ?? false) === true,
+        'logoIntro' => logoIntro($config['animations']['logo']['intro'] ?? null),
         'animationsEnabled' => ($preferences['animationsEnabledByDefault'] ?? true) === true,
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     $layout = layoutDimensions($config['layout'] ?? null);

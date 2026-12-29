@@ -47,6 +47,91 @@ header svg {
     color: var(--color-primary);
 }
 
+html[data-animations="enabled"] .miricius-logo[data-intro] {
+    animation-duration: var(--intro-duration);
+    animation-timing-function: ease-in-out;
+}
+
+.miricius-logo[data-intro="circuit-activation"] {
+    --step: calc(var(--intro-duration) / 1600);
+    --trace-start: 0ms;
+    --node-start: calc(var(--step) * 610);
+    --node-duration: calc(var(--step) * 280);
+    --node-stagger: 85;
+    animation-name: logo-circuit-activation;
+}
+
+.miricius-logo[data-intro="system-boot"] {
+    --step: calc(var(--intro-duration) / 1850);
+    --trace-start: calc(var(--step) * 350);
+    --node-start: 0ms;
+    --node-duration: calc(var(--step) * 500);
+    --node-stagger: 43;
+    animation-name: logo-system-boot;
+}
+
+html[data-animations="enabled"] .miricius-logo[data-intro] .trace {
+    animation: logo-trace calc(var(--step) * 700) ease-out backwards;
+    animation-delay: calc(var(--trace-start) + var(--step) * 85 * var(--letter-order));
+}
+
+.miricius-logo[data-intro="circuit-activation"] .trace:nth-of-type(2) {
+    --trace-start: calc(var(--step) * 60);
+}
+
+.miricius-logo[data-intro="circuit-activation"] .trace:nth-of-type(3) {
+    --trace-start: calc(var(--step) * 120);
+}
+
+.miricius-logo[data-intro="circuit-activation"] .trace:nth-of-type(4) {
+    --trace-start: calc(var(--step) * 180);
+}
+
+html[data-animations="enabled"] .miricius-logo[data-intro] .node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: logo-node var(--node-duration) ease-out backwards;
+    animation-delay: calc(var(--node-start) + var(--step) * (var(--node-stagger) * var(--letter-order) + var(--node-offset, 0)));
+}
+
+.miricius-logo[data-intro] .node:nth-of-type(2) { --node-offset: 24; }
+.miricius-logo[data-intro] .node:nth-of-type(3) { --node-offset: 48; }
+.miricius-logo[data-intro] .node:nth-of-type(4) { --node-offset: 72; }
+
+@keyframes logo-trace {
+    from {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    5% { opacity: 1; }
+    to {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes logo-node {
+    from {
+        opacity: 0;
+        transform: scale(.55);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes logo-circuit-activation {
+    0%, 90% { opacity: .94; }
+    100% { opacity: 1; }
+}
+
+@keyframes logo-system-boot {
+    0%, 89%, 100% { filter: none; }
+    94% { filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 45%, transparent)); }
+}
+
 .header-items {
     margin-inline-start: auto;
     gap: var(--space-1);
