@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Etapa 2.2 je schválená. Obsahová struktura v etapě 2.3 čeká na kontrolu uživatele.
+**Stav projektu:** Etapa 3 je implementovaná a integračně ověřená. Čeká na závěrečné schválení uživatelem.
 
 ## O projektu
 
@@ -25,15 +25,18 @@ Důraz je kladen na jednoduchost, přehlednost, responzivitu, přizpůsobitelné
 
 Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 
+## Dostupné funkce
+
+- Deset tras, společná horní lišta a responzivní navigace Glass Circuit.
+- Přepínání šesti jazyků a pěti motivů bez obnovení stránky.
+- Ukládání jazyka, motivu, minimalizace panelu a stavu skupin přes `localStorage`.
+- Odkazy na GitHub a e-mail. Přístup bez registrace a uživatelského účtu.
+
 ## Plánované funkce
 
-- Finální vzhled horní lišty a navigace.
-- Přepínání jazyků a barevných motivů.
-- Ukládání uživatelských preferencí v prohlížeči pomocí `localStorage`.
 - Fulltextové vyhledávání a oblíbené položky.
 - Ovládání animací a režimu celé obrazovky.
 - Integrace samostatně vyvíjených aplikací a her.
-- Přístup bez registrace a uživatelského účtu.
 - Dobrovolná podpora tvorby prostřednictvím Bitcoin Lightning Network.
 
 ## Použité technologie
@@ -44,7 +47,7 @@ Projekt je navržen s využitím standardních webových technologií bez aplika
 | --- | --- |
 | HTML | Struktura webu. |
 | CSS | Vizuální styl, responzivita a animace. |
-| JavaScript | Plánované klientské interakce ve vanilla JavaScriptu. |
+| JavaScript | Klientské interakce, lokalizace, motivy a preference bez frameworku. |
 | PHP | Serverová logika a sdílené šablony. Minimální verze PHP 8.3. |
 | JSON | Konfigurace, navigace, barevné motivy a překlady. |
 | SVG | Loga a lokálně uložené ikony. |
@@ -66,7 +69,7 @@ Portál používá lokální WOFF2. Primárním písmem je Ubuntu Mono, pro zdro
 
 ## Lokalizace
 
-Uživatelské rozhraní je navrženo pro šest jazyků:
+Uživatelské rozhraní nabízí šest jazyků.
 
 | Kód | Jazyk |
 | --- | --- |
@@ -101,7 +104,7 @@ Na webovém serveru nastavte jako jediný veřejný kořen adresář `public/`. 
 
 Jediný vstupní soubor `public/index.php` vybírá stránku podle parametru `page` a seznamu deseti povolených identifikátorů. Bez parametru zobrazí úvod. Neplatný identifikátor vrátí HTTP 404. Každá stránka má vlastní PHP šablonu. Devět tematických stránek zatím zobrazuje nadpis a lokalizovanou informaci o připravovaném obsahu. Sdílené šablony jsou v `includes/`, obsah v `pages/`.
 
-PHP načítá z `public/data/` nastavení portálu a horní lišty z `config.json`, strukturu menu z `navigation.json`, palety z `themes.json` a slovenské popisky z `lang/sk.json`. Výchozí motiv je Ice Blue. Veřejné odkazy se odvozují od umístění vstupního souboru v URL.
+PHP načítá z `public/data/` nastavení portálu a horní lišty z `config.json`, strukturu menu z `navigation.json`, palety z `themes.json` a všech šest slovníků z `lang/`. Slovníky předává v HTML pro okamžitou aplikaci uloženého jazyka. Výchozí motiv je Ice Blue. Veřejné odkazy se odvozují od umístění vstupního souboru v URL.
 
 ## Struktura projektu
 
@@ -117,6 +120,7 @@ web/
 ├── includes/
 │   ├── data.php
 │   ├── header.php
+│   ├── icons.php
 │   ├── layout.php
 │   ├── main.php
 │   ├── navigation.php
@@ -144,7 +148,12 @@ web/
     │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
     │   ├── ubuntu-mono-LICENSE.txt
     │   └── jetbrains-mono-LICENSE.txt
-    ├── js/layout.js
+    ├── js/
+    │   ├── preferences.js
+    │   ├── selectors.js
+    │   ├── themes.js
+    │   ├── localization.js
+    │   └── layout.js
     ├── data/
     │   ├── config.json
     │   ├── navigation.json
@@ -159,10 +168,13 @@ web/
     └── img/
         ├── donate_LN.webp
         ├── logo-m.svg
-        └── logo.svg
+        ├── logo.svg
+        ├── favicon.svg
+        ├── LUCIDE-LICENSE.txt
+        └── icons/ (27 SVG)
 ```
 
-Skript `public/js/layout.js` ovládá šířku desktopové navigace a mobilní panel.
+Skripty v `public/js/` spravují preference, společné nabídky, motivy, lokalizaci a rozložení v tomto pořadí.
 
 ## Projektová dokumentace
 
@@ -183,8 +195,10 @@ Kostra portálu prošla lokální kontrolou na PHP 8.3.38. Výsledky a otevřen�
 - [x] Základy designového systému, lokální písma a CSS proměnné.
 - [x] Základní responzivní layout a ovládání navigace.
 - [x] Samostatné obsahové šablony a sdílené obsahové komponenty.
-- [ ] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
-- [ ] Přepínání jazyků a motivů a ukládání preferencí.
+- [x] Finální design, ikony, dynamické obarvení loga a responzivní rozložení.
+- [x] Přepínání jazyků a motivů a ukládání preferencí.
+- [x] Integrační kontrola etapy 3.
+- [ ] Závěrečné schválení etapy 3.
 - [ ] Realizace interaktivních funkcí a tematických stránek.
 - [ ] Integrace aplikací, her a online nástrojů.
 - [ ] Testování a produkční nasazení.

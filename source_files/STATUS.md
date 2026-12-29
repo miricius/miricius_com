@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Audit etapy 3.4 a oprava rozložení bez JavaScriptu jsou dokončené. Etapa čeká na závěrečnou kontrolu a rozhodnutí uživatele o omezeních BFCache a prohlížečů bez podpory blocking="render". Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Etapa 3.5 a celá etapa 3 jsou implementované a integračně ověřené. Čekají na závěrečné schválení uživatelem. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -21,9 +21,9 @@ Otevřené rozhodnutí není schválením návrhu. Samotná existence konfigurac
 
 ## 2. Aktuální stav
 
-Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, fonts/, js/layout.js a přesunuté adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
+Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, fonts/, js/ s pěti skripty a adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
 
-PHP načítá konfiguraci, navigaci, slovenštinu a výchozí motiv. Deset povolených stránek má přímé adresy. Každá stránka má vlastní šablonu. Devět tematických adres používá společnou lokalizovanou informaci o připravovaném obsahu. Hlavička s H1 a popisem je volitelná. Neplatný parametr page vrací 404. Při chybě základních dat server vrací 500, při chybě motivu použije záložní barvy.
+PHP načítá konfiguraci, navigaci, šest slovníků a pět palet. Server vykreslí slovenskou verzi s výchozím motivem Ice Blue. Deset povolených stránek má přímé adresy. Každá stránka má vlastní šablonu. Devět tematických adres používá společnou lokalizovanou informaci o připravovaném obsahu. Hlavička s H1 a popisem je volitelná. Neplatný parametr page vrací 404. Při chybě základních dat server vrací 500, při chybě motivu použije záložní barvy.
 
 ### 2.1 Dokumentace a datové podklady
 
@@ -36,6 +36,24 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 ### 2.3 Stav funkčních částí
 
 Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Voliče motivů a jazyků jsou aktivní. Ostatní dosud neaktivní prvky zůstávají vypnuté. Společný systém preferences.js ukládá desktopovou minimalizaci navigace a individuální stav skupin. Volba jazyka a motivu se ukládá samostatně. Navigace používá Glass Circuit a favicon variantu D. Ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
+
+### 2.4 Závěrečné vyhodnocení etapy 3
+
+| Bod | Výsledek | Stav |
+| --- | --- | --- |
+| 3-A | Společná správa preferencí přes localStorage. | Splněno a ověřeno. |
+| 3-B | Přepínání motivů bez obnovení stránky. | Splněno a ověřeno. |
+| 3-C | Přepínání jazyků bez obnovení stránky. | Splněno a ověřeno. |
+| 3-D | Nabídka motivů s názvy a barevnými vzorky. | Splněno a ověřeno. |
+| 3-E | Nabídka jazyků s kódy a vlastními názvy bez vlajek. | Splněno a ověřeno. |
+| 3-F | Uložený jazyk a motiv při prvním vykreslení. | Splněno s akceptovaným omezením. |
+| 3-G | Nepřekládané názvy motivů. | Splněno a ověřeno. |
+
+Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu stavu. Animace mají připravenou preferenci, oblíbené položky rezervovaný klíč. Vyhledávání, nastavení, animace, fullscreen, oblíbené položky a SUPPORT zůstávají neaktivní.
+
+Kompatibilita je částečně ověřena. Chrome a Edge prošly kontrolou. Firefox, Safari a fyzické mobilní prohlížeče zůstávají otevřené. Zbývá kontrola skutečného zoomu 200 %, čtečky obrazovky a úplný audit přístupnosti. Odkazy na GitHub a e-mail byly ověřeny v HTML včetně zabezpečení nové karty. Dostupnost externí služby a odeslání e-mailu nebyly testovány.
+
+Po schválení etapy 3 lze zahájit plánování etapy 4. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
 
 ## 3. Schválená rozhodnutí
 
@@ -51,7 +69,11 @@ Závazné podrobnosti zůstávají v příslušných dokumentech. Tento přehled
 - **Etapa 2.3:** schválena samostatná šablona pro každou stránku, volitelná hlavička a popis, responzivní obsah a společné komponenty s lokalizovanou zprávou.
 - **Etapa 2.4:** schválena sada Lucide, lokální SVG vykreslované PHP a kompaktní varianta B. Glass Circuit zůstává pro etapu 2.6.
 - **TECHNICAL.md, bod 4:** používat lokálně uložené SVG ikony, nikoli načítání ikon z externích CDN při běhu portálu.
-- **Etapa 3:** uživatel schválil body 3-A až 3-G. Technické řešení je v TECHNICAL.md, podoba budoucích nabídek v DESIGN.md.
+- **Etapa 3:** uživatel schválil body 3-A až 3-G. Technické řešení je v TECHNICAL.md, podoba nabídek v DESIGN.md.
+- **3.4-A:** Akceptováno krátké zobrazení uloženého snímku při návratu z BFCache po změně preferencí. BFCache zůstává aktivní bez nuceného obnovení.
+- **3.4-B:** Zachovat blocking="render" a dále ověřovat kompatibilitu.
+- **3.4-C:** Cílit na aktuální verze hlavních prohlížečů.
+- **3.4-D:** Optimalizaci cache, komprese a přenosů odložit před produkční nasazení.
 - **TECHNICAL.md, bod 5:** preference návštěvníka ukládat pomocí localStorage; podrobnou strukturu oblíbených položek upřesnit při jejich realizaci.
 - **AGENTS.md:** postupná realizace, kontrola rozsahu změn, správa dokumentace a schvalování commitů a pushů.
 
@@ -90,13 +112,13 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 2.6 | Vizuální realizace navigace C1 – Glass Circuit. | Původní vzhled neschválen, přepracován v etapě 2.6.1. |
 | 2.6.1 | Vizuální doladění a dynamická výška panelu. | Celkový vzhled a dynamická výška schváleny uživatelem. |
 | 2.6.2 | Zkosený hover a ukládání stavu skupin. | Schváleno v rámci etapy 2. |
-| 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Rozpracováno. |
+| 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Implementováno a ověřeno, čeká na závěrečné schválení. |
 | 3.1 | Centralizovaná správa uživatelských preferencí. | Schváleno, commit 4dfa1b6. |
 | 3.2 | Přepínání barevných motivů. | Schváleno, commit bf87ee6. |
 | 3.3 | Přepínání jazyků a lokalizace. | Schváleno, commit 00cabbd. |
 | 3.3.1 | Stabilizace lokalizace. | Schváleno, commit 00cabbd. |
-| 3.4 | Stabilizace prvotního vykreslení. | Audit a oprava dokončeny, čeká na schválení a rozhodnutí o omezeních. |
-| 3.5 | Integrační kontrola a uzavření etapy 3. | Plánováno. |
+| 3.4 | Stabilizace prvotního vykreslení. | Schváleno, commit 6d5c9b9. |
+| 3.5 | Integrační kontrola a uzavření etapy 3. | Dokončeno, čeká na schválení uživatelem. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
 | 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
 | 6 | Samostatné aplikace, hry, nástroje a rozšířené funkce portálu. | Plánováno. |
@@ -140,7 +162,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Implementovat a ověřit etapu 3.3.1.
 - [x] Závěrečná kontrola a schválení etap 3.3 a 3.3.1.
 - [x] Audit prvního vykreslení a oprava rozložení bez JavaScriptu.
-- [ ] Závěrečná kontrola a rozhodnutí o omezeních etapy 3.4.
+- [x] Závěrečná kontrola a rozhodnutí o omezeních etapy 3.4.
+- [x] Integrační kontrola etapy 3.5.
+- [ ] Závěrečná kontrola a schválení celé etapy 3.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -185,6 +209,13 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Kontrola 2.6.1 | Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez vodorovného přesahu. Ověřeno oddělené posouvání, poslední položka, tooltipy, hover, fokus, emulovaný dotyk a uložená minimalizace. Při běžném i pomalém načítání bez cache se měřené texty během načítání neposouvaly. Bez chyb konzole. Otevřena ruční kontrola, další prohlížeče a fyzické mobilní zařízení. |
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 3.5 | PHP 8.3.38 a pět skriptů prošly kontrolou syntaxe. Devět platných JSON, šest slovníků se 42 shodnými klíči, jedinečná ID, 50 barev podle DESIGN.md a 27 ověřených otisků SVG. PHP 8.6.1 opět skončilo při startu s kódem 0xC0E90002. |
+| 29. 12. 2026 | HTTP | Na izolované kopii v kořeni a pod /portal/ prošlo deset tras, 57 prostředků, odkazy, aktivní skupiny, 404 pro neplatné parametry a nepřístupnost testovaných interních cest. Podadresář používal vlastní veřejné prostředky a vstupní soubor volající společný index.php. |
+| 29. 12. 2026 | Chrome 159.0.8154.113 | Headless, všech 30 kombinací, šest jazyků na deseti trasách i 404, oba voliče, tooltipy, preference, nezávislý posuv, změna orientace, šířky 320 až 1920 px, výška 210 px a základní písmo 200 %. Poslední položka navigace dosažitelná. Bez chyb konzole. |
+| 29. 12. 2026 | Edge 159.0.4402.78 | Headless, plná i kompaktní lišta, klávesnice, simulovaný dotyk, navigace a preference. V obou prohlížečích potvrzena podpora blocking="render" i skutečná obnova z BFCache bez změny a po jednotlivých změnách motivu, jazyka, panelu a skupiny. Výsledný stav správný. |
+| 29. 12. 2026 | Prvotní vykreslení | Snímky Chrome a Edge při 375, 1024 a 1440 px, vypnuté cache, latenci 180 ms a 150 000 B/s. Správný první snímek nové stránky, motiv, jazyk, skupiny, lišta, logo a navigace. CLS 0 ve všech šesti měřeních. |
+| 29. 12. 2026 | Přístupnost | Automatické kontroly DOM a stromu přístupnosti, názvů, fokusu, ARIA, ploch tlačítek, skryté měřicí kopie a omezení pohybu. Vizuálně zkontrolovány snímky obou nabídek v pěti motivech. Minimální kontrast aktivních textových rolí na kontrolovaných površích 4,73 : 1. Dílčí kontrola WCAG 2.2 AA. |
+| 29. 12. 2026 | Chybové scénáře | Izolovaně ověřeny neplatné preference, poškozený stav skupin, blokované úložiště, chyba zápisu, chybějící a poškozené slovníky, neplatná barva, překlady jako prostý text a mobilní záloha bez JavaScriptu. Provozní kód bez úprav. |
 | 29. 12. 2026 | Etapa 3.4 | Chrome headless, 30 kombinací motivů a jazyků, devět šířek 320 až 1920 px, výška 210 px, základní písmo 200 %. Ověřeno deset rolí, lokalizace, ikony, logo, navigace, skupiny, obě lišty, 404, obnovení, historie i restart. První snímky odpovídaly uloženému stavu při běžném načtení. Pro IT a Amber Terminal přechod mezi 1 139 a 1 140 px. Edge headless ověřil desktop, mobil, obnovení a BFCache. |
 | 29. 12. 2026 | Výkon | Chrome, 1 440 × 800 px, CS, Amber Terminal, stránka O mně. FCP při lokálním připojení s povolenou cache 104–208 ms a bez cache 120–208 ms, po třech bězích. Při vypnuté cache a latenci 180 ms, 150 000 B/s oběma směry 1 488–1 524 ms ve třech bězích. Při 220 ms a 40 000 B/s oběma směry 4 792–4 840 ms ve dvou bězích. Ve všech 11 bězích CLS 0, bez změny měřených rozměrů. Resource Timing včetně dokumentu 13 požadavků a 204 645 B. |
 | 29. 12. 2026 | Inicializace a písma | V prvním běhu při 180 ms skončily skripty preferences, selectors, themes, localization a layout po 1 057, 1 179, 1 180, 1 289 a 1 446 ms. FCP 1 492 ms, dokončení načítání písem 1 871 ms. Ubuntu Mono, občas Courier New pro české ě v nadpisu. Bez viditelné výměny písma. Při blokování WOFF2 fungoval Courier New. |
@@ -226,6 +257,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 29. 12. 2026 | Etapa 3.3 | Uživatel schválil etapu 3.2 a kompaktní podobu jazykové nabídky. Ověřen commit bf87ee6. Lokalizace implementována, čeká na ruční kontrolu a schválení. |
 | 29. 12. 2026 | Etapa 3.3.1 | Po ruční kontrole etapy 3.3 byla opravena opožděná aplikace překladu. Obě etapy čekají na společné schválení a commit. |
 | 29. 12. 2026 | Etapa 3.4 | Schváleny etapy 3.3 a 3.3.1, ověřen commit 00cabbd. Dokončen audit prvotního vykreslení a oprava mobilního rozložení bez JavaScriptu. Čeká na závěrečnou kontrolu a rozhodnutí uživatele. |
+| 29. 12. 2026 | Etapa 3.5 | Uživatel schválil etapu 3.4, commit 6d5c9b9. Dokončena integrační kontrola, aktualizovány README.md, TECHNICAL.md a STATUS.md. Etapa 3 čeká na závěrečné schválení. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 

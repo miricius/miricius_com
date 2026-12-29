@@ -49,7 +49,7 @@ Portál používá jeden veřejný vstupní soubor `public/index.php` (front con
 | Barevné motivy | Zajištění výchozího zobrazení z konfigurace | Aplikace zvoleného motivu a přepínání |
 | Preference, animace, minimalizace navigace, fullscreen | — | Ano |
 
-Veřejná data již načtená serverem, která potřebuje klient, je vhodné bezpečně serializovat do stránky a znovu využít; neduplikovat načítání ani logiku. Další jazykové soubory může JavaScript načíst podle zvoleného jazyka. Při serializaci a vykreslení zajistit bezpečné escapování. Preferenci jazyka z localStorage aplikuje klient; PHP ji přímo nečte.
+Veřejná data již načtená serverem, která potřebuje klient, je vhodné bezpečně serializovat do stránky a znovu využít; neduplikovat načítání ani logiku. PHP předává všech šest jazykových slovníků v HTML. JavaScript použije uložený jazyk před měřením rozložení. Při serializaci a vykreslení zajistit bezpečné escapování. Preferenci jazyka z localStorage aplikuje klient; PHP ji přímo nečte.
 
 ### 2.3 Obsahové šablony
 
@@ -59,7 +59,7 @@ Každá z deseti povolených tras má v `public/index.php` explicitně uvedený 
 
 ## 3. Adresářová struktura (schváleno 26. 12. 2026)
 
-Cílové uspořádání repozitáře `web/`:
+Aktuální uspořádání repozitáře `web/`:
 
 ```text
 web/
@@ -73,6 +73,7 @@ web/
 ├── includes/                # společné neveřejné PHP části
 │   ├── data.php
 │   ├── header.php
+│   ├── icons.php
 │   ├── layout.php
 │   ├── main.php
 │   ├── navigation.php
@@ -121,10 +122,12 @@ web/
         ├── logo.svg
         ├── favicon.svg
         ├── logo-m.svg
-        └── donate_LN.webp
+        ├── donate_LN.webp
+        ├── LUCIDE-LICENSE.txt
+        └── icons/ (27 SVG)
 ```
 
-- Stávající `data/` a `img/` přesunout do `public/` bez změny jejich vnitřní struktury. Pokud už přesun provedl uživatel, neopakovat jej. Nevytvářet duplicitní kopie.
+- Adresáře `data/` a `img/` jsou součástí `public/`.
 - Cesty `data/…` a `img/…` ve specifikaci a v JSON jsou relativní k veřejnému kořeni; v repozitáři odpovídají `public/data/…` a `public/img/…`. Ve veřejných URL se název složky `public` nepřidává; web musí fungovat i pod základní URL v podadresáři.
 - Oddělit systémové cesty k souborům od veřejných URL. PHP používat spolehlivé lokální cesty odvozené od adresáře skriptu; veřejné odkazy a prostředky řešit pomocí společné základní URL.
 - Veřejný document root nastavit na obsah `public/`, nikoli na celý repozitář. Dokumentace, `.git`, interní šablony a případná neveřejná data nesmí být dostupné přes HTTP.
@@ -403,6 +406,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 - **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2, struktura stylů a dynamické obarvení hlavního loga pomocí inline SVG a currentColor podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
 - **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Etapa 3.3 zavádí lokalizaci společného rozhraní. Etapa 3.3.1 přesouvá načítání slovníků do PHP a aplikuje jazyk před měřením rozložení. Etapa 3.4 ověřuje prvotní vykreslení a doplňuje záložní rozložení pro vypnutý JavaScript.
+- **Etapa 3.4 (3.4-A až 3.4-D):** Při návratu z BFCache může prohlížeč před událostí pageshow krátce zobrazit původní snímek. BFCache zůstává aktivní bez nuceného obnovení. Skripty používají blocking="render" a defer. Cílem jsou aktuální verze hlavních prohlížečů. Kompatibilita se dále ověřuje. Optimalizaci cache, komprese a přenosu dat řeší příprava produkčního nasazení.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí
