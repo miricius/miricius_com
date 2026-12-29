@@ -124,6 +124,21 @@ function logoIntro(mixed $intro): array
     ];
 }
 
+function logoIdle(mixed $idle): array
+{
+    $variant = $idle['variant'] ?? null;
+    $duration = $idle['durationMs'] ?? null;
+    $interval = $idle['intervalMs'] ?? null;
+    return [
+        'variant' => in_array($variant, ['energy-scan', 'node-pulse', 'data-flow', 'random', 'none'], true)
+            ? $variant : 'random',
+        'durationMs' => is_int($duration) && $duration >= 500 && $duration <= 5000
+            ? $duration : 2000,
+        'intervalMs' => is_int($interval) && $interval >= 1000 && $interval <= 120000
+            ? $interval : 12000,
+    ];
+}
+
 function layoutDimensions(mixed $layout): array
 {
     $defaults = [

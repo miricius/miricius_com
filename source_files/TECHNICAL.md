@@ -161,7 +161,7 @@ Dostupný návrh `config.json` používá tyto skupiny. Jejich názvy a struktur
 | `localization` | Výchozí a záložní jazyk, seznam jazyků a jejich soubory. |
 | `header.items` | Definice ovládacích prvků a jejich pořadí. |
 | `support` | Způsob podpory, QR obrázek a překladové klíče. |
-| `animations.logo` | Volba varianty a délky úvodní animace, rezervovaná konfigurace klidové fáze. |
+| `animations.logo` | Varianty a délky úvodní a klidové animace, pauza mezi klidovými cykly. |
 | `preferences` | Klíče lokálního úložiště a výchozí hodnoty. |
 | `layout` | Konfigurovatelné rozměry rozhraní. |
 
@@ -300,7 +300,7 @@ Efektivní stav je enabled pouze při zapnuté volbě a bez systémového omezen
 
 Tlačítko používá aria-pressed pro uživatelskou volbu. CSS podle efektivního stavu zobrazuje zap nebo zap-off. Tooltip a aria-description popisují dostupnou akci a případné systémové omezení. Po události miricius:languagechange se aktualizuje přístupný název a popis.
 
-### Úvodní animace loga
+### Animace loga
 
 V public/data/config.json je výchozí konfigurace
 
@@ -309,17 +309,27 @@ V public/data/config.json je výchozí konfigurace
   "animations": {
     "logo": {
       "intro": { "variant": "system-boot", "durationMs": 1850 },
-      "idle": { "variant": "none" }
+      "idle": { "variant": "random", "durationMs": 2000, "intervalMs": 12000 }
     }
   }
 }
 ```
 
-Funkce logoIntro() v includes/data.php povolí system-boot, circuit-activation nebo none. Neznámá či chybějící varianta použije system-boot. Délka musí být celé číslo od 500 do 5 000 ms včetně. Při chybě platí 1 850 ms. PHP předá ověřenou dvojici jako logoIntro v data-preferences. Hodnota none vypne pouze intro. Klidová fáze je vyhrazena pro etapu 4.3.
+Funkce logoIntro() v includes/data.php povolí system-boot, circuit-activation nebo none. Neznámá či chybějící varianta použije system-boot. Délka musí být celé číslo od 500 do 5 000 ms včetně. Při chybě platí 1 850 ms. PHP předá ověřenou dvojici jako logoIntro v data-preferences. Hodnota none vypne pouze intro.
 
 animations.js po aplikaci efektivního stavu ověří sessionStorage a při prvním vstupu uloží miricius.logoIntroPlayed. Záznam vznikne i při přeskočení intra. Při chybě čtení nebo zápisu zůstane logo statické. Obnovení, navigace, návrat z BFCache, změna motivu, jazyka či rozměrů a opětovné povolení pohybu intro nespustí. Nová nezávislá záložka má vlastní relaci.
 
 Při povoleném pohybu dostane ověřené inline SVG atribut data-intro, proměnnou --intro-duration a pořadí skupin podle data-order. CSS přepočítá všechny prodlevy a délky podle referenčního času varianty. Cesty využívají pathLength="1", stroke-dasharray a stroke-dashoffset. Uzly mění opacity a scale. Po dokončení animace na SVG, vypnutí pohybu nebo pagehide se odstraní dočasné atributy, proměnné a posluchače. Při vypnutém JavaScriptu a při použití záložního img platí statické zobrazení.
+
+#### Klidová animace
+
+PHP ověřuje animations.logo.idle funkcí logoIdle() a předává ji v data-preferences jako logoIdle. Povolené varianty jsou energy-scan, node-pulse, data-flow, random a none. Výchozí random vybírá při každém spuštění rovnoměrně ze tří variant a následně ze dvou zbývajících. Poslední zahájenou variantu ukládá do sessionStorage pod miricius.logoIdleLast. Při nedostupném úložišti zůstane v paměti stránky.
+
+durationMs je celé číslo od 500 do 5 000 ms, výchozí 2 000 ms. intervalMs je celá pauza od 1 000 do 120 000 ms, výchozí 12 000 ms. Chybné hodnoty se nahrazují jednotlivě. Hodnota none vypíná jen klidovou fázi.
+
+animations.js plánuje jediným setTimeout úplnou pauzu po dokončení intra, při vstupu bez intra a po každém klidovém efektu. CSS čte data-idle a --idle-duration na SVG. Energy scan používá pohyblivý clip-path na kopii skupiny kresby, Data flow animuje stroke-dashoffset na kopii cest s pathLength="1". Překryvy mají aria-hidden a pointer-events: none. Node pulse používá jas a záři původních uzlů. Základní kresba zůstává viditelná.
+
+Dokončení a zrušení CSS animací sledují přísliby finished z getAnimations(). Po ukončení se odstraní překryv, dočasné proměnné a atribut. Při vypnutí pohybu, skrytí stránky nebo pagehide se zruší i plánované přehrání. Návrat přes visibilitychange nebo pageshow z BFCache a opětovné povolení pohybu zahájí novou pauzu. Klidový efekt se spouští pouze ve viditelném dokumentu bez aktivního intra a při data-animations="enabled". Bez JavaScriptu a při záložním obrázku zůstane logo statické.
 
 layout.js obnovuje minimalizaci a details.open při inicializaci a návratu z mezipaměti historie. U skupin se ignorují neznámá ID a chybějící či neplatné hodnoty jednotlivých skupin se nahradí true. Zápis nastává při skutečné změně skupiny nebo desktopové minimalizace. Obnova, změna šířky a otevření mobilní nabídky samy o sobě zápis nevyvolají. Při nedostupném úložišti zůstává navigace ovladatelná na aktuální stránce.
 

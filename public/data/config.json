@@ -141,7 +141,9 @@
         "durationMs": 1850
       },
       "idle": {
-        "variant": "none"
+        "variant": "random",
+        "durationMs": 2000,
+        "intervalMs": 12000
       }
     }
   },

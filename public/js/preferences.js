@@ -67,5 +67,6 @@ const preferences = (() => {
         palettes: config.theme.palettes ?? {},
         languages: config.language,
         logoIntro: config.logoIntro,
+        logoIdle: config.logoIdle,
     };
 })();

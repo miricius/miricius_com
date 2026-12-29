@@ -275,7 +275,15 @@ Klidová fáze nesmí působit rušivě při čtení nebo používání portálu
 - **D – System boot (výchozí).** Nejprve se rozsvítí uzly. Poté se zleva doprava propojí vodivé cesty a celý obvod se krátce zvýrazní jemnou září. Při referenční délce 1 850 ms trvá aktivace uzlů 500 ms s odstupem 43 ms mezi písmeny. Cesty začínají po 350 ms a kreslí se 700 ms s odstupem 85 ms mezi písmeny. Záře vrcholí na 94 % průběhu.
 - **A – Circuit activation.** Zleva doprava se vykreslí cesty a postupně se rozsvítí uzly. Při referenční délce 1 600 ms trvá vykreslení cesty 700 ms. Písmena mají odstup 85 ms a cesty uvnitř písmene 60 ms. Uzly začínají po 610 ms a aktivují se 280 ms.
 
-Časování se úměrně přizpůsobí nastavené celkové délce. Průběh zůstává decentní a neruší čtení ani ovládání portálu. Varianta C – Energy scan je podkladem pro klidovou animaci v etapě 4.3.
+Časování se úměrně přizpůsobí nastavené celkové délce. Průběh zůstává decentní a neruší čtení ani ovládání portálu.
+
+Klidová fáze má tři varianty. Výchozí režim random vybírá před každým přehráním jinou variantu než minule.
+
+- **A – Energy scan.** Úzký světelný impuls se přesouvá zleva doprava po kresbě písmen, cest a uzlů.
+- **B – Node pulse.** Zleva doprava se krátce zvýrazní jednotlivé uzly. Cesty zůstávají statické.
+- **C – Data flow.** Krátké světelné segmenty postupují po geometrii vodivých cest.
+
+Všechny efekty používají akcent aktivního motivu. Logo zůstává čitelné v původní poloze a velikosti. Mezi cykly je plně statické. Při výchozím nastavení trvá zvýraznění dvě sekundy a následuje dvanáct sekund klidu.
 
 ### 11.2 Animace rozhraní
 
