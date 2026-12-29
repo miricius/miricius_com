@@ -172,12 +172,12 @@ header :focus-visible, nav :focus-visible {
     min-width: 0;
 }
 
-.header-items .theme-toggle {
+.header-items .selector-toggle {
     color: var(--color-text);
     cursor: pointer;
 }
 
-#theme-menu {
+.selector-menu {
     position: fixed;
     z-index: 4;
     width: max-content;
@@ -193,7 +193,7 @@ header :focus-visible, nav :focus-visible {
     white-space: normal;
 }
 
-#theme-menu button {
+.selector-menu button {
     display: grid;
     grid-template-columns: 18px minmax(0, 1fr) 20px;
     align-items: center;
@@ -210,27 +210,35 @@ header :focus-visible, nav :focus-visible {
     cursor: pointer;
 }
 
+#language-menu button {
+    grid-template-columns: 2ch minmax(0, 1fr) 20px;
+}
+
+.language-code {
+    color: var(--color-primary);
+}
+
 .theme-swatch {
     width: 18px;
     height: 18px;
     border-radius: 50%;
 }
 
-#theme-menu svg {
+.selector-menu svg {
     color: var(--color-primary);
     visibility: hidden;
 }
 
-#theme-menu [aria-checked="true"] {
+.selector-menu [aria-checked="true"] {
     background: var(--color-surface-active);
     border-color: var(--color-primary);
 }
 
-#theme-menu [aria-checked="true"] svg {
+.selector-menu [aria-checked="true"] svg {
     visibility: visible;
 }
 
-#theme-menu button:hover {
+.selector-menu button:hover {
     background: var(--color-surface-hover);
     color: var(--color-primary);
 }

@@ -1,9 +1,6 @@
 <header>
     <button class="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true"
-        aria-label="<?= escape($sidebarLabels['collapseSidebar']) ?>"
-        <?php foreach (['open', 'close', 'expand', 'collapse'] as $action): ?>
-        data-<?= $action ?>="<?= escape($sidebarLabels[$action . 'Sidebar']) ?>"
-        <?php endforeach; ?>>
+        aria-label="<?= escape($sidebarLabel) ?>">
         <?= icon('panel-left-close') ?>
         <?= icon('panel-left-open') ?>
         <?= icon('menu') ?>
@@ -23,52 +20,76 @@
             <img src="<?= escape($baseUrl . $site['logo']) ?>" alt="<?= escape($site['name']) ?>">
         <?php endif; ?>
     </a>
-    <button class="more" type="button" aria-expanded="false" aria-controls="header-items"
+    <button class="more" type="button" aria-expanded="false" aria-controls="header-items" data-i18n-label="header.more"
         aria-label="<?= escape(label(['labelKey' => 'header.more'], $translations)) ?>">
         <?= icon('ellipsis-vertical') ?>
     </button>
+    <?php $selectors = []; ?>
     <div class="header-items" id="header-items">
         <?php foreach ($header as $item): ?>
             <?php
             $label = escape($item['label']);
+            $key = escape($item['labelKey']);
             $symbol = icon($item['icon'] ?? null);
             if ($item['type'] === 'search') {
                 $search = $item;
                 continue;
             }
             $value = match ($item['id']) {
-                'language' => $languageName,
+                'language' => strtoupper($localization['defaultLanguage']),
                 'theme' => $themeName,
                 default => $item['visibleLabel'] ?? null,
             };
             ?>
             <?php if ($item['type'] === 'link' && $item['enabled']): ?>
-                <a href="<?= escape($item['href']) ?>" title="<?= $label ?>" aria-label="<?= $label ?>"
+                <a href="<?= escape($item['href']) ?>" data-i18n-label="<?= $key ?>" title="<?= $label ?>" aria-label="<?= $label ?>"
                     <?= ($item['newTab'] ?? false) ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
-                    <?= $symbol ?><span class="item-label"><?= $label ?></span>
+                    <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
                 </a>
-            <?php elseif ($item['id'] === 'theme' && $item['type'] === 'select' && $item['enabled'] && $themeName !== ''): ?>
-                <?php $themeLabel = $label; ?>
-                <button class="theme-toggle" type="button" aria-label="<?= $label ?>" title="<?= $label ?>" aria-haspopup="menu"
-                    aria-expanded="false" aria-controls="theme-menu">
-                    <?= $symbol ?><span class="item-label"><?= $label ?></span>
-                    <span class="item-value"><?= escape($themeName) ?></span>
+            <?php elseif ($item['type'] === 'select' && $item['enabled'] && $value !== ''
+                && in_array($item['id'], ['language', 'theme'], true)): ?>
+                <?php
+                $id = $item['id'];
+                $selectors[$id] = $item;
+                ?>
+                <button class="selector-toggle <?= $id ?>-toggle" type="button" data-i18n-label="<?= $key ?>"
+                    aria-label="<?= $label ?>" title="<?= $label ?>" aria-haspopup="menu"
+                    aria-expanded="false" aria-controls="<?= $id ?>-menu">
+                    <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
+                    <span class="item-value"><?= escape($value) ?></span>
                 </button>
             <?php elseif ($item['type'] === 'select'): ?>
-                <label title="<?= $label ?>">
-                    <?= $symbol ?><span class="item-label"><?= $label ?></span>
-                    <select disabled aria-label="<?= $label ?>"><option><?= escape($value ?: $item['label']) ?></option></select>
+                <label data-i18n-label="<?= $key ?>" title="<?= $label ?>">
+                    <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
+                    <select disabled data-i18n-label="<?= $key ?>" aria-label="<?= $label ?>"><option><?= escape($value ?: $item['label']) ?></option></select>
                 </label>
             <?php else: ?>
-                <button type="button" disabled title="<?= $label ?>" aria-label="<?= $label ?>">
-                    <?= $symbol ?><span class="item-label"><?= $label ?></span>
+                <button type="button" disabled data-i18n-label="<?= $key ?>" title="<?= $label ?>" aria-label="<?= $label ?>">
+                    <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
                     <?php if ($value !== null): ?><span class="item-value"><?= escape($value) ?></span><?php endif; ?>
                 </button>
             <?php endif; ?>
         <?php endforeach; ?>
     </div>
-    <?php if (isset($themeLabel)): ?>
-        <div id="theme-menu" role="menu" aria-label="<?= $themeLabel ?>" hidden>
+    <?php if (isset($selectors['language'])): ?>
+        <div id="language-menu" class="selector-menu" role="menu" hidden
+            data-i18n-label="<?= escape($selectors['language']['labelKey']) ?>"
+            aria-label="<?= escape($selectors['language']['label']) ?>">
+            <?php foreach ($languages as $language): ?>
+                <button type="button" role="menuitemradio" tabindex="-1" data-language="<?= escape($language['id']) ?>"
+                    <?= isset($dictionaries[$language['id']]) ? '' : 'disabled' ?>
+                    aria-checked="<?= $language['id'] === $localization['defaultLanguage'] ? 'true' : 'false' ?>">
+                    <span class="language-code"><?= strtoupper($language['id']) ?></span>
+                    <span lang="<?= escape($language['id']) ?>"><?= escape($language['name']) ?></span>
+                    <?= icon('check') ?>
+                </button>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+    <?php if (isset($selectors['theme'])): ?>
+        <div id="theme-menu" class="selector-menu" role="menu" hidden
+            data-i18n-label="<?= escape($selectors['theme']['labelKey']) ?>"
+            aria-label="<?= escape($selectors['theme']['label']) ?>">
             <?php foreach ($themeOptions['palettes'] as $id => $theme): ?>
                 <button type="button" role="menuitemradio" tabindex="-1" data-theme="<?= escape($id) ?>"
                     aria-checked="<?= $id === $themeOptions['default'] ? 'true' : 'false' ?>">
@@ -80,11 +101,13 @@
         </div>
     <?php endif; ?>
     <?php if (isset($search)): ?>
-        <button class="compact-search" type="button" disabled aria-label="<?= escape($search['label']) ?>"
+        <?php $searchKey = escape($search['labelKey']); ?>
+        <button class="compact-search" data-i18n-label="<?= $searchKey ?>" type="button" disabled aria-label="<?= escape($search['label']) ?>"
             title="<?= escape($search['label']) ?>"><?= icon($search['icon'] ?? null) ?></button>
-        <label class="search" title="<?= escape($search['label']) ?>">
+        <label class="search" data-i18n-label="<?= $searchKey ?>" title="<?= escape($search['label']) ?>">
             <?= icon($search['icon'] ?? null) ?>
-            <input type="search" disabled aria-label="<?= escape($search['label']) ?>"
+            <input type="search" disabled data-i18n-label="<?= $searchKey ?>" data-i18n-placeholder="header.searchPlaceholder"
+                aria-label="<?= escape($search['label']) ?>"
                 placeholder="<?= escape(label(['labelKey' => 'header.searchPlaceholder'], $translations)) ?>">
         </label>
     <?php endif; ?>

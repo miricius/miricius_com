@@ -24,6 +24,29 @@ function readJson(mixed $path): array
     return $data;
 }
 
+function languageDictionary(string $file): array
+{
+    try {
+        $data = readJson($file);
+    } catch (RuntimeException | JsonException $error) {
+        error_log("Unavailable dictionary: $file");
+        return [];
+    }
+
+    $dictionary = [];
+    foreach ($data as $group => $entries) {
+        if (!is_array($entries)) {
+            continue;
+        }
+        foreach ($entries as $key => $value) {
+            if (is_string($value) && trim($value) !== '') {
+                $dictionary[$group][$key] = $value;
+            }
+        }
+    }
+    return $dictionary;
+}
+
 function items(mixed $list): array
 {
     validate(is_array($list) && array_is_list($list) && $list !== []);
@@ -57,7 +80,8 @@ function navigationItems(array $list, array $translations, array $routes, array 
     foreach ($list as &$item) {
         $id = $item['id'];
         validate(!isset($labels[$id]));
-        $labels[$id] = $item['label'] = label($item, $translations);
+        $item['label'] = label($item, $translations);
+        $labels[$id] = $item['labelKey'];
         if (isset($routes[$id])) {
             $expected = $id === 'home' ? 'index.php' : "index.php?page=$id";
             validate(($item['href'] ?? null) === $expected && !isset($item['children']));

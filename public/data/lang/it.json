@@ -38,6 +38,7 @@
     "unavailable": "Il codice QR per il pagamento non è ancora disponibile."
   },
   "ui": {
+    "pageNotFound": "404 – Pagina non trovata",
     "contentPending": "Contenuto in preparazione",
     "expandSidebar": "Espandi menu",
     "collapseSidebar": "Comprimi menu",

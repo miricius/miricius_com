@@ -38,6 +38,7 @@
     "unavailable": "QR kod za plaćanje još nije dostupan."
   },
   "ui": {
+    "pageNotFound": "404 – Stranica nije pronađena",
     "contentPending": "Sadržaj je u pripremi",
     "expandSidebar": "Proširi izbornik",
     "collapseSidebar": "Sažmi izbornik",

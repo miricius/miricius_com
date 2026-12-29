@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= escape($title) ?> | <?= escape($site['name']) ?></title>
+    <title data-i18n-title="<?= escape($titleKey) ?>" data-site-name="<?= escape($site['name']) ?>"><?= escape($title) ?> | <?= escape($site['name']) ?></title>
     <link rel="icon" href="<?= escape($baseUrl . $site['favicon']) ?>">
     <?php foreach ([400, 700] as $weight): ?>
     <link rel="preload" href="<?= escape($baseUrl) ?>fonts/ubuntu-mono-latin-<?= $weight ?>-normal.woff2"
@@ -19,7 +19,9 @@
     <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
     <?php endforeach; ?>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/preferences.js') ?>"></script>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/selectors.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/themes.js') ?>"></script>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/localization.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
     <style>
         :root {

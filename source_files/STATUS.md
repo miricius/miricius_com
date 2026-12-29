@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Etapa 3.2 je implementována a čeká na ruční kontrolu a schválení uživatelem. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Etapy 3.3 a 3.3.1 jsou implementované a čekají na závěrečnou kontrolu a schválení uživatelem. Uživatel při ruční kontrole potvrdil funkčnost a vzhled nabídky jazyků i krátké probliknutí slovenštiny při obnovení nebo přechodu mezi stránkami. Etapa 3.3.1 řeší tento problém synchronní aplikací slovníků před měřením rozložení. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -27,7 +27,7 @@ PHP načítá konfiguraci, navigaci, slovenštinu a výchozí motiv. Deset povol
 
 ### 2.1 Dokumentace a datové podklady
 
-README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga, samostatná favicon a WebP. V public/fonts/ je šest lokálních souborů WOFF2 a dvě licence. V public/img/icons/ je 26 ikon Lucide 0.468.0, licenční text je v public/img/LUCIDE-LICENSE.txt.
+README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga, samostatná favicon a WebP. V public/fonts/ je šest lokálních souborů WOFF2 a dvě licence. V public/img/icons/ je 27 ikon Lucide 0.468.0, licenční text je v public/img/LUCIDE-LICENSE.txt.
 
 ### 2.2 Vývojové prostředí
 
@@ -35,7 +35,7 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 
 ### 2.3 Stav funkčních částí
 
-Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Volič motivů je aktivní. Ostatní dosud neaktivní prvky zůstávají vypnuté. Společný systém preferences.js ukládá desktopovou minimalizaci navigace a individuální stav skupin. Validace jazyka a animací je připravena pro další etapy. Navigace používá Glass Circuit a favicon variantu D. Přepínání jazyků, ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
+Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Voliče motivů a jazyků jsou aktivní. Ostatní dosud neaktivní prvky zůstávají vypnuté. Společný systém preferences.js ukládá desktopovou minimalizaci navigace a individuální stav skupin. Volba jazyka a motivu se ukládá samostatně. Navigace používá Glass Circuit a favicon variantu D. Ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
 ## 3. Schválená rozhodnutí
 
@@ -92,8 +92,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 2.6.2 | Zkosený hover a ukládání stavu skupin. | Schváleno v rámci etapy 2. |
 | 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Rozpracováno. |
 | 3.1 | Centralizovaná správa uživatelských preferencí. | Schváleno, commit 4dfa1b6. |
-| 3.2 | Přepínání barevných motivů. | Implementováno, čeká na ruční kontrolu a schválení. |
-| 3.3 | Přepínání jazyků a lokalizace. | Plánováno. |
+| 3.2 | Přepínání barevných motivů. | Schváleno, commit bf87ee6. |
+| 3.3 | Přepínání jazyků a lokalizace. | Implementováno, čeká na ruční kontrolu a schválení. |
+| 3.3.1 | Stabilizace lokalizace. | Implementováno, čeká na závěrečnou kontrolu a schválení. |
 | 3.4 | Stabilizace prvotního vykreslení. | Plánováno. |
 | 3.5 | Integrační kontrola a uzavření etapy 3. | Plánováno. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
@@ -133,7 +134,11 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Implementovat a ověřit etapu 3.1.
 - [x] Zkontrolovat a schválit etapu 3.1.
 - [x] Etapa 3.2 – přepínání barevných motivů.
-- [ ] Ručně zkontrolovat a schválit etapu 3.2.
+- [x] Ručně zkontrolovat a schválit etapu 3.2.
+- [x] Implementovat a ověřit etapu 3.3.
+- [x] Ručně zkontrolovat etapu 3.3 a zaznamenat probliknutí slovenštiny.
+- [x] Implementovat a ověřit etapu 3.3.1.
+- [ ] Závěrečná kontrola a schválení etap 3.3 a 3.3.1.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -178,6 +183,13 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Kontrola 2.6.1 | Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez vodorovného přesahu. Ověřeno oddělené posouvání, poslední položka, tooltipy, hover, fokus, emulovaný dotyk a uložená minimalizace. Při běžném i pomalém načítání bez cache se měřené texty během načítání neposouvaly. Bez chyb konzole. Otevřena ruční kontrola, další prohlížeče a fyzické mobilní zařízení. |
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 3.3.1 | Šest slovníků má celkem 9 899 B. HTTP odpověď index.php vzrostla z 39 515 na 50 401 B. Při místní kompresi gzip vzrostla z 6 537 na 8 328 B. PHP 8.3.38, JavaScript a devět JSON prošly kontrolou. |
+| 29. 12. 2026 | První vykreslení | Chrome headless, vypnutá cache, latence 180 ms. Ve 24 záznamech pro šest jazyků při otevření, obnovení, přechodu a návratu historií první snímek nové stránky odpovídal zvolenému jazyku, motivu a rozložení. Bez mezisnímku ve slovenštině, posunu lišty, změny výšky navigace nebo požadavku na jazykový soubor. |
+| 29. 12. 2026 | Regrese 3.3.1 | Prošlo 30 kombinací jazyků a motivů, devět šířek od 320 do 1920 px, oba režimy lišty, minimalizace, skupiny, popisky a nezávislé preference. Na izolované kopii ověřeny chybějící a poškozené soubory, neplatné hodnoty, nedostupné úložiště, chyba zápisu a vypnutý JavaScript. Bez chyb konzole. Otevřená zůstává kontrola v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 3.3 | Syntaxe PHP 8.3.38 a JavaScriptu v pořádku. Devět platných JSON, šest slovníků UTF-8 se 42 shodnými neprázdnými textovými klíči včetně ui.pageNotFound. HTTP v kořeni a pod /portal/ na izolované kopii ověřilo všech šest souborů. PHP 8.6.1 skončilo při spuštění s kódem 0xC0E90002. |
+| 29. 12. 2026 | Chrome headless | Ověřeno šest jazyků na deseti trasách a 404, 30 kombinací s motivy, názvy, titulky, atributy, tooltipy, placeholdery, stav skupin, mobilní navigace a nezávislé preference. Bez chyb konzole. Prošly šířky 320, 375, 480, 768, 769, 1024, 1280, 1440 a 1920 px, výška 210 px a základní písmo 200 %. |
+| 29. 12. 2026 | Lokalizace | Ověřeny rychlé volby, opakování po chybě, poškozený JSON, chybějící a neplatné hodnoty, blokovaný soubor, neplatné ID, výpadek úložiště i zápisu, obnova, historie, klávesnice a simulovaný dotyk. |
+| 29. 12. 2026 | Prvotní vykreslení | Při vypnuté cache a simulované latenci 180 ms se v jednom běhu EN, ES, IT a HR aplikovaly po prvním viditelném vykreslení. CS se aplikovala před ním. Lišta zůstala vysoká 72 px. Problém se následně řešil v etapě 3.3.1. Pro etapu 3.5 zůstává kontrola dalších prohlížečů a fyzického zařízení. |
 | 29. 12. 2026 | Etapa 3.2 | PHP 8.3.38, JavaScript a devět JSON prošly kontrolou. HTTP v kořeni a pod /portal/ na izolované kopii ověřilo prostředky. Neplatná paleta byla vyřazena. Chybějící nebo poškozený soubor a neplatný výchozí motiv aktivovaly CSS zálohu. PHP 8.6.1 selhalo při spuštění s kódem 0xC0E90002. |
 | 29. 12. 2026 | Chrome headless | Ověřeno pět motivů, deset rolí, logo, barva obvodů, cesta favicony, vzorky, označení a názvy. Bez chyb konzole. Ověřeny klávesnice, simulovaný dotyk, hover, fokus, zavírání, změna šířky, mobilní navigace, minimalizace a stav skupiny. Prošly šířky 320, 375, 480, 768, 769, 1024, 1280, 1440 a 1920 px, výška 210 px a základní písmo 200 %. |
 | 29. 12. 2026 | Obnova motivu | Ověřeno obnovení stránky, přechod a historie, neplatné ID, blokované úložiště a chyba zápisu. První requestAnimationFrame při vypnuté cache a zpomalené síti zachytil správnou primární barvu všech pěti motivů. Pro etapu 3.4 zůstává otevřeno vizuální ověření prvního vykreslení v dalších prohlížečích a společná stabilizace s jazykem a rozložením. |
@@ -204,6 +216,8 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Závěrečné schválení etapy 2 | Uživatel schválil etapu 2 jako celek včetně úprav 2.6.2. Následující plánovanou etapou je etapa 3. |
 | 29. 12. 2026 | Etapa 3.1 | Ověřen commit etapy 2 (6ea7ccb). Uživatel schválil body 3-A až 3-G. Správa preferencí implementována a otestována, čeká na schválení. |
 | 29. 12. 2026 | Etapa 3.2 | Uživatel schválil etapu 3.1 a variantu A – Kompaktní. Ověřen commit 4dfa1b6. Implementováno přepínání motivů v obou režimech lišty. Čeká na ruční kontrolu a schválení. |
+| 29. 12. 2026 | Etapa 3.3 | Uživatel schválil etapu 3.2 a kompaktní podobu jazykové nabídky. Ověřen commit bf87ee6. Lokalizace implementována, čeká na ruční kontrolu a schválení. |
+| 29. 12. 2026 | Etapa 3.3.1 | Po ruční kontrole etapy 3.3 byla opravena opožděná aplikace překladu. Obě etapy čekají na společné schválení a commit. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 

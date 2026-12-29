@@ -26,6 +26,16 @@ groups.forEach(group => {
     });
 });
 
+function updateSidebarLabel() {
+    const key = mobile.matches
+        ? (portal.classList.contains('drawer-open') ? 'ui.closeSidebar' : 'ui.openSidebar')
+        : (portal.classList.contains('collapsed') ? 'ui.expandSidebar' : 'ui.collapseSidebar');
+    const name = localization.translate(key);
+    toggle.setAttribute('aria-label', name);
+    toggle.title = name;
+    tooltip.hidden = true;
+}
+
 function updateLayout(open = false) {
     const drawerOpen = mobile.matches && open;
     const expanded = mobile.matches ? drawerOpen : !portal.classList.contains('collapsed');
@@ -34,13 +44,7 @@ function updateLayout(open = false) {
     document.body.classList.toggle('mobile', mobile.matches);
     portal.classList.toggle('drawer-open', drawerOpen);
     toggle.setAttribute('aria-expanded', String(expanded));
-    const name = mobile.matches
-        ? (drawerOpen ? toggle.dataset.close : toggle.dataset.open)
-        : (expanded ? toggle.dataset.collapse : toggle.dataset.expand);
-
-    toggle.setAttribute('aria-label', name);
-    toggle.title = name;
-    tooltip.hidden = true;
+    updateSidebarLabel();
     updateHeader();
     if (focusedInSidebar && !expanded) showTooltip(document.activeElement);
 
@@ -123,7 +127,7 @@ function updateHeader() {
         const measure = header.cloneNode(true);
         measure.classList.remove('compact');
         measure.inert = true;
-        measure.querySelector('#theme-menu')?.remove();
+        measure.querySelectorAll('.selector-menu').forEach(menu => menu.remove());
         measure.querySelectorAll('button, input, select').forEach(control => {
             control.disabled = true;
         });
@@ -141,7 +145,7 @@ function updateHeader() {
     const changed = compact !== header.classList.contains('compact');
     header.classList.toggle('compact', compact);
     if (changed || portal.classList.contains('drawer-open')) {
-        themeMenu.close(!portal.classList.contains('drawer-open'));
+        closeSelectors(!portal.classList.contains('drawer-open'));
         closeMore();
     }
     if (changed && compact && inside) more.focus();
@@ -209,6 +213,6 @@ restoreLayout();
 new ResizeObserver(updateHeader).observe(header);
 document.fonts.addEventListener('loadingdone', updateHeader);
 window.addEventListener('resize', () => {
-    themeMenu.close(true);
+    closeSelectors(true);
     updateHeader();
 });

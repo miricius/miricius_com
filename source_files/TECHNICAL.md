@@ -102,7 +102,9 @@ web/
     │   └── jetbrains-mono-LICENSE.txt
     ├── js/
     │   ├── preferences.js
+    │   ├── selectors.js
     │   ├── themes.js
+    │   ├── localization.js
     │   └── layout.js
     ├── data/
     │   ├── config.json
@@ -183,6 +185,18 @@ Technické zásady:
 - Nástroj pro kontrolu překladů nebo ruční kontrola má porovnat sadu klíčů a typy hodnot se slovenským souborem.
 - Překlad autorského obsahu řešit samostatně; společná lokalizace nemá automaticky měnit význam nebo text nezávislých projektů.
 
+### Lokalizace v etapách 3.3 a 3.3.1
+
+PHP načítá všechny slovníky podle localization.languages v config.json. Ověří dvoupísmenná ID, názvy a cesty v data/lang/. Funkce languageDictionary() zachová neprázdné textové hodnoty v jednotlivých skupinách. V data-preferences předá povolená ID a slovníky jako JSON s escapováním pro HTML atribut. Server vykreslí slovenskou verzi. Nabídku sestaví v pořadí konfigurace. Kódy vznikají převodem ID na velká písmena. Názvy jazyků mají vlastní atribut lang.
+
+Šablony používají data-i18n pro text, data-i18n-label pro existující title a aria-label, data-i18n-placeholder pro vyhledávání a data-i18n-title pro titulek dokumentu. Nadpis a titulek sdílejí klíč navigace nebo ui.pageNotFound. Značka se připojí z data-site-name. layout.js získává aktuální popisek tlačítka navigace přes localization.translate(key). Tooltip přebírá aria-label položky.
+
+Skripty s defer a blocking="render" se spouštějí v pořadí preferences.js, selectors.js, themes.js, localization.js a layout.js. Po aplikaci motivu localization.js synchronně načte uložené ID přes preferences.get('language') a použije slovník z dokumentu. layout.js poté obnoví stav navigace a skupin a změří již přeloženou lištu. Při návratu z mezipaměti historie proběhne obnova ve stejném pořadí. Přepnutí jazyka nevyžaduje další HTTP požadavek.
+
+Chybějící, prázdnou nebo neplatnou hodnotu nahradí slovenský text a při jeho absenci samotný klíč. Pokud je soubor nedostupný, poškozený nebo bez platných textů, jeho položka je zakázaná a ID se vyřadí z povolených voleb. Po opravě souboru se slovník načte při dalším požadavku na stránku. Při neplatném uloženém ID zůstane výchozí slovenština.
+
+Úspěšná změna aktualizuje texty přes textContent, atributy, html.lang, titulek, aktivní položku a měření lišty. Jen úspěšnou ruční změnu ukládá preferences.set('language', id). Při nedostupném úložišti platí volba na aktuální stránce. selectors.js sdílí ovládání obou nabídek a zajišťuje otevření pouze jedné z nich.
+
 ## 6. Barevné motivy a CSS
 
 Barevné role, ID a pořadí motivů jsou definovány v DESIGN.md. Výchozí je Ice Blue (`ice-blue`). Provozní hodnoty načítat z `data/themes.json`.
@@ -222,7 +236,7 @@ Lokální SVG pocházejí z [Lucide 0.468.0](https://github.com/lucide-icons/luc
 
 Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na languages. Přijímá jen řetězce ze seznamu povolených ikon. Před vložením ověřuje SHA-256 souboru, výsledek uchovává po dobu požadavku. Pro neznámou, chybějící nebo změněnou ikonu vrací prázdný řetězec. Při aktualizaci sady je nutné znovu ověřit zdroj, licenci a otisky. Inline SVG jsou dekorativní, název poskytuje ovládací prvek. Tah currentColor přebírá barvu z CSS.
 
-Šablona načítá preferences.js, themes.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
+Šablona načítá preferences.js, selectors.js, themes.js, localization.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
 Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary. Při prvním otevření bez preference jsou všechny rozbalené.
 
@@ -386,7 +400,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 
 - **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2, struktura stylů a dynamické obarvení hlavního loga pomocí inline SVG a currentColor podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
-- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Lokalizace a společná stabilizace prvního vykreslení jsou plánovány v etapách 3.3 a 3.4.
+- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Etapa 3.3 zavádí lokalizaci společného rozhraní. Etapa 3.3.1 přesouvá načítání slovníků do PHP a aplikuje jazyk před měřením rozložení. Společná stabilizace prvního vykreslení je plánována pro etapu 3.4.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí

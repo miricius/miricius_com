@@ -35,10 +35,19 @@ try {
 
     $localization = $config['localization'] ?? null;
     validate(is_array($localization) && ($localization['defaultLanguage'] ?? null) === 'sk');
-    $languages = array_column(items($localization['languages'] ?? null), 'file', 'id');
-    $languageName = array_column($localization['languages'], 'name', 'id')['sk'] ?? 'SK';
-    validate(is_string($languageName));
-    $translations = readJson($languages['sk'] ?? null);
+    $languages = items($localization['languages'] ?? null);
+    $dictionaries = [];
+    foreach ($languages as $language) {
+        validate(preg_match('/^[a-z]{2}$/D', $language['id']) === 1);
+        validate(is_string($language['name'] ?? null) && trim($language['name']) !== '');
+        $file = $language['file'] ?? null;
+        validate(is_string($file) && preg_match('~^data/lang/[a-z0-9-]+\.json$~D', $file));
+        $dictionary = languageDictionary($file);
+        if ($dictionary !== []) {
+            $dictionaries[$language['id']] = $dictionary;
+        }
+    }
+    $translations = $dictionaries['sk'] ?? [];
     $header = headerItems(items($config['header']['items'] ?? null), $translations);
     $navigation = readJson($config['data']['navigation'] ?? null);
     $labels = [];
@@ -52,15 +61,16 @@ try {
     $preferenceConfig = json_encode([
         'keys' => $preferences['storageKeys'] ?? [],
         'theme' => $themeOptions,
-        'language' => ['ids' => array_keys($languages), 'default' => $localization['defaultLanguage']],
+        'language' => [
+            'ids' => array_keys($dictionaries),
+            'default' => $localization['defaultLanguage'],
+            'dictionaries' => $dictionaries,
+        ],
         'sidebarCollapsed' => ($preferences['sidebarCollapsedByDefault'] ?? false) === true,
         'animationsEnabled' => ($preferences['animationsEnabledByDefault'] ?? true) === true,
-    ], JSON_THROW_ON_ERROR);
+    ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     $layout = layoutDimensions($config['layout'] ?? null);
-    $sidebarLabels = [];
-    foreach (['openSidebar', 'closeSidebar', 'expandSidebar', 'collapseSidebar'] as $key) {
-        $sidebarLabels[$key] = label(['labelKey' => "ui.$key"], $translations);
-    }
+    $sidebarLabel = label(['labelKey' => 'ui.collapseSidebar'], $translations);
 } catch (RuntimeException | JsonException $error) {
     error_log($error->getMessage());
     http_response_code(500);
@@ -69,11 +79,12 @@ try {
 }
 
 if ($active === null) {
-    $title = '404 – Stránka sa nenašla';
+    $titleKey = 'ui.pageNotFound';
     $pageOptions = ['file' => '404.php'];
 } else {
-    $title = $labels[$active];
+    $titleKey = $labels[$active];
     $pageOptions = $routes[$active];
 }
+$title = label(['labelKey' => $titleKey], $translations);
 $content = $root . '/pages/' . $pageOptions['file'];
 require $root . '/includes/layout.php';

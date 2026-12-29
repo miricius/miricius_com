@@ -5,18 +5,19 @@ function renderMenu(array $menu, string $baseUrl, ?string $active, int $iconSize
     foreach ($menu as $item) {
         echo '<li>';
         $label = escape($item['label']);
+        $key = escape($item['labelKey']);
         $symbol = icon($item['icon'] ?? null, $iconSize);
-        $content = $symbol . '<span class="full-label">' . $label . '</span>';
+        $content = $symbol . '<span class="full-label" data-i18n="' . $key . '">' . $label . '</span>';
         if (isset($item['children'])) {
             $selected = in_array($active, array_column($item['children'], 'id'), true);
             echo '<details open data-group-id="', escape($item['id']), '"', $selected ? ' class="active-group"' : '', '>';
-            echo '<summary aria-label="', $label, '">', $content;
+            echo '<summary data-i18n-label="', $key, '" aria-label="', $label, '">', $content;
             echo '<span class="indicator">', icon('chevron-down', 16), '</span></summary>';
             renderMenu($item['children'], $baseUrl, $active, $iconSize);
             echo '</details>';
         } else {
             $current = $item['id'] === $active ? ' aria-current="page"' : '';
-            echo '<a href="', escape($baseUrl . $item['href']), '" aria-label="', $label, '"', $current, '>';
+            echo '<a href="', escape($baseUrl . $item['href']), '" data-i18n-label="', $key, '" aria-label="', $label, '"', $current, '>';
             echo $content, '</a>';
         }
         echo '</li>';

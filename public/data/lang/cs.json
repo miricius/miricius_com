@@ -38,6 +38,7 @@
     "unavailable": "Platební QR kód zatím není dostupný."
   },
   "ui": {
+    "pageNotFound": "404 – Stránka nebyla nalezena",
     "contentPending": "Obsah se připravuje",
     "expandSidebar": "Rozbalit menu",
     "collapseSidebar": "Minimalizovat menu",
