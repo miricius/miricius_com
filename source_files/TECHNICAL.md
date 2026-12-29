@@ -238,6 +238,8 @@ Funkce icon() v includes/icons.php mapuje heart na heart-handshake a globe na la
 
 Šablona načítá preferences.js, selectors.js, themes.js, localization.js a layout.js v hlavičce dokumentu s defer a blocking="render". V prohlížečích podporujících tento atribut se první vykreslení odloží do sestavení DOM a inicializace rozložení. Vnější Grid má jediný sloupec minmax(0, 1fr), aby jeho šířku neurčoval obsah lišty. Náhradní písmo rozhraní používá size-adjust pro přiblížení šířky znaků Ubuntu Mono.
 
+Při vypnutém JavaScriptu použije includes/layout.php záložní pravidla v noscript. V horní liště zůstanou logo a odkazy. Do šířky mobileBreakpointPx se navigace a hlavní obsah řadí pod sebe a dokument se posouvá svisle. Při zapnutém JavaScriptu se tato pravidla neuplatní.
+
 Horní lišta používá jednu skupinu header.items. Vyhledávání má podle režimu podobu zakázaného pole nebo tlačítka. layout.js při změně rozměrů a načtení písem měří skrytou inertní kopii plné lišty s šířkou max-content. Při přesahu nebo splnění data-mobile-query se skupina zobrazí jako nabídka varianty B. Další breakpoint není potřeba. Tlačítko spravuje aria-expanded, při otevření se fokus přesune na první odkaz. Escape, kliknutí mimo, opuštění fokusem, aktivace odkazu a otevření mobilní navigace nabídku zavřou. Navigační skupiny používají details a summary. Při prvním otevření bez preference jsou všechny rozbalené.
 
 Hlavní logo v includes/header.php se vkládá jako inline SVG z pevné cesty public/img/logo.svg. PHP před vložením ověří SHA-256 po sjednocení konců řádků. Při změně kresby je potřeba zkontrolovat SVG a aktualizovat otisk. Při neshodě nebo jiném konfigurovaném souboru se použije původní img s alternativním textem.
@@ -400,7 +402,7 @@ Git workflow a schvalování commitů a pushů se řídí AGENTS.md. Stav implem
 
 - **Bod 3 (část) – Designový systém:** konvence CSS proměnných, Glass Circuit, lokální WOFF2, struktura stylů a dynamické obarvení hlavního loga pomocí inline SVG a currentColor podle kapitoly 6.
 - **Bod 4 – Ikony:** používat lokálně uložené SVG soubory podle kapitoly 6. Schválena sada Lucide, lokální soubory v public/img/icons/ a vykreslování inline SVG pomocí PHP podle kapitoly 6.
-- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Etapa 3.3 zavádí lokalizaci společného rozhraní. Etapa 3.3.1 přesouvá načítání slovníků do PHP a aplikuje jazyk před měřením rozložení. Společná stabilizace prvního vykreslení je plánována pro etapu 3.4.
+- **Etapa 3 (3-A až 3-G):** schváleno společné localStorage, přepínání motivů a jazyků bez obnovení stránky, nabídky podle DESIGN.md a respektování uloženého jazyka a motivu při prvním vykreslení. Etapa 3.1 zavádí správu hodnot. Etapa 3.2 zavádí přepínání a počáteční aplikaci motivu. Etapa 3.3 zavádí lokalizaci společného rozhraní. Etapa 3.3.1 přesouvá načítání slovníků do PHP a aplikuje jazyk před měřením rozložení. Etapa 3.4 ověřuje prvotní vykreslení a doplňuje záložní rozložení pro vypnutý JavaScript.
 - **Bod 5 – Preference:** ukládat preference návštěvníka prostřednictvím `localStorage` podle kapitoly 7. Datovou strukturu a chování oblíbených položek upřesnit při implementaci této funkce.
 
 ### 14.2 Otevřená rozhodnutí

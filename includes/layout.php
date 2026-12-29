@@ -37,6 +37,31 @@
             <?php endforeach; ?>
         }
     </style>
+    <noscript>
+        <style>
+            .sidebar-toggle, .header-items > :not(a), .search {
+                display: none;
+            }
+
+            @media (max-width: <?= $layout['mobileBreakpointPx'] ?>px) {
+                body {
+                    height: auto;
+                    overflow: auto;
+                    grid-template-rows: var(--header-height) auto;
+                }
+
+                .portal {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-rows: auto auto;
+                }
+
+                nav {
+                    max-height: none;
+                    margin-inline-end: var(--sidebar-outer-spacing);
+                }
+            }
+        </style>
+    </noscript>
 </head>
 <body data-preferences="<?= escape($preferenceConfig) ?>"
     data-mobile-query="(max-width: <?= $layout['mobileBreakpointPx'] ?>px)">

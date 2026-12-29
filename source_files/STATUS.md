@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Etapy 3.3 a 3.3.1 jsou implementované a čekají na závěrečnou kontrolu a schválení uživatelem. Uživatel při ruční kontrole potvrdil funkčnost a vzhled nabídky jazyků i krátké probliknutí slovenštiny při obnovení nebo přechodu mezi stránkami. Etapa 3.3.1 řeší tento problém synchronní aplikací slovníků před měřením rozložení. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Audit etapy 3.4 a oprava rozložení bez JavaScriptu jsou dokončené. Etapa čeká na závěrečnou kontrolu a rozhodnutí uživatele o omezeních BFCache a prohlížečů bez podpory blocking="render". Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -93,9 +93,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 3 | Načítání konfigurace, lokalizace, motivy a ukládání preferencí. | Rozpracováno. |
 | 3.1 | Centralizovaná správa uživatelských preferencí. | Schváleno, commit 4dfa1b6. |
 | 3.2 | Přepínání barevných motivů. | Schváleno, commit bf87ee6. |
-| 3.3 | Přepínání jazyků a lokalizace. | Implementováno, čeká na ruční kontrolu a schválení. |
-| 3.3.1 | Stabilizace lokalizace. | Implementováno, čeká na závěrečnou kontrolu a schválení. |
-| 3.4 | Stabilizace prvotního vykreslení. | Plánováno. |
+| 3.3 | Přepínání jazyků a lokalizace. | Schváleno, commit 00cabbd. |
+| 3.3.1 | Stabilizace lokalizace. | Schváleno, commit 00cabbd. |
+| 3.4 | Stabilizace prvotního vykreslení. | Audit a oprava dokončeny, čeká na schválení a rozhodnutí o omezeních. |
 | 3.5 | Integrační kontrola a uzavření etapy 3. | Plánováno. |
 | 4 | Interaktivní prvky horní lišty, animace a dostupné funkce; neaktivní nebo neschválené funkce nepředstírat. | Plánováno. |
 | 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
@@ -138,7 +138,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Implementovat a ověřit etapu 3.3.
 - [x] Ručně zkontrolovat etapu 3.3 a zaznamenat probliknutí slovenštiny.
 - [x] Implementovat a ověřit etapu 3.3.1.
-- [ ] Závěrečná kontrola a schválení etap 3.3 a 3.3.1.
+- [x] Závěrečná kontrola a schválení etap 3.3 a 3.3.1.
+- [x] Audit prvního vykreslení a oprava rozložení bez JavaScriptu.
+- [ ] Závěrečná kontrola a rozhodnutí o omezeních etapy 3.4.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
@@ -183,6 +185,11 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Kontrola 2.6.1 | Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez vodorovného přesahu. Ověřeno oddělené posouvání, poslední položka, tooltipy, hover, fokus, emulovaný dotyk a uložená minimalizace. Při běžném i pomalém načítání bez cache se měřené texty během načítání neposouvaly. Bez chyb konzole. Otevřena ruční kontrola, další prohlížeče a fyzické mobilní zařízení. |
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
+| 29. 12. 2026 | Etapa 3.4 | Chrome headless, 30 kombinací motivů a jazyků, devět šířek 320 až 1920 px, výška 210 px, základní písmo 200 %. Ověřeno deset rolí, lokalizace, ikony, logo, navigace, skupiny, obě lišty, 404, obnovení, historie i restart. První snímky odpovídaly uloženému stavu při běžném načtení. Pro IT a Amber Terminal přechod mezi 1 139 a 1 140 px. Edge headless ověřil desktop, mobil, obnovení a BFCache. |
+| 29. 12. 2026 | Výkon | Chrome, 1 440 × 800 px, CS, Amber Terminal, stránka O mně. FCP při lokálním připojení s povolenou cache 104–208 ms a bez cache 120–208 ms, po třech bězích. Při vypnuté cache a latenci 180 ms, 150 000 B/s oběma směry 1 488–1 524 ms ve třech bězích. Při 220 ms a 40 000 B/s oběma směry 4 792–4 840 ms ve dvou bězích. Ve všech 11 bězích CLS 0, bez změny měřených rozměrů. Resource Timing včetně dokumentu 13 požadavků a 204 645 B. |
+| 29. 12. 2026 | Inicializace a písma | V prvním běhu při 180 ms skončily skripty preferences, selectors, themes, localization a layout po 1 057, 1 179, 1 180, 1 289 a 1 446 ms. FCP 1 492 ms, dokončení načítání písem 1 871 ms. Ubuntu Mono, občas Courier New pro české ě v nadpisu. Bez viditelné výměny písma. Při blokování WOFF2 fungoval Courier New. |
+| 29. 12. 2026 | Omezení | Po změně preferencí na jiné stránce Chrome při obnově z BFCache zachytil starý snímek asi 7 ms před resume. Obnova při resume jej neodstranila. Na izolované kopii bez blocking="render" se zobrazila výchozí verze před inicializací, CLS 0,109. Pro etapu 3.5 zůstává ověření cílových prohlížečů a rozhodnutí o strategii. Firefox nebyl dostupný. Fyzický telefon a skutečný zoom 200 % nebyly ověřeny. |
+| 29. 12. 2026 | Záložní režim | Bez JavaScriptu při 320 px přesah na 966 px a hlavní obsah 48 px. Doplněna pravidla noscript v includes/layout.php. Po opravě při 320 px obsah 305 px bez přesahu. Znovu ověřeny šířky 320, 375, 768, 769 a 1 440 px a všech 30 kombinací se skripty. Ověřeny neplatné preference, blokované úložiště, poškozené slovníky a motiv. PHP 8.3.38, JavaScript, devět JSON a git diff --check prošly. PHP 8.6.1 skončilo při startu s kódem 0xC0E90002. |
 | 29. 12. 2026 | Etapa 3.3.1 | Šest slovníků má celkem 9 899 B. HTTP odpověď index.php vzrostla z 39 515 na 50 401 B. Při místní kompresi gzip vzrostla z 6 537 na 8 328 B. PHP 8.3.38, JavaScript a devět JSON prošly kontrolou. |
 | 29. 12. 2026 | První vykreslení | Chrome headless, vypnutá cache, latence 180 ms. Ve 24 záznamech pro šest jazyků při otevření, obnovení, přechodu a návratu historií první snímek nové stránky odpovídal zvolenému jazyku, motivu a rozložení. Bez mezisnímku ve slovenštině, posunu lišty, změny výšky navigace nebo požadavku na jazykový soubor. |
 | 29. 12. 2026 | Regrese 3.3.1 | Prošlo 30 kombinací jazyků a motivů, devět šířek od 320 do 1920 px, oba režimy lišty, minimalizace, skupiny, popisky a nezávislé preference. Na izolované kopii ověřeny chybějící a poškozené soubory, neplatné hodnoty, nedostupné úložiště, chyba zápisu a vypnutý JavaScript. Bez chyb konzole. Otevřená zůstává kontrola v dalších prohlížečích. |
@@ -218,6 +225,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 29. 12. 2026 | Etapa 3.2 | Uživatel schválil etapu 3.1 a variantu A – Kompaktní. Ověřen commit 4dfa1b6. Implementováno přepínání motivů v obou režimech lišty. Čeká na ruční kontrolu a schválení. |
 | 29. 12. 2026 | Etapa 3.3 | Uživatel schválil etapu 3.2 a kompaktní podobu jazykové nabídky. Ověřen commit bf87ee6. Lokalizace implementována, čeká na ruční kontrolu a schválení. |
 | 29. 12. 2026 | Etapa 3.3.1 | Po ruční kontrole etapy 3.3 byla opravena opožděná aplikace překladu. Obě etapy čekají na společné schválení a commit. |
+| 29. 12. 2026 | Etapa 3.4 | Schváleny etapy 3.3 a 3.3.1, ověřen commit 00cabbd. Dokončen audit prvotního vykreslení a oprava mobilního rozložení bez JavaScriptu. Čeká na závěrečnou kontrolu a rozhodnutí uživatele. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 
