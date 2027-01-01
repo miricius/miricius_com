@@ -127,9 +127,9 @@ Technický způsob integrace projektů, jejich datová rozhraní a případná o
 ### 6.7 Dobrovolná podpora tvorby
 
 - Podpora autora je dobrovolná a není podmínkou používání webu.
-- Funkce SUPPORT má otevírat rozbalovací okno s informacemi o podpoře.
-- Podpora probíhá prostřednictvím Bitcoin Lightning Network. V rozbalovacím okně se zobrazí platební QR kód z obrázku `img/donate_LN.webp`.
-- Pokud se obrázek nepodaří načíst a není k dispozici jiný platný platební údaj, zobrazí se informace o nedostupnosti platby; nesmí se používat fiktivní údaje.
+- SUPPORT otevře modální dialog z plné lišty nebo nabídky tří teček. Carousel nabízí bankovní platbu v EUR a CZK a Bitcoin Lightning Network. Při každém otevření se použije výchozí metoda z konfigurace, původně EUR.
+- Návštěvník přepíná metody šipkami, klávesnicí, dotykem nebo výběrem názvu. Každá položka má lokalizovaný nadpis, QR obrázek a instrukci. Při chybě se zobrazí informace o nedostupnosti a ostatní metody zůstanou dostupné.
+- Portál zobrazuje dodané QR obrázky. Platbu provádí návštěvník ve své aplikaci.
 
 ## 7. Základní požadavky na realizaci
 

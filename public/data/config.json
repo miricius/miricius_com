@@ -125,14 +125,27 @@
     ]
   },
   "support": {
-    "paymentMethod": "bitcoin-lightning",
-    "lightningAddress": null,
-    "lnurl": null,
-    "qrImage": "img/donate_LN.webp",
-    "titleKey": "support.title",
-    "descriptionKey": "support.description",
-    "paymentLabelKey": "support.payment",
-    "unavailableKey": "support.unavailable"
+    "defaultMethod": "eur",
+    "methods": [
+      {
+        "id": "eur",
+        "label": "EUR",
+        "image": "img/donate_EUR.webp",
+        "enabled": true
+      },
+      {
+        "id": "czk",
+        "label": "CZK",
+        "image": "img/donate_CZK.webp",
+        "enabled": true
+      },
+      {
+        "id": "btc-ln",
+        "label": "BTC LN",
+        "image": "img/donate_BTC_LN.webp",
+        "enabled": true
+      }
+    ]
   },
   "animations": {
     "logo": {

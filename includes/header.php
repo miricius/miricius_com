@@ -46,6 +46,11 @@
                     <?= ($item['newTab'] ?? false) ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
                     <?= $symbol ?><span class="item-label" data-i18n="<?= $key ?>"><?= $label ?></span>
                 </a>
+            <?php elseif ($item['id'] === 'support' && $item['type'] === 'popover' && $item['enabled']): ?>
+                <button class="support-toggle" type="button" disabled aria-haspopup="dialog" aria-controls="support"
+                    data-i18n-label="<?= $key ?>" title="<?= $label ?>" aria-label="<?= $label ?> · SUPPORT">
+                    <?= $symbol ?><span class="item-value"><?= escape($value ?? 'SUPPORT') ?></span>
+                </button>
             <?php elseif ($item['id'] === 'fullscreen' && $item['type'] === 'toggle' && $item['enabled']): ?>
                 <?php $unavailable = escape(label(['labelKey' => 'header.fullscreenUnavailable'], $translations)); ?>
                 <button class="fullscreen-toggle" type="button" disabled aria-label="<?= $unavailable ?>"

@@ -39,6 +39,17 @@ function languageDictionary(string $file): array
             continue;
         }
         foreach ($entries as $key => $value) {
+            if ($group === 'support' && $key === 'methods' && is_array($value)) {
+                foreach ($value as $id => $method) {
+                    if (!is_string($id) || !preg_match('/^[a-z][a-z0-9-]*$/D', $id)) continue;
+                    foreach (['title', 'instruction'] as $field) {
+                        $text = $method[$field] ?? null;
+                        if (is_string($text) && trim($text) !== '') {
+                            $dictionary['support']['methods'][$id][$field] = $text;
+                        }
+                    }
+                }
+            }
             if (is_string($value) && trim($value) !== '') {
                 $dictionary[$group][$key] = $value;
             }

@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 je schválená. Etapa 4.3 je schválená. Etapa 4.4 zavádí režim celé obrazovky a čeká na ruční kontrolu.
+**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 je schválená. Etapa 4.3 je schválená. Etapy 4.4 a 4.4.1 jsou schválené. Etapa 4.5 zavádí dialog SUPPORT a čeká na ruční kontrolu a schválení.
 
 ## O projektu
 
@@ -39,7 +39,7 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 
 - Fulltextové vyhledávání a oblíbené položky.
 - Integrace samostatně vyvíjených aplikací a her.
-- Dobrovolná podpora tvorby prostřednictvím Bitcoin Lightning Network.
+- Dialog SUPPORT nabízí QR kódy pro platbu v EUR, CZK a přes Bitcoin Lightning Network. Konfiguraci popisuje [příručka SUPPORT](source_files/SUPPORT.md).
 
 ## Použité technologie
 
@@ -134,7 +134,8 @@ web/
 │   ├── layout.php
 │   ├── main.php
 │   ├── navigation.php
-│   └── placeholder.php
+│   ├── placeholder.php
+│   └── support.php
 ├── pages/
 │   ├── 404.php
 │   ├── home.php
@@ -152,7 +153,8 @@ web/
     ├── css/
     │   ├── tokens.css
     │   ├── base.css
-    │   └── portal.css
+    │   ├── portal.css
+    │   └── support.css
     ├── fonts/
     │   ├── ubuntu-mono-{latin,latin-ext}-{400,700}-normal.woff2
     │   ├── jetbrains-mono-{latin,latin-ext}-400-normal.woff2
@@ -165,7 +167,8 @@ web/
     │   ├── localization.js
     │   ├── animations.js
     │   ├── fullscreen.js
-    │   └── layout.js
+    │   ├── layout.js
+    │   └── support.js
     ├── data/
     │   ├── config.json
     │   ├── navigation.json
@@ -178,7 +181,9 @@ web/
     │       ├── it.json
     │       └── sk.json
     └── img/
-        ├── donate_LN.webp
+        ├── donate_EUR.webp
+        ├── donate_CZK.webp
+        ├── donate_BTC_LN.webp
         ├── logo-m.svg
         ├── logo.svg
         ├── favicon.svg

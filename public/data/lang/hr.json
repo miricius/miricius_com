@@ -34,10 +34,27 @@
     "exitFullscreen": "Izađi iz prikaza preko cijelog zaslona"
   },
   "support": {
-    "title": "Podrži moj rad",
-    "description": "Ako ti se sviđa moj rad, možeš me podržati.",
-    "payment": "Bitcoin · Lightning Network",
-    "unavailable": "QR kod za plaćanje još nije dostupan."
+    "title": "SUPPORT",
+    "description": "Ako ti se sviđa moj rad, možeš me dobrovoljno podržati.",
+    "unavailable": "Ovaj način podrške trenutačno nije dostupan.",
+    "previous": "Prethodni način",
+    "next": "Sljedeći način",
+    "methodsLabel": "Načini plaćanja",
+    "qr": "QR kod za plaćanje",
+    "methods": {
+      "eur": {
+        "title": "Plaćanje u EUR",
+        "instruction": "Skeniraj kod u aplikaciji svoje banke."
+      },
+      "czk": {
+        "title": "Plaćanje u CZK",
+        "instruction": "Skeniraj kod u aplikaciji svoje banke."
+      },
+      "btc-ln": {
+        "title": "Plaćanje putem mreže Lightning Network",
+        "instruction": "Skeniraj kod u svom Lightning novčaniku."
+      }
+    }
   },
   "ui": {
     "pageNotFound": "404 – Stranica nije pronađena",

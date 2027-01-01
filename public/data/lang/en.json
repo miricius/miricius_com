@@ -34,10 +34,27 @@
     "exitFullscreen": "Exit full screen"
   },
   "support": {
-    "title": "Support my work",
-    "description": "If you enjoy my work, you can support me.",
-    "payment": "Bitcoin · Lightning Network",
-    "unavailable": "The payment QR code is not available yet."
+    "title": "SUPPORT",
+    "description": "If you enjoy my work, you can support me with a voluntary contribution.",
+    "unavailable": "This support method is currently unavailable.",
+    "previous": "Previous method",
+    "next": "Next method",
+    "methodsLabel": "Payment methods",
+    "qr": "Payment QR code",
+    "methods": {
+      "eur": {
+        "title": "Payment in EUR",
+        "instruction": "Scan the code in your banking app."
+      },
+      "czk": {
+        "title": "Payment in CZK",
+        "instruction": "Scan the code in your banking app."
+      },
+      "btc-ln": {
+        "title": "Payment via Lightning Network",
+        "instruction": "Scan the code in your Lightning wallet."
+      }
+    }
   },
   "ui": {
     "pageNotFound": "404 – Page not found",

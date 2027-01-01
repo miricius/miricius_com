@@ -236,7 +236,9 @@ V plné liště je název motivu vedle ikony palety a seznam se otevírá pod tl
 
 Uživatel schválil kompaktní nabídku jazyků. V plné liště je vedle ikony dvoupísmenný kód aktivního jazyka. V seznamu jsou kódy SK, CS, EN, ES, IT a HR v barvě primary a ve stejně širokém sloupci. Za nimi následují vlastní názvy jazyků bez státních vlajek. Nabídka sdílí s voličem motivů šířku, odsazení, typografii, stín, výšku řádků, hover a fokus. Aktivní jazyk označuje povrch surface-active, okraj primary a zaškrtnutí vpravo. V kompaktní liště seznam nahradí nabídku dalších funkcí a po zavření se fokus vrací na tlačítko tří teček.
 
- Nabídka SUPPORT zobrazuje platební QR kód v čitelné, dostatečně kontrastní podobě bez barevných filtrů, animací či efektů narušujících jeho skenování. Ostatní funkcionalita vychází z PROJECT.md.
+Dialog SUPPORT ve variantě A Glass Circuit má vystředěný skleněný povrch s jemným světelným obrysem, zaoblením a obvody s kruhovými uzly v protilehlých rozích. Pozadí je ztmavené a mírně rozostřené. Barvy vycházejí z aktivního motivu. Vedle nadpisu v Ubuntu Mono je heart-handshake, vpravo nahoře křížek.
+
+Pod úvodem následuje nadpis metody, QR kód mezi kruhovými šipkami, instrukce a textová navigace. Aktivní metoda má zkosený obrys v primární barvě. Světlá plocha QR má maximálně 240 px, zachovává poměr stran a kontrast bez filtrů. Dialog má šířku nejvýše 540 px, odstup od okrajů alespoň 16 px a ovládací plochy alespoň 44 × 44 px. Při malé výšce se obsah posouvá uvnitř dialogu.
 
 Konkrétní podoba specializovaných komponent jednotlivých aplikací a her se stanoví při návrhu těchto projektů.
 

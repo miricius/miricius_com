@@ -15,7 +15,7 @@
     <link rel="preload" href="<?= escape($baseUrl) ?>fonts/ubuntu-mono-latin-ext-700-normal.woff2"
         as="font" type="font/woff2" crossorigin>
     <?php endif; ?>
-    <?php foreach (['tokens', 'base', 'portal'] as $stylesheet): ?>
+    <?php foreach (['tokens', 'base', 'portal', 'support'] as $stylesheet): ?>
     <link rel="stylesheet" href="<?= escape($baseUrl . "css/$stylesheet.css") ?>">
     <?php endforeach; ?>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/preferences.js') ?>"></script>
@@ -25,6 +25,7 @@
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/animations.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/fullscreen.js') ?>"></script>
     <script defer blocking="render" src="<?= escape($baseUrl . 'js/layout.js') ?>"></script>
+    <script defer blocking="render" src="<?= escape($baseUrl . 'js/support.js') ?>"></script>
     <style>
         :root {
             --header-height: <?= $layout['headerHeightPx'] ?>px;
@@ -73,5 +74,6 @@
         <div class="backdrop" aria-hidden="true"></div>
         <?php require __DIR__ . '/main.php'; ?>
     </div>
+    <?php require __DIR__ . '/support.php'; ?>
 </body>
 </html>

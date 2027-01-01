@@ -34,10 +34,27 @@
     "exitFullscreen": "Opustiť celú obrazovku"
   },
   "support": {
-    "title": "Podporte moju tvorbu",
-    "description": "Ak sa vám moja tvorba páči, môžete ma podporiť.",
-    "payment": "Bitcoin · Lightning Network",
-    "unavailable": "Platobný QR kód zatiaľ nie je dostupný."
+    "title": "SUPPORT",
+    "description": "Ak sa ti páči moja tvorba, môžeš ma dobrovoľne podporiť.",
+    "unavailable": "Tento spôsob podpory momentálne nie je dostupný.",
+    "previous": "Predchádzajúca metóda",
+    "next": "Nasledujúca metóda",
+    "methodsLabel": "Platobné metódy",
+    "qr": "Platobný QR kód",
+    "methods": {
+      "eur": {
+        "title": "Platba v EUR",
+        "instruction": "Naskenuj kód v bankovej aplikácii."
+      },
+      "czk": {
+        "title": "Platba v CZK",
+        "instruction": "Naskenuj kód v bankovej aplikácii."
+      },
+      "btc-ln": {
+        "title": "Platba cez Lightning Network",
+        "instruction": "Naskenuj kód v Lightning peňaženke."
+      }
+    }
   },
   "ui": {
     "pageNotFound": "404 – Stránka sa nenašla",

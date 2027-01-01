@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
 **Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Etapa 4.4.1 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel schválil etapu 4.4, commit 998909dbb5d. Uživatel schválil etapu 4.3, commit 7950b35. Uživatel schválil etapu 4.2, commit fc0344b. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Aktuální fáze:** Etapa 4.5 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel schválil etapu 4.4.1. Uživatel schválil etapu 4.4, commit 998909dbb5d. Uživatel schválil etapu 4.3, commit 7950b35. Uživatel schválil etapu 4.2, commit fc0344b. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -27,7 +27,7 @@ PHP načítá konfiguraci, navigaci, šest slovníků a pět palet. Server vykre
 
 ### 2.1 Dokumentace a datové podklady
 
-README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga, samostatná favicon a WebP. V public/fonts/ je šest lokálních souborů WOFF2 a dvě licence. V public/img/icons/ je 29 ikon Lucide 0.468.0, licenční text je v public/img/LUCIDE-LICENSE.txt.
+README popisuje aktuální strukturu, směrování a lokální spuštění. Stav cloudových kopií zůstává neověřený. V public/data/ je devět JSON včetně šesti jazyků. V public/img/ jsou dvě loga, samostatná favicon a tři WebP. V public/fonts/ je šest lokálních souborů WOFF2 a dvě licence. V public/img/icons/ je 29 ikon Lucide 0.468.0, licenční text je v public/img/LUCIDE-LICENSE.txt.
 
 ### 2.2 Vývojové prostředí
 
@@ -35,7 +35,7 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 
 ### 2.3 Stav funkčních částí
 
-Šablony načítají tokens.css, base.css a portal.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Voliče motivů a jazyků jsou aktivní. Ostatní dosud neaktivní prvky zůstávají vypnuté. Společný systém preferences.js ukládá desktopovou minimalizaci navigace a individuální stav skupin. Volba jazyka a motivu se ukládá samostatně. Navigace používá Glass Circuit a favicon variantu D. Ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
+Šablony načítají tokens.css, base.css, portal.css a support.css. PHP předává deset barevných rolí. CSS obsahuje záložní barvy, typografickou stupnici, mezery, zaoblení a odvozené proměnné Glass Circuit. Grid drží horní lištu nad samostatně posuvným obsahem a navigací. Tlačítko mění šířku panelu na desktopu a otevírá mobilní nabídku. Hlavní logo přebírá primární barvu aktivního motivu. Horní lišta používá inline SVG a při nedostatku místa nabídku dalších funkcí (varianta B). Navigační skupiny lze rozbalit a sbalit. Úzký panel má popisky při najetí a fokusu. GitHub a e-mail mají odkazy z konfigurace. Voliče motivů a jazyků jsou aktivní. Ostatní dosud neaktivní prvky zůstávají vypnuté. Společný systém preferences.js ukládá desktopovou minimalizaci navigace a individuální stav skupin. Volba jazyka a motivu se ukládá samostatně. Navigace používá Glass Circuit a favicon variantu D. Ostatní preference, interakce, tematický obsah a nasazení zůstávají plánované.
 
 ### 2.4 Závěrečné vyhodnocení etapy 3
 
@@ -49,11 +49,19 @@ PHP 8.3.38 z Laragonu ověřeno. PHP 8.6.1 z C:/php dříve selhávalo s kódem 
 | 3-F | Uložený jazyk a motiv při prvním vykreslení. | Splněno s akceptovaným omezením. |
 | 3-G | Nepřekládané názvy motivů. | Splněno a ověřeno. |
 
-Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu stavu. Přepínač animací ukládá uživatelskou volbu a respektuje systémové omezení pohybu. Úvodní animace loga se přehraje jednou za relaci záložky. Výchozí je System boot, alternativou Circuit activation. Klidový režim random střídá Energy scan, Node pulse a Data flow bez bezprostředního opakování. Po dvou sekundách efektu následuje dvanáct sekund klidu. Oblíbené položky mají rezervovaný klíč. Režim celé obrazovky funguje přes nativní Fullscreen API. Vyhledávání, nastavení, oblíbené položky a SUPPORT zůstávají neaktivní.
+Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu stavu. Přepínač animací ukládá uživatelskou volbu a respektuje systémové omezení pohybu. Úvodní animace loga se přehraje jednou za relaci záložky. Výchozí je System boot, alternativou Circuit activation. Klidový režim random střídá Energy scan, Node pulse a Data flow bez bezprostředního opakování. Po dvou sekundách efektu následuje dvanáct sekund klidu. Oblíbené položky mají rezervovaný klíč. Režim celé obrazovky funguje přes nativní Fullscreen API. Vyhledávání, nastavení, oblíbené položky zůstávají neaktivní. SUPPORT otevírá dialog s metodami EUR, CZK a BTC LN.
 
 Kompatibilita je částečně ověřena. Chrome a Edge prošly kontrolou. Firefox, Safari a fyzické mobilní prohlížeče zůstávají otevřené. Zbývá kontrola skutečného zoomu 200 %, čtečky obrazovky a úplný audit přístupnosti. Odkazy na GitHub a e-mail byly ověřeny v HTML včetně zabezpečení nové karty. Dostupnost externí služby a odeslání e-mailu nebyly testovány.
 
-Po schválení etapy 4.4.1 lze zahájit etapu 4.5. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
+Před schválením etapy 4.5 zbývá ruční kontrola vzhledu a ověření správnosti dodaných QR obrázků. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
+
+### Etapa 4.5 – SUPPORT
+
+Schválená varianta A Glass Circuit používá nativní dialog, lokalizovaný carousel a konfiguraci popsanou v SUPPORT.md. Provozní pořadí je EUR, CZK, BTC LN s výchozí metodou EUR.
+
+Automatizované kontroly v Chrome headless na izolované kopii ověřily obě lišty, zavírání, fokus, cyklické přepínání, přímý výběr, klávesy, rychlé změny, simulovaný dotyk, režim celé obrazovky, vypnutí animací a omezení pohybu. Ověřeno šest jazyků, barva obrysu v pěti motivech, rozměry při šířkách 320, 375, 768 a 1920 px, malá výška a zvětšení textu na 200 %. Bez JavaScriptu nebo při nedostupném showModal zůstalo tlačítko vypnuté. Ověřeno také procházení klávesou Tab, minimální rozměry tlačítek 44 × 44 px, délky animací 200 a 250 ms, ukončení animací při zavření a sbalení boční navigace. Kontroly syntaxe PHP a JavaScriptu, platnosti JSON, shody struktury šesti slovníků, otisků tří použitých ikon a git diff --check prošly.
+
+Na kopii prošly změny výchozí metody a pořadí, deaktivace, jediná metoda, prázdná nabídka, neplatná cesta, chybějící a poškozený obrázek i přidání položky. Všechny tři dodané WebP se načetly v rozlišení 666 × 664 px a mají totožný SHA-256. Zbývá ověřit správnost obrázků pro jednotlivé metody, vzhled v grafickém prohlížeči a ovládání na skutečném telefonu.
 
 ## 3. Schválená rozhodnutí
 
@@ -127,8 +135,8 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 4.2 | Úvodní animace loga. | Schváleno, commit fc0344b. |
 | 4.3 | Klidová animace loga. | Schváleno, commit 7950b35. |
 | 4.4 | Režim celé obrazovky. | Schváleno, commit 998909dbb5d. |
-| 4.4.1 | Sjednocení barev ovládacích prvků horní lišty. | Opraveno, čeká na ruční kontrolu a schválení. |
-| 4.5 | Dialog SUPPORT. | Plánováno. |
+| 4.4.1 | Sjednocení barev ovládacích prvků horní lišty. | Schváleno. |
+| 4.5 | Dialog SUPPORT. | Implementováno, čeká na kontrolu a schválení. |
 | 4.6 | Integrační kontrola a uzavření etapy 4. | Plánováno. |
 | 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
 | 6 | Samostatné aplikace, hry, nástroje a rozšířené funkce portálu. | Plánováno. |
@@ -184,7 +192,9 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Implementovat a ověřit režim celé obrazovky.
 - [x] Ručně zkontrolovat a schválit etapu 4.4.
 - [x] Opravit barevnost ikon a hodnot voličů v etapě 4.4.1.
-- [ ] Ručně zkontrolovat a schválit etapu 4.4.1.
+- [x] Ručně zkontrolovat a schválit etapu 4.4.1.
+- [x] Implementovat dialog SUPPORT podle 4.5-A až 4.5-J.
+- [ ] Ručně zkontrolovat a schválit etapu 4.5.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
 
 ## 7. Kontroly a evidované výsledky
