@@ -1,7 +1,7 @@
 # miricius – aktuální stav projektu
 
-**Poslední aktualizace:** 29. 12. 2026
-**Aktuální fáze:** Etapa 4.5 je implementovaná a čeká na ruční kontrolu a schválení. Uživatel schválil etapu 4.4.1. Uživatel schválil etapu 4.4, commit 998909dbb5d. Uživatel schválil etapu 4.3, commit 7950b35. Uživatel schválil etapu 4.2, commit fc0344b. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
+**Poslední aktualizace:** 2. 1. 2027
+**Aktuální fáze:** Etapa 4 včetně etap 4.6 a 4.6.1 je dokončená a závěrečně schválená uživatelem. Následující plánovanou etapou je etapa 5 – úvodní stránka a tematické stránky. Uživatel schválil etapu 4.5, commit d243af05dd9a2662aacafba4fcd82a119720e1d1, a etapu 4.4.1, commit 04c9f1a. Uživatel schválil etapu 4.4, commit 09dbb5d. Uživatel schválil etapu 4.3, commit 7950b35. Uživatel schválil etapu 4.2, commit fc0344b. Uživatel schválil etapy 4.1 a 4.1.1, commit 50a57c1. Uživatel závěrečně schválil etapu 3 včetně integrační kontroly 3.5, commit f09aefa. Uživatel schválil etapu 3.4 včetně rozhodnutí 3.4-A až 3.4-D, commit 6d5c9b9. Uživatel schválil etapy 3.3 a 3.3.1, commit 00cabbd. Uživatel ručně ověřil a schválil etapu 3.2, commit bf87ee6. Etapu 3.1 uživatel ručně ověřil, schválil a commitnul (4dfa1b6). Uživatel závěrečně schválil etapu 2 jako celek, commit 6ea7ccb. Uživatel schválil celkový vzhled a dynamickou výšku panelu v etapě 2.6.1. Uživatel neschválil původní vzhled etapy 2.6. Navigace byla upravena podle referenčního návrhu C1. Uživatel ověřil dynamické obarvení loga v etapě 2.5. Etapu 2.4.1 uživatel ručně ověřil, schválil a commitnul (90af703). Etapu 2.4 uživatel ručně zkontroloval a commitnul (877fa2c). Etapa 2.3 byla ručně zkontrolována, schválena a commitnuta uživatelem (3b17429).
 
 ## 1. Účel dokumentu
 
@@ -21,7 +21,7 @@ Otevřené rozhodnutí není schválením návrhu. Samotná existence konfigurac
 
 ## 2. Aktuální stav
 
-Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, fonts/, js/ se sedmi skripty a adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
+Po auditu 1.1 byly ověřeny ruční opravy defaultTheme = ice-blue a nav.croatian = Chorvátčina. Veřejný kořen public/ obsahuje index.php, css/, fonts/, js/ s osmi skripty a adresáře data/ a img/. Šablony v includes/ a pages/ jsou mimo veřejný kořen.
 
 PHP načítá konfiguraci, navigaci, šest slovníků a pět palet. Server vykreslí slovenskou verzi s výchozím motivem Ice Blue. Deset povolených stránek má přímé adresy. Každá stránka má vlastní šablonu. Devět tematických adres používá společnou lokalizovanou informaci o připravovaném obsahu. Hlavička s H1 a popisem je volitelná. Neplatný parametr page vrací 404. Při chybě základních dat server vrací 500, při chybě motivu použije záložní barvy.
 
@@ -53,15 +53,42 @@ Ověřené funkce zahrnují oba voliče, navigaci, skupiny, ukládání a obnovu
 
 Kompatibilita je částečně ověřena. Chrome a Edge prošly kontrolou. Firefox, Safari a fyzické mobilní prohlížeče zůstávají otevřené. Zbývá kontrola skutečného zoomu 200 %, čtečky obrazovky a úplný audit přístupnosti. Odkazy na GitHub a e-mail byly ověřeny v HTML včetně zabezpečení nové karty. Dostupnost externí služby a odeslání e-mailu nebyly testovány.
 
-Před schválením etapy 4.5 zbývá ruční kontrola vzhledu a ověření správnosti dodaných QR obrázků. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
+Uživatel ručně ověřil vzhled i funkčnost SUPPORT a opravil QR obrázky EUR a CZK. Před nasazením zbývá ověřit hosting, PHP, HTTPS, veřejný kořen, bezpečnost, cache, kompresi a přenos dat.
 
-### Etapa 4.5 – SUPPORT
+### Etapa 4.5 – SUPPORT před opravou obrázků
 
 Schválená varianta A Glass Circuit používá nativní dialog, lokalizovaný carousel a konfiguraci popsanou v SUPPORT.md. Provozní pořadí je EUR, CZK, BTC LN s výchozí metodou EUR.
 
 Automatizované kontroly v Chrome headless na izolované kopii ověřily obě lišty, zavírání, fokus, cyklické přepínání, přímý výběr, klávesy, rychlé změny, simulovaný dotyk, režim celé obrazovky, vypnutí animací a omezení pohybu. Ověřeno šest jazyků, barva obrysu v pěti motivech, rozměry při šířkách 320, 375, 768 a 1920 px, malá výška a zvětšení textu na 200 %. Bez JavaScriptu nebo při nedostupném showModal zůstalo tlačítko vypnuté. Ověřeno také procházení klávesou Tab, minimální rozměry tlačítek 44 × 44 px, délky animací 200 a 250 ms, ukončení animací při zavření a sbalení boční navigace. Kontroly syntaxe PHP a JavaScriptu, platnosti JSON, shody struktury šesti slovníků, otisků tří použitých ikon a git diff --check prošly.
 
-Na kopii prošly změny výchozí metody a pořadí, deaktivace, jediná metoda, prázdná nabídka, neplatná cesta, chybějící a poškozený obrázek i přidání položky. Všechny tři dodané WebP se načetly v rozlišení 666 × 664 px a mají totožný SHA-256. Zbývá ověřit správnost obrázků pro jednotlivé metody, vzhled v grafickém prohlížeči a ovládání na skutečném telefonu.
+Na kopii prošly změny výchozí metody a pořadí, deaktivace, jediná metoda, prázdná nabídka, neplatná cesta, chybějící a poškozený obrázek i přidání položky. Při původní kontrole se všechny tři dodané WebP načetly v rozlišení 666 × 664 px a mají totožný SHA-256. Následnou opravu a stav ověření popisuje etapa 4.6.
+
+### Etapa 4.6 – integrační kontrola
+
+Výchozí pracovní strom byl čistý. Ověřen commit d243af05dd9a2662aacafba4fcd82a119720e1d1. Uživatel schválil etapu 4.5 a opravil QR obrázky EUR a CZK. Testy s upravenou konfigurací proběhly na izolované kopii.
+
+- **4.6-A, B** Chrome a Edge headless ověřily přepínač v obou lištách, obnovu volby, neplatnou hodnotu, blokované úložiště a systémové omezení. Chrome ověřil obě úvodní varianty, tři klidové efekty, režim none, pauzu 1 000 ms, délku 650 ms a návrat k výchozím hodnotám 1 850, 2 000 a 12 000 ms. Šest náhodných efektů proběhlo bez bezprostředního opakování. Po skrytí záložky nebo vypnutí se klidový efekt zastavil. Rozměry a barva loga zůstaly stabilní.
+- **4.6-C, D** V obou prohlížečích prošel vstup a výstup z fullscreen v obou lištách, změna motivu, jazyka a animací i otevření SUPPORT. Chrome ověřil synchronizaci ikon a popisků, odmítnutí ukončení, hover, viditelný fokus a zavření nabídky voliče. Oba prohlížeče ověřily odmítnutý vstup a chybějící API. Fullscreen nemá vlastní klíč v localStorage.
+- **4.6-E, F** Ověřeno otevření z obou lišt, zavření křížkem, Escape a kliknutím mimo, návrat fokusu, cyklické přepínání, přímý výběr, šipky, simulovaný dotyk, rychlé změny i návrat k EUR. Chrome ověřil také otevření během obou fází loga, chybějící obrázek, neplatnou konfiguraci a jedinou metodu. Oba prohlížeče ověřily vypnuté tlačítko bez showModal.
+- **4.6-G, H** Chrome 159.0.8154.113 a Edge 159.0.4402.78 headless prošly všech 30 kombinací motivů a jazyků a šířky 320, 375, 480, 768, 769, 1024, 1280, 1440 a 1920 px. Ověřena malá výška, plochy tlačítek dialogu alespoň 44 × 44 px, navigace a obnova stavu skupiny. Chrome ověřil 200% velikost kořenového písma, návrat historií, režim bez JavaScriptu a načtení s vypnutou cache, latencí 180 ms a rychlostí 450 000 B/s. Bez chyb konzole a neočekávaných HTTP chyb. Chybějící obrázek vyvolal očekávanou chybu 404.
+- **Technické kontroly** PHP 8.6.1 a Node.js 24.22.3 ověřily syntaxi 20 PHP a osmi JS. Devět JSON je platných, šest slovníků má 53 shodných klíčů. Ověřeno 29 otisků ikon, 66 veřejných souborů, deset tras, dvě neplatné hodnoty page se stavem 404 a shoda konfigurace s příručkami. Pět neveřejných cest vrátilo v lokálním PHP serveru úvodní stránku se stavem 200 bez obsahu požadovaných souborů. Před nasazením ověřit chování cílového serveru.
+- **4.6-I** Sjednoceny informace o stavu, počtu skriptů, faviconě, dostupných funkcích a chování při omezení pohybu.
+
+Všechny tři obrázky mají rozdílné SHA-256. Prohlížeče načetly EUR 976 × 976 px, CZK 576 × 576 px a BTC LN 666 × 664 px. Zobrazení používá object-fit contain. Uživatel následně ověřil všechny tři platební QR kódy při závěrečné ruční kontrole.
+
+**Odchylka zjištěná v etapě 4.6 a opravená v etapě 4.6.1.** Při změně systémové preference během posunu carouselu zůstal v Chromu již spuštěný efekt aktivní do konce 250ms animace. Další přepnutí bylo okamžité.
+
+Otevřené kontroly zahrnují grafické porovnání, další prohlížeče a ověření skutečného návratu z BFCache. Test na skutečném mobilním zařízení je odložen na dobu po nasazení na webhosting v rámci etapy 7. Dříve přijaté omezení prvního vykreslení a krátkého zobrazení snímku z BFCache platí dál.
+
+### Etapa 4.6.1 – okamžité zastavení posunu carouselu
+
+Při přechodu na disabled ruší support.js přes MutationObserver probíhající posun. Výběr metody, aria-pressed, aria-hidden a inert se nastavují už při přepnutí. Zrušení animace odstraní dočasnou transformaci. Po obnovení animací se posun spustí až při další změně metody.
+
+Chrome headless na lokálním PHP serveru ověřil vypnutí přepínačem v obou směrech a emulovanou změnu prefers-reduced-motion během posunu. Prošel výběr při omezení pohybu, obnovení bez opakování, 12 rychlých přepnutí, přímá volba, dokončení 250ms animace, zavření během posunu a nové otevření s EUR. Kontrola aktivní metody a odstranění transformace prošla. Bez chyb konzole. Syntaxe support.js ověřena v Chromu. Kontrola byla cílená na SUPPORT a správu animací.
+
+### Závěrečné schválení etapy 4
+
+Uživatel úspěšně ověřil ukončení režimu celé obrazovky klávesou Escape, skutečný zoom prohlížeče 200 % a všechny tři platební QR kódy v dialogu SUPPORT (EUR, CZK a BTC LN). Uživatel závěrečně schválil celou etapu 4 včetně etap 4.6 a 4.6.1.
 
 ## 3. Schválená rozhodnutí
 
@@ -129,18 +156,19 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 | 3.3.1 | Stabilizace lokalizace. | Schváleno, commit 00cabbd. |
 | 3.4 | Stabilizace prvotního vykreslení. | Schváleno, commit 6d5c9b9. |
 | 3.5 | Integrační kontrola a uzavření etapy 3. | Schváleno, commit f09aefa. |
-| 4 | Interaktivní prvky horní lišty a animace. | Rozpracováno. |
+| 4 | Interaktivní prvky horní lišty a animace. | Dokončeno a závěrečně schváleno uživatelem. |
 | 4.1 | Centrální správa animací. | Schváleno, commit 50a57c1. |
 | 4.1.1 | Barevnost ikon animací. | Schváleno, commit 50a57c1. |
 | 4.2 | Úvodní animace loga. | Schváleno, commit fc0344b. |
 | 4.3 | Klidová animace loga. | Schváleno, commit 7950b35. |
-| 4.4 | Režim celé obrazovky. | Schváleno, commit 998909dbb5d. |
-| 4.4.1 | Sjednocení barev ovládacích prvků horní lišty. | Schváleno. |
-| 4.5 | Dialog SUPPORT. | Implementováno, čeká na kontrolu a schválení. |
-| 4.6 | Integrační kontrola a uzavření etapy 4. | Plánováno. |
-| 5 | Úvodní stránka a postupná realizace tematických stránek. | Plánováno. |
+| 4.4 | Režim celé obrazovky. | Schváleno, commit 09dbb5d. |
+| 4.4.1 | Sjednocení barev ovládacích prvků horní lišty. | Schváleno, commit 04c9f1a. |
+| 4.5 | Dialog SUPPORT. | Schváleno, commit d243af0. |
+| 4.6 | Integrační kontrola a uzavření etapy 4. | Dokončeno a schváleno uživatelem. |
+| 4.6.1 | Okamžité zastavení posunu carouselu. | Dokončeno a schváleno uživatelem. |
+| 5 | Úvodní stránka a postupná realizace tematických stránek. | Následující plánovaná etapa. |
 | 6 | Samostatné aplikace, hry, nástroje a rozšířené funkce portálu. | Plánováno. |
-| 7 | Integrační kontroly a příprava produkčního nasazení. | Plánováno; průběžné testy probíhají v každé etapě. |
+| 7 | Integrační kontroly a příprava produkčního nasazení. | Plánováno. Po nasazení na webhosting proběhne test na skutečném mobilním zařízení. Průběžné testy probíhají v každé etapě. |
 
 ## 6. Nejbližší kroky
 
@@ -194,8 +222,13 @@ Níže je návrh posloupnosti prací, nikoli automatické schválení všech úk
 - [x] Opravit barevnost ikon a hodnot voličů v etapě 4.4.1.
 - [x] Ručně zkontrolovat a schválit etapu 4.4.1.
 - [x] Implementovat dialog SUPPORT podle 4.5-A až 4.5-J.
-- [ ] Ručně zkontrolovat a schválit etapu 4.5.
+- [x] Ručně zkontrolovat a schválit etapu 4.5 a opravit QR obrázky EUR a CZK.
+- [x] Provést integrační kontrolu etapy 4.6.
+- [x] Opravit a ověřit okamžité zastavení posunu carouselu při vypnutí animací v etapě 4.6.1.
+- [x] Závěrečně schválit etapu 4 včetně etap 4.6 a 4.6.1.
+- [ ] Zahájit etapu 5 – úvodní stránka a tematické stránky.
 - [ ] Před publikováním ověřit možnosti hostingu a schválit nasazení.
+- [ ] V etapě 7 po nasazení na webhosting otestovat portál na skutečném mobilním zařízení.
 
 ## 7. Kontroly a evidované výsledky
 
@@ -240,7 +273,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 28. 12. 2026 | Etapa 2.6.2 | Grafický Chrome, všech pět motivů, oba stavy panelu. Ověřen zkosený hover hlavních položek, skupin i podpoložek, zachování aktivního obrysu a viditelný fokus. |
 | 28. 12. 2026 | Stav skupin | Ověřeno rozbalení, sbalení a kombinace stavů při přechodu, obnovení, vypnuté cache, pomalém připojení, restartu Chromu, změně šířky a minimalizaci. Ověřeny neplatné, chybějící a zastaralé hodnoty i blokované úložiště. První měřené snímky odpovídaly uloženému stavu. Výšky 630, 366 a 454 px při okně 1440 × 840 px. Bez chyb konzole. Otevřen test na fyzickém telefonu a v dalších prohlížečích. |
 | 29. 12. 2026 | Etapa 4.4.1 | Ikony fullscreen a obou voličů i jejich hodnoty dědily barvu text. CSS nyní používá primary pro ikony funkčních tlačítek a hodnoty obou voličů. Chrome headless ověřil všech pět motivů, oba stavy fullscreen, změny jazyka a motivu bez obnovení i barvy po obnovení při 1440 a 375 px. Nedostupné tlačítko zůstalo tlumené. Bez chyb konzole. |
-| 29. 12. 2026 | Etapa 4.4 | Grafický Chrome 159.0.8154.113 ověřil nativní přechod z 1427 × 807 na 1920 × 1080 px a ukončení tlačítkem. Ověřena změna jazyka a motivu, navigace, obnovení a přechod na jinou stránku. Automatizovaný Escape režim neukončil. Zbývá ruční kontrola fyzickou klávesou. |
+| 29. 12. 2026 | Etapa 4.4 | Grafický Chrome 159.0.8154.113 ověřil nativní přechod z 1427 × 807 na 1920 × 1080 px a ukončení tlačítkem. Ověřena změna jazyka a motivu, navigace, obnovení a přechod na jinou stránku. Automatizovaný Escape režim neukončil. Následná ruční kontrola fyzickou klávesou prošla při závěrečném ověření etapy 4. |
 | 29. 12. 2026 | Fullscreen | Chrome a Edge 159.0.4402.78 headless ověřily nativní API, oba režimy lišty, devět šířek od 320 do 1920 px, šest jazyků, pět motivů, klávesnici, animace, návrat přes exitFullscreen a absenci klíče fullscreen v úložištích. Edge ověřil simulovaný dotyk. Chrome ověřil hover, nezávislý posuv, vypnutý JavaScript, simulovanou nedostupnost API a odmítnutí vstupu i ukončení. Bez chyb konzole. PHP 8.3.38, sedm skriptů, devět JSON, 44 společných překladových klíčů, 29 otisků SVG a git diff --check prošly. Fyzický telefon a další prohlížeče zůstávají otevřené. |
 | 29. 12. 2026 | Etapa 4.3 | Chrome headless ověřil 15 kombinací efektů a motivů při šířkách 320 až 1920 px. Snímky před a po byly totožné, základní kresba viditelná a CLS 0. Při prvním pokusu s animací barvy tahu Node pulse Chrome přestal odpovídat. Po přechodu na jas a záři prošly opakované testy v Chromu a Edge. |
 | 29. 12. 2026 | Časování | Výchozí pauza po intru 12 014 ms, efekt 2 002 ms, další pauza 12 007 ms. Při nastavení 1 000 a 1 300 ms naměřeno 1 005 a 1 304 ms. Šest kombinací intra a klidové fáze při nastavení 500 a 1 000 ms mělo přehrání 495 až 516 ms a pauzu 1 002 až 1 017 ms. Ověřeny hranice, neplatná a chybějící konfigurace a vypnutí jednotlivých fází. |
@@ -275,6 +308,7 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 29. 12. 2026 | Obnova motivu | Ověřeno obnovení stránky, přechod a historie, neplatné ID, blokované úložiště a chyba zápisu. První requestAnimationFrame při vypnuté cache a zpomalené síti zachytil správnou primární barvu všech pěti motivů. Pro etapu 3.4 zůstává otevřeno vizuální ověření prvního vykreslení v dalších prohlížečích a společná stabilizace s jazykem a rozložením. |
 | 29. 12. 2026 | Etapa 3.1 | Syntaxe PHP 8.3.38 a 8.6.1 a JavaScriptu, platnost JSON a pořadí skriptů v kořeni a s prefixem /portal/ v CLI. Ověřena validace ID, booleanů, objektu skupin, chybějících a poškozených údajů. Při blokovaném úložišti a chybě zápisu navigace fungovala. |
 | 29. 12. 2026 | Grafický Chrome | Ověřeny přechody, obnovení, návrat z mezipaměti historie a restart prohlížeče, oba stavy panelu, smíšené skupiny, mobilní nabídka a klávesnicový fokus. Šířky 320, 375, 768, 769, 1024, 1440 a 1920 px bez přesahu. Pomalé připojení bez cache zachovalo stav od prvního měřeného snímku. Bez zápisů při inicializaci a změně režimu. Bez chyb konzole. Otevřeny další prohlížeče, fyzické mobilní zařízení a HTTP v podadresáři. |
+| 2. 1. 2027 | Závěrečná ruční kontrola etapy 4 | Uživatel úspěšně ověřil ukončení režimu celé obrazovky klávesou Escape, skutečný zoom prohlížeče 200 % a všechny tři platební QR kódy v dialogu SUPPORT (EUR, CZK a BTC LN). |
 
 ## 8. Historie změn a aktualizace stavu
 
@@ -304,7 +338,8 @@ Při dalších etapách zaznamenat pouze skutečně provedené kontroly, jejich 
 | 29. 12. 2026 | Etapa 4.2 | Uživatel schválil etapy 4.1 a 4.1.1, ověřen commit 50a57c1. Schválena rozhodnutí 4.2-A až 4.2-H. Obě úvodní varianty implementovány, čekají na ruční kontrolu. |
 | 29. 12. 2026 | Etapa 4.3 | Uživatel schválil etapu 4.2, ověřen commit fc0344b, a rozhodnutí 4.3-A až 4.3-J. Klidové animace jsou implementované a čekají na ruční kontrolu. |
 | 29. 12. 2026 | Etapa 4.4 | Uživatel schválil etapu 4.3, ověřen commit 7950b35. Režim celé obrazovky je implementovaný a čeká na ruční kontrolu. |
-| 29. 12. 2026 | Etapa 4.4.1 | Uživatel schválil etapu 4.4, ověřen commit 998909dbb5d. Barevnost ovládacích prvků opravena, čeká na ruční kontrolu. |
+| 29. 12. 2026 | Etapa 4.4.1 | Uživatel schválil etapu 4.4, ověřen commit 09dbb5d. Barevnost ovládacích prvků opravena, čeká na ruční kontrolu. |
+| 2. 1. 2027 | Závěrečné schválení etapy 4 | Uživatel schválil etapy 4.6 a 4.6.1 i celou etapu 4. Mobilní test odložen do etapy 7 po nasazení na webhosting. Následuje plánovaná etapa 5. |
 
 Po každé dokončené etapě aktualizovat příslušné stavy, výsledky kontrol, otevřené body a nejbližší kroky. Do historie stručně zapsat datum a výsledek etapy. Je-li znám a ověřen konkrétní commit, lze doplnit jeho identifikátor; nevymýšlet jej.
 

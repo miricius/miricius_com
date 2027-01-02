@@ -97,7 +97,7 @@ Rozsah indexovaného obsahu, konkrétní chování vyhledávání, oblíbených 
 - Výchozí motiv Ice Blue; další připravené varianty Neon Green, Amber Terminal, Ultraviolet a Signal Red.
 - Návštěvník může motiv měnit v horní liště.
 - Značka má vlastní hlavní logo `img/logo.svg` a kompaktní variantu s písmenem m `img/logo-m.svg`.
-- Jako favicon se používá kompaktní logo `img/logo-m.svg`.
+- Jako favicon se používá samostatná varianta D v souboru `img/favicon.svg`.
 - Animace loga má mít úvodní fázi a následnou klidovou animaci.
 - Animace lze vypnout.
 
