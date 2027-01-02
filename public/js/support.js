@@ -36,8 +36,17 @@
         });
     }
 
-    function select(index, direction = 0) {
+    function cancelSlideAnimation() {
         slides.getAnimations?.({ subtree: true }).forEach(animation => animation.cancel());
+    }
+
+    const root = document.documentElement;
+    new MutationObserver(() => {
+        if (root.dataset.animations === 'disabled') cancelSlideAnimation();
+    }).observe(root, { attributeFilter: ['data-animations'] });
+
+    function select(index, direction = 0) {
+        cancelSlideAnimation();
         current = index;
         Array.from(slides.children).forEach((slide, position) => {
             const active = position === index;
@@ -45,8 +54,7 @@
             slide.setAttribute('aria-hidden', String(!active));
             navigation.children[position].setAttribute('aria-pressed', String(active));
         });
-        if (direction && document.documentElement.dataset.animations === 'enabled'
-            && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (direction && root.dataset.animations === 'enabled') {
             slides.children[index].animate?.([
                 { transform: 'translateX(' + direction * 100 + '%)' },
                 { transform: 'translateX(0)' }

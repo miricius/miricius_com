@@ -3,7 +3,7 @@
 Osobní webový portál zaměřený na vlastní tvorbu, webové aplikace, hry, investování, studium jazyků a praktické online nástroje.
 
 **Web:** [miricius.com](https://miricius.com/)  
-**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 je schválená. Etapa 4.3 je schválená. Etapy 4.4 a 4.4.1 jsou schválené. Etapa 4.5 zavádí dialog SUPPORT a čeká na ruční kontrolu a schválení.
+**Stav projektu:** Etapa 3 je schválená. Etapy 4.1 a 4.1.1 jsou schválené. Etapa 4.2 je schválená. Etapa 4.3 je schválená. Etapy 4.4 a 4.4.1 jsou schválené. Etapa 4.5 je schválená. Integrační kontrola 4.6 je dokončená a etapa 4 čeká na závěrečné schválení.
 
 ## O projektu
 
@@ -34,12 +34,12 @@ Názvy sekcí jsou uvedeny ve výchozím jazyce webu – slovenštině.
 - Přepínání celého portálu do režimu celé obrazovky v podporovaných prohlížečích.
 - Jednorázová úvodní animace loga pro každou relaci záložky a klidové efekty s nastavitelnou pauzou.
 - Odkazy na GitHub a e-mail. Přístup bez registrace a uživatelského účtu.
+- Dialog SUPPORT nabízí QR kódy pro platbu v EUR, CZK a přes Bitcoin Lightning Network. Konfiguraci popisuje [příručka SUPPORT](source_files/SUPPORT.md).
 
 ## Plánované funkce
 
 - Fulltextové vyhledávání a oblíbené položky.
 - Integrace samostatně vyvíjených aplikací a her.
-- Dialog SUPPORT nabízí QR kódy pro platbu v EUR, CZK a přes Bitcoin Lightning Network. Konfiguraci popisuje [příručka SUPPORT](source_files/SUPPORT.md).
 
 ## Použité technologie
 
